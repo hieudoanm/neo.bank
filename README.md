@@ -1,9 +1,8 @@
 # neo.bank
 
-[![CI](https://github.com/hieudoanm/neo.bank/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/neo.bank/actions/workflows/ci.yaml?branch=master)  [![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/neo.bank/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/neo.bank/actions/workflows/ci.yaml?branch=master) [![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 
 Topics: `banking`, `microservices`, `go`, `event-driven`, `nextjs`
-
 
 A full-stack banking application demonstrating core financial operations —
 account registration, authentication, balance inquiry, and fund transfers —
@@ -12,6 +11,21 @@ built as an event-driven microservices system.
 ![neo.bank — a full-stack banking application](assets/branding/png/og.png)
 
 **Live demo:** <https://hieudoanm.github.io/neo.bank/>
+
+## Features
+
+- **Account registration & auth** — JWT issuance with refresh tokens via the
+  Auth service.
+- **Balance inquiry** — Cassandra-backed account balances with LWT/paxos
+  updates.
+- **Fund transfers** — an event-driven debit/credit saga orchestrated by the
+  Transfer service over Kafka (`transfers`, `transfers.dlq` topics).
+- **Transaction read model** — Kafka projections power query-side transaction
+  history.
+- **API gateway** — routing, JWT enforcement, rate limiting and CORS in front
+  of all services.
+- **Production-shaped infra** — Docker Compose for local dev; Terraform +
+  Kubernetes manifests under `infrastructure/`.
 
 ## Architecture
 
@@ -77,7 +91,15 @@ Cassandra/Kafka integration tests are planned per `docs/09-testing-strategy.md`.
 
 `docs/` contains the normative specifications: requirements, features, data
 model, API specification, UI/UX design, tech stack, testing strategy, and
-deployment/operations guides. Read `AGENTS.md` for contributor conventions.
+deployment/operations guides. Read [`AGENTS.md`](AGENTS.md) for contributor
+conventions — financial integrity rules (idempotent transfers, saga
+compensation, no double-spend) are non-negotiable.
+
+## Contributing
+
+Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) and `AGENTS.md` first —
+backend structure, database rules, API rules and testing conventions are
+documented there.
 
 ## License
 
