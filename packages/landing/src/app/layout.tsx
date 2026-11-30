@@ -1,0 +1,111 @@
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import type { FC, ReactNode } from 'react';
+import Footer from '@/components/molecules/Footer';
+import Navbar from '@/components/molecules/Navbar';
+import './globals.css';
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('neo-bank-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'neo-bank-dark':'neo-bank';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+
+const inter = Inter({ subsets: ['latin'] });
+
+const GITHUB = 'https://github.com/hieudoanm/neo.bank';
+const LOGO =
+  process.env.NODE_ENV === 'production'
+    ? '/neo.bank/logo-light.svg'
+    : '/logo-light.svg';
+const NAV_LINKS = [
+  { label: 'Features', href: '/#features' },
+  { label: 'Security', href: '/#security' },
+  { label: 'How it works', href: '/#how-it-works' },
+  { label: 'Install', href: '/#install' },
+];
+
+const DESCRIPTION =
+  'NEO Bank is an event-driven banking platform demo: register in minutes, check your balance in real time, and send money instantly with bank-grade security.';
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://hieudoanm.github.io/neo.bank/'),
+  title: {
+    default: 'NEO Bank — Instant transfers, no waiting',
+    template: '%s — neo.bank',
+  },
+  description: DESCRIPTION,
+  keywords: [
+    'banking',
+    'fintech',
+    'transfers',
+    'microservices',
+    'Kafka',
+    'Cassandra',
+    'Go',
+    'React',
+    'event-driven',
+  ],
+  authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm/neo.bank' }],
+  category: 'finance',
+  openGraph: {
+    siteName: 'NEO Bank',
+    type: 'website',
+    title: 'NEO Bank — Instant transfers, no waiting',
+    description: DESCRIPTION,
+    url: 'https://hieudoanm.github.io/neo.bank/',
+    images: ['/og.png'],
+  },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
+};
+
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'NEO Bank',
+      url: 'https://hieudoanm.github.io/neo.bank/',
+      description: DESCRIPTION,
+    },
+    {
+      '@type': 'WebApplication',
+      name: 'NEO Bank',
+      applicationCategory: 'FinanceApplication',
+      description:
+        'Event-driven banking platform demo — instant transfers, real-time balances, bank-grade security.',
+      url: 'https://hieudoanm.github.io/neo.bank/',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  ],
+};
+
+interface RootLayoutProps {
+  children: ReactNode;
+}
+
+const RootLayout: FC<RootLayoutProps> = ({ children }) => (
+  <html
+    lang="en"
+    data-theme="neo-bank"
+    suppressHydrationWarning
+    className={`scroll-smooth antialiased motion-reduce:scroll-auto ${inter.className}`}>
+    <body className="bg-base-100 text-base-content m-0 leading-relaxed">
+      <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+      />
+      <Navbar
+        name="NEO Bank"
+        logoSrc={LOGO}
+        links={NAV_LINKS}
+        githubUrl={GITHUB}
+      />
+      {children}
+      <Footer
+        name="neo.bank"
+        tagline="A portfolio demonstration — not a financial product"
+        githubUrl={GITHUB}
+      />
+    </body>
+  </html>
+);
+
+export default RootLayout;

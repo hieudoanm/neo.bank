@@ -2,47 +2,72 @@
 
 ## Overview
 
-Static landing page for NEO Bank. A single `index.html` + `styles.css` +
-`assets/` — no framework, no build step, no JavaScript except a tiny year-injection snippet. Deployed to GitHub
-Pages as-is at `https://hieudoanm.github.io/neo.bank/`.
-
-## Conventions
-
-- **Fonts:** Inter (sans) loaded via the Google Fonts `<link>` in `index.html`; mono stack `ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace`. Tokens: `--font-sans` / `--font-mono`. Do not add other typefaces.
-
-- Keep it dependency-free: edit `index.html`/`styles.css` directly.
-- Asset URLs are relative (`styles.css`, `assets/…`, `favicon.svg`) so the
-  page works under the `/neo.bank/` Pages base path and from `file://`.
-  Raster assets live in `assets/`; root-level files are the standard
-  metadata set (`robots.txt`, `sitemap.xml`, `humans.txt`, `404.html`,
-  `favicon.*`, `og.png`).
-- Light theme only; design follows the "AI unslop" rules (see
-  `hieudoanm/notes/ai-unslop-design.md` in the notes repo): no filler
-  badges, monospace only for code, one accent colour, real UI
-  screenshots instead of illustrations.
-- Keep it a landing page — the interactive app lives in
-  `packages/app`.
+Landing page for NEO Bank. Next.js 16 (App Router) static-export site + Tailwind
+CSS v4 + DaisyUI 5, deployed to GitHub Pages at
+`https://hieudoanm.github.io/neo.bank/` (project site — `basePath: "/neo.bank"`,
+`assetPrefix` likewise in production).
 
 ## Commands
 
-There are none — serve statically:
-
 ```bash
-python3 -m http.server 8000 -d packages/landing
+pnpm install
+pnpm run dev      # dev server (basePath applies)
+pnpm run build    # static export → out/ (uploaded to Pages by CI)
+pnpm run lint
+pnpm run typecheck
+pnpm run test         # vitest
+pnpm run test:coverage  # vitest + v8, 80% thresholds enforced
 ```
 
-## Footer
+## Structure
 
-The footer follows the shared contract: `© {year} {repo-name}` (lowercase
-repo name, dynamic year via `<span id="year">` + the year script), a
-one-line tagline/license descriptor, and a right-aligned `<nav
-aria-label="Footer">` with exactly two links — `GitHub` (repo root) and
-`README` (`<repo>#readme`), both `target="_blank" rel="noreferrer"`.
+- `src/app/layout.tsx` — metadata, fonts, theme init script, and the global
+  `Navbar`/`Footer`.
+- `src/app/page.tsx` — landing content as props/data passed to the shared
+  components, plus the install `Terminal` block and screenshot figures.
+- `src/components/molecules/` — shared components (`Navbar`, `Hero`, `Features`,
+  `CTA`, `Footer`, `SectionHead`, `ThemeToggle`). These files are
+  **byte-identical across all `hieudoanm/*/packages/landing` repos** (only the
+  theme names in `ThemeToggle` differ per repo) — do not fork them; pass content
+  via props instead.
+- `src/app/globals.css` — Tailwind v4 import + the custom DaisyUI
+  `neo-bank`/`neo-bank-dark` themes.
+- `public/` — `favicon.*`, `logo*.svg`, `og.png`, `dashboard.png`,
+  `transactions.png`, `robots.txt`, `sitemap.xml`, `humans.txt`, `llms.txt`,
+  served under `/neo.bank/` in production.
 
-## Features & CTA sections
+## Conventions
 
-`#features` and `#install` follow the shared template: centered
-`.section-head` (h2 + one supporting paragraph), a `.grid-3` card grid
-(`article.card` = `.card-icon` + h3 + p), and a closing CTA section on the
-alt background (`.section-alt`, `.container-narrow`) ending in a
-`.cta-row` with a primary `btn-lg` action plus at most one ghost button.
+- Keep `output: "export"` in `next.config.ts` — the site must build to static
+  HTML in `out/`; no server features, no API routes, no `next/image`
+  optimization (screenshots are plain `<img>`).
+- `basePath`/`assetPrefix` are `/neo.bank` in production only (`''` in dev — see
+  `next.config.ts`); `next/link` and metadata get it automatically, raw asset
+  URLs must include it (see `BASE` in `page.tsx`, `LOGO` in `layout.tsx`).
+- Themes are `neo-bank` (light, default) and `neo-bank-dark`; `ThemeToggle`
+  persists the choice in `localStorage` under `neo-bank-theme`, and the init
+  script in `layout.tsx` must stay in sync with those names.
+- Fonts: Inter via `next/font`; terminal/code uses DaisyUI `mockup-code`.
+- Design follows the "AI unslop" rules: no filler badges, monospace only for
+  code/commands, real UI screenshots instead of illustrations.
+- Footer follows the shared contract: `© {year} {repo-name}` (lowercase repo
+  name, dynamic year), a one-line tagline/license descriptor, and a
+  right-aligned `<nav aria-label="Footer">` with exactly two links — `GitHub`
+  (repo root) and `README` (`<repo>#readme`), both
+  `target="_blank" rel="noreferrer"`.
+- `#features`, `#security`, `#how-it-works`, and `#install` follow the shared
+  template: centered `.section-head`-style blocks, card grids, and closing CTA
+  buttons. Keep copy and link targets per-repo.
+- NEO Bank is a portfolio demonstration — synthetic data, no real money; keep
+  that disclaimer visible.
+
+## Verify
+
+```bash
+pnpm --filter @neo.bank/landing typecheck
+pnpm --filter @neo.bank/landing lint
+pnpm --filter @neo.bank/landing test
+pnpm --filter @neo.bank/landing build   # inspect out/ for /neo.bank/ paths
+```
+
+Keep test coverage at or above 80% for new and changed code.

@@ -1,24 +1,33 @@
-# @neo-bank/landing
+# @neo.bank/landing
 
-Static landing page for [NEO Bank](https://github.com/hieudoanm/neo.bank) —
-"Instant transfers, no waiting". Plain HTML/CSS, no build step.
+Landing page for [NEO Bank](https://github.com/hieudoanm/neo.bank) — "Instant
+transfers, no waiting". Next.js 16 static export + Tailwind CSS v4 + DaisyUI,
+deployed to GitHub Pages at <https://hieudoanm.github.io/neo.bank/>
+(`basePath: /neo.bank` in production).
 
-Deployed to GitHub Pages at <https://hieudoanm.github.io/neo.bank/>.
-
-## Files
-
-| File | Purpose |
-| ---- | ------- |
-| `index.html` | Single-page markup |
-| `styles.css` | All styling |
-| `assets/` | Images and SVG logos referenced by the page |
-| `favicon.svg`, `favicon.ico` | Browser icons |
-| `og.png` | Social share image (1200×630) |
-| `robots.txt`, `sitemap.xml`, `humans.txt` | Crawler/credit metadata |
-| `404.html` | GitHub Pages 404 page |
-
-## Preview
+## Commands
 
 ```bash
-python3 -m http.server 8000 -d packages/landing
+pnpm install
+pnpm dev        # next dev on :3000 (no basePath in dev)
+pnpm build      # static export → out/
+pnpm typecheck && pnpm lint && pnpm test
 ```
+
+## Structure
+
+- `src/app/layout.tsx` — metadata, Inter font, theme init script, Navbar/Footer
+- `src/app/page.tsx` — hero, features, security, how-it-works, install
+- `src/app/globals.css` — Tailwind + custom DaisyUI `neo-bank`/`neo-bank-dark`
+  themes
+- `src/components/molecules/` — shared
+  Navbar/Hero/Features/CTA/Footer/SectionHead/ThemeToggle (byte-identical across
+  `hieudoanm/*/packages/landing` repos — do not fork)
+- `public/` — favicon, logo, og.png, screenshots, robots/sitemap/humans/llms.txt
+
+## Conventions
+
+- Static export only (`output: "export"`); no server features or API routes.
+- Themes are `neo-bank` (light, default) and `neo-bank-dark` via `data-theme` on
+  `<html>`; `ThemeToggle` persists to `localStorage` under `neo-bank-theme`.
+- Inter via `next/font`; screenshots are plain `<img>` (`images.unoptimized`).
