@@ -3,9 +3,9 @@
   "version": "0.0.1",
   "private": true,
   "description": "NEO Bank",
-  "license": "GPL-3.0",
+  "license": "MIT",
   "author": {
-    "name": "Hieu Doan",
+    "name": "hieudoanm",
     "email": "hieu.doan.professional@gmail.com",
     "url": "https://hieudoanm.github.io"
   },
