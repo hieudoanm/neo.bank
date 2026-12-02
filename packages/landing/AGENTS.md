@@ -61,7 +61,7 @@ pnpm run test:coverage  # vitest + v8, 80% thresholds enforced
 - NEO Bank is a portfolio demonstration — synthetic data, no real money; keep
   that disclaimer visible.
 
-## Verify
+## Validation
 
 ```bash
 pnpm --filter @neo.bank/landing typecheck
