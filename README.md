@@ -24,8 +24,8 @@ built as an event-driven microservices system.
   history.
 - **API gateway** — routing, JWT enforcement, rate limiting and CORS in front
   of all services.
-- **Production-shaped infra** — Docker Compose for local dev; Terraform +
-  Kubernetes manifests under `infrastructure/`.
+- **Production-shaped infra** — Docker Compose for local dev; cloud deployment
+  (Terraform + Kubernetes) is planned — see `docs/11-deployment.md`.
 
 ## Architecture
 
@@ -38,22 +38,24 @@ service owns its own Cassandra keyspace.
 - **Backend**: Go 1.22+ microservices (Gin, Cassandra via gocql, Kafka).
 - **Frontend**: React 19 + TypeScript, TanStack Query, Tailwind/daisyUI.
 - **Infra**: Docker Compose for local development; Terraform + Kubernetes
-  manifests under `infrastructure/` for cloud deployment.
+  cloud deployment is planned (see `docs/11-deployment.md`).
 
 ## Repository layout
 
 ```text
+works/                 # Go microservices, one module each
+  api-gateway/         # Routing, JWT auth enforcement, rate limiting, CORS
+  auth/                # Registration, login, JWT issuance, refresh tokens
+  accounts/            # Account balances (LWT/paxos updates)
+  transfer/            # Transfer saga orchestrator
+  transactions/        # Transaction read model (Kafka projection)
 packages/
-  backend/
-    api-gateway/      # Routing, JWT auth enforcement, rate limiting, CORS
-    auth/             # Registration, login, JWT issuance, refresh tokens
-    accounts/         # Account balances (LWT/paxos updates)
-    transfer/         # Transfer saga orchestrator
-    transactions/     # Transaction read model (Kafka projection)
-  frontend/app/       # React + TypeScript SPA
-infrastructure/       # Terraform (AWS/GCP) and Kubernetes manifests
-docs/                 # Normative project documentation (start at docs/README.md)
-scripts/              # Coverage enforcement and other helpers
+  app/                 # React + TypeScript SPA
+  landing/             # Static landing page (deployed to GitHub Pages)
+docker-compose.yaml    # Local topology: gateway + services + frontend + cassandra + kafka
+docs/                  # Normative project documentation (start at docs/README.md)
+scripts/               # Coverage enforcement and install helpers
+.github/workflows/     # CI
 ```
 
 ## Get Started

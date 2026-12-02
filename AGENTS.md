@@ -8,20 +8,20 @@ NEO Bank is a full-stack banking application demonstrating core financial operat
 
 Read `docs/` before implementing. The documents are normative:
 
-| Document                         | Governs                                                |
-| -------------------------------- | ------------------------------------------------------ |
-| `docs/00-overview.md`            | Product vision and scope                               |
-| `docs/01-requirements.md`        | Functional/non-functional requirements (`FR-`, `NFR-`) |
-| `docs/02-features.md`            | User-visible behaviour                                 |
-| `docs/03-user-stories.md`        | User goals and acceptance scenarios                    |
-| `docs/04-architecture.md`        | Module boundaries, request lifecycle, tenancy          |
-| `docs/05-data-model.md`          | Schema, constraints, state transitions                 |
-| `docs/06-api-specification.md`   | REST contract, status codes, error envelope            |
-| `docs/07-ui-ux-design.md`        | UI tokens, layout, states, accessibility               |
-| `docs/08-tech-stack.md`          | Allowed technologies and dependency policy             |
-| `docs/09-testing-strategy.md`    | Test layers, fixtures, acceptance criteria             |
-| `docs/10-implementation-plan.md` | Phased delivery plan                                   |
-| `docs/11-deployment.md`          | CI, Docker Compose, and cloud deployment                |
+| Document                         | Governs                                                      |
+| -------------------------------- | ------------------------------------------------------------ |
+| `docs/00-overview.md`            | Product vision and scope                                     |
+| `docs/01-requirements.md`        | Functional/non-functional requirements (`FR-`, `NFR-`)       |
+| `docs/02-features.md`            | User-visible behaviour                                       |
+| `docs/03-user-stories.md`        | User goals and acceptance scenarios                          |
+| `docs/04-architecture.md`        | Module boundaries, request lifecycle, tenancy                |
+| `docs/05-data-model.md`          | Schema, constraints, state transitions                       |
+| `docs/06-api-specification.md`   | REST contract, status codes, error envelope                  |
+| `docs/07-ui-ux-design.md`        | UI tokens, layout, states, accessibility                     |
+| `docs/08-tech-stack.md`          | Allowed technologies and dependency policy                   |
+| `docs/09-testing-strategy.md`    | Test layers, fixtures, acceptance criteria                   |
+| `docs/10-implementation-plan.md` | Phased delivery plan                                         |
+| `docs/11-deployment.md`          | CI, Docker Compose, and cloud deployment                     |
 | `docs/12-operations.md`          | Operations: backup, monitoring, security, rollback, recovery |
 
 When an implementation and a document disagree, stop and resolve the disagreement explicitly rather than silently choosing one.
@@ -30,37 +30,36 @@ When an implementation and a document disagree, stop and resolve the disagreemen
 
 ```text
 neo.bank/
+├── works/                  # Go microservices, one module each (go.work workspace)
+│   ├── api-gateway/        # Go API gateway (routing, auth enforcement, rate limiting)
+│   ├── auth/               # Go Auth Service (auth_keyspace: users, refresh_tokens, audit_events)
+│   ├── accounts/           # Go Account Service (account_keyspace: accounts, accounts_by_user, processed_commands, audit_events)
+│   ├── transfer/           # Go Transfer Service — saga orchestrator (transfer_keyspace: transfers, transfers_by_account, idempotency_keys, audit_events)
+│   └── transactions/       # Go Transaction Service — read model (transaction_keyspace: transactions, audit_events)
 ├── packages/
-│   ├── backend/
-│   │   ├── api-gateway/      # Go API gateway (routing, auth enforcement, rate limiting)
-│   │   ├── auth/             # Go Auth Service (auth_keyspace: users, refresh_tokens, audit_events)
-│   │   ├── accounts/         # Go Account Service (account_keyspace: accounts, accounts_by_user, processed_commands, audit_events)
-│   │   ├── transfer/         # Go Transfer Service — saga orchestrator (transfer_keyspace: transfers, transfers_by_account, idempotency_keys, audit_events)
-│   │   └── transactions/     # Go Transaction Service — read model (transaction_keyspace: transactions, audit_events)
-│   └── frontend/
-│       └── app/              # React + TypeScript frontend
-├── infrastructure/          # Terraform (AWS/GCP) and Kubernetes manifests (infrastructure/kubernetes/<service>/)
-├── docker-compose.yaml      # Local topology: gateway + 4 services + frontend + cassandra + kafka + zookeeper
-├── Makefile                 # Convenience commands
-├── docs/                    # Normative project documentation
-└── .github/workflows/       # CI
+│   ├── app/                # React + TypeScript frontend
+│   └── landing/            # Static landing page (GitHub Pages)
+├── docker-compose.yaml     # Local topology: gateway + 4 services + frontend + cassandra + kafka + zookeeper
+├── Makefile                # Convenience commands
+├── docs/                   # Normative project documentation
+└── .github/workflows/      # CI
 ```
 
-Each service is an independent Go module with its own entry point, migrations, Cassandra keyspace, and Kubernetes manifests. No service reads or writes another service's keyspace; cross-service interaction happens through the API gateway, explicit service APIs, and Kafka.
+Each service is an independent Go module with its own entry point, migrations, and Cassandra keyspace. Kubernetes manifests are planned under `infrastructure/kubernetes/<service>/` (not yet committed — see `docs/11-deployment.md`). No service reads or writes another service's keyspace; cross-service interaction happens through the API gateway, explicit service APIs, and Kafka.
 
 Do not create empty placeholder modules. Prefer a small, coherent implementation.
 
 ## 3. Toolchain
 
-| Area           | Tool                                                                      |
-| -------------- | ------------------------------------------------------------------------- |
-| Go             | Go 1.22+, Gin, golangci-lint, go vet, go test, testify                    |
-| Node           | pnpm, version pinned in package.json and CI                                |
-| Backend lint   | golangci-lint, go vet                                                      |
-| Backend tests  | Go testing, testify (real Cassandra and Kafka in CI)                        |
-| Frontend lint  | ESLint, Prettier                                                           |
-| Frontend types | TypeScript (`tsc --noEmit`)                                               |
-| Frontend tests | Vitest, @testing-library/react, Playwright (E2E)                          |
+| Area           | Tool                                                                                                |
+| -------------- | --------------------------------------------------------------------------------------------------- |
+| Go             | Go 1.22+, Gin, gofmt, go vet, go test, testify                                                      |
+| Node           | pnpm, version pinned in package.json and CI                                                         |
+| Backend lint   | gofmt, go vet                                                                                       |
+| Backend tests  | Go testing, testify (fakes; Cassandra/Kafka integration tests skip when the service is unavailable) |
+| Frontend lint  | ESLint, Prettier                                                                                    |
+| Frontend types | TypeScript (`tsc --noEmit`)                                                                         |
+| Frontend tests | Vitest, @testing-library/react, Playwright (E2E)                                                    |
 
 Run the relevant checks through the root Makefile or CI pipeline. Never weaken a check to make CI pass.
 
@@ -82,7 +81,7 @@ Each service lives in `works/<service>/` and is an independent Go module. It own
 - `internal/consumer/` — Kafka consumer logic.
 - `internal/producer/` — Kafka producer logic.
 
-Kubernetes manifests for each service live under `infrastructure/kubernetes/<service>/`. Health endpoints are served per service: gateway exposes `GET /healthz` and `GET /readyz` at the root, outside `/api/v1`.
+Kubernetes manifests for each service are planned under `infrastructure/kubernetes/<service>/` (not yet committed). Health endpoints are served per service: gateway exposes `GET /healthz` and `GET /readyz` at the root, outside `/api/v1`.
 
 Never import route handlers into business logic. Never expose database rows directly as API responses. Never read or write another service's keyspace; cross-service calls go through the gateway, explicit service APIs, or Kafka topics (`transfers`, `transfers.dlq`).
 
@@ -139,8 +138,8 @@ Never import route handlers into business logic. Never expose database rows dire
 ## 7. Testing conventions
 
 1. Tests assert observable behaviour, not internal implementation.
-2. Cassandra-dependent tests use a real database, not mocks (CI provides Cassandra service).
-3. Kafka-dependent tests use a real Kafka instance, not mocks (CI provides Kafka service).
+2. Cassandra-dependent tests use a real database, not mocks. They are marked so they skip deliberately when Cassandra is unavailable; CI does not currently provision Cassandra.
+3. Kafka-dependent tests use a real Kafka instance, not mocks. They are marked so they skip deliberately when Kafka is unavailable; CI does not currently provision Kafka.
 4. Account isolation and authorisation are always tested negatively.
 5. Consumer tests assume duplicate message delivery and idempotency.
 6. Fixtures are synthetic and deterministic. Never commit real financial data.
