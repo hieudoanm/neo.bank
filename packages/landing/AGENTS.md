@@ -31,7 +31,7 @@ pnpm run test:coverage  # vitest + v8, 80% thresholds enforced
   theme names in `ThemeToggle` differ per repo) — do not fork them; pass content
   via props instead.
 - `src/app/globals.css` — Tailwind v4 import + the custom DaisyUI
-  `neo-bank`/`neo-bank-dark` themes.
+  `neo-bank-light`/`neo-bank-dark` themes.
 - `public/` — `favicon.*`, `logo*.svg`, `og.png`, `dashboard.png`,
   `transactions.png`, `robots.txt`, `sitemap.xml`, `humans.txt`, `llms.txt`,
   served under `/neo.bank/` in production.
@@ -44,7 +44,7 @@ pnpm run test:coverage  # vitest + v8, 80% thresholds enforced
 - `basePath`/`assetPrefix` are `/neo.bank` in production only (`''` in dev — see
   `next.config.ts`); `next/link` and metadata get it automatically, raw asset
   URLs must include it (see `BASE` in `page.tsx`, `LOGO` in `layout.tsx`).
-- Themes are `neo-bank` (light, default) and `neo-bank-dark`; `ThemeToggle`
+- Themes are `neo-bank-light` and `neo-bank-dark` (dark default); `ThemeToggle`
   persists the choice in `localStorage` under `neo-bank-theme`, and the init
   script in `layout.tsx` must stay in sync with those names.
 - Fonts: Inter via `next/font`; terminal/code uses DaisyUI `mockup-code`.
