@@ -1,12 +1,14 @@
 @import 'tailwindcss';
 
 @plugin 'daisyui' {
-  themes: neo-bank --default;
+  themes:
+    neo-bank-dark --default,
+    neo-bank-light;
 }
 
 @plugin 'daisyui/theme' {
-  name: 'neo-bank';
-  default: true;
+  name: 'neo-bank-light';
+  default: false;
   prefersdark: false;
   color-scheme: 'light';
   --color-base-100: #ffffff;
@@ -41,13 +43,13 @@
 
 @plugin 'daisyui/theme' {
   name: 'neo-bank-dark';
-  default: false;
-  prefersdark: false;
+  default: true;
+  prefersdark: true;
   color-scheme: 'dark';
-  --color-base-100: #0f172a;
-  --color-base-200: #1e293b;
-  --color-base-300: #334155;
-  --color-base-content: #f1f5f9;
+  --color-base-100: #121212;
+  --color-base-200: #181818;
+  --color-base-300: #282828;
+  --color-base-content: #ffffff;
   --color-primary: #2563eb;
   --color-primary-content: #ffffff;
   --color-secondary: #1d4ed8;
@@ -55,8 +57,8 @@
   --color-accent: #3b82f6;
   --color-accent-content: #ffffff;
   /* neutral stays dark in both themes — mockup-code terminals use it */
-  --color-neutral: oklch(14% 0.005 285.823);
-  --color-neutral-content: oklch(92% 0.004 286.32);
+  --color-neutral: #535353;
+  --color-neutral-content: #ffffff;
   --color-info: oklch(74% 0.16 232.661);
   --color-info-content: oklch(29% 0.066 243.157);
   --color-success: oklch(76% 0.177 163.223);
@@ -77,7 +79,7 @@
 
 /* theme toggle icons: moon shows in light mode, sun in dark mode */
 [data-theme='neo-bank-dark'] .theme-icon-moon,
-[data-theme='neo-bank'] .theme-icon-sun {
+[data-theme='neo-bank-light'] .theme-icon-sun {
   display: none;
 }
 
