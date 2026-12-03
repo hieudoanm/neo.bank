@@ -24,6 +24,8 @@ const NAV_LINKS = [
 const DESCRIPTION =
   'NEO Bank is an event-driven banking platform demo: register in minutes, check your balance in real time, and send money instantly with bank-grade security.';
 
+const BASE = process.env.NODE_ENV === 'production' ? '/neo.bank' : '';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/neo.bank/'),
   title: {
@@ -44,6 +46,12 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm/neo.bank' }],
   category: 'finance',
+  icons: {
+    icon: [
+      { url: `${BASE}/favicon.ico`, sizes: 'any' },
+      { url: `${BASE}/favicon.svg`, type: 'image/svg+xml' },
+    ],
+  },
   openGraph: {
     siteName: 'NEO Bank',
     type: 'website',
