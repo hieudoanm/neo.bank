@@ -32,7 +32,7 @@ const TK: Record<TokKind, string> = {
   prompt: 'text-accent select-none',
   cmd: 'font-semibold text-sky-300',
   flag: 'text-amber-400',
-  dim: 'text-slate-400',
+  dim: 'text-base-content/50',
   ok: 'text-gray-200',
   out: 'text-gray-200',
 };
