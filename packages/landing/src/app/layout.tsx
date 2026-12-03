@@ -12,7 +12,7 @@ const inter = Inter({ subsets: ['latin'] });
 const GITHUB = 'https://github.com/hieudoanm/neo.bank';
 const LOGO =
   process.env.NODE_ENV === 'production'
-    ? '/neo.bank/logo-light.svg'
+    ? '/neo.bank/logo.svg'
     : '/logo-light.svg';
 const NAV_LINKS = [
   { label: 'Features', href: '/#features' },
