@@ -18,7 +18,7 @@ describe('RootLayout', () => {
         <p>content</p>
       </RootLayout>
     );
-    expect(screen.getAllByText('NEO Bank').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Open Bank').length).toBeGreaterThan(0);
     expect(screen.getByText(/A portfolio demonstration/)).toBeInTheDocument();
   });
 });

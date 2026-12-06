@@ -1,6 +1,6 @@
-# AGENTS.md — neo.bank
+# AGENTS.md — open.bank
 
-NEO Bank — a full-stack banking application demonstrating core financial
+Open Bank — a full-stack banking application demonstrating core financial
 operations (registration, auth, balance inquiry, transfers) as event-driven
 Go microservices behind an API gateway, with a React/TypeScript frontend.
 Portfolio demo: synthetic data, no real money.
@@ -28,7 +28,7 @@ rules split into `docs/agent-rules/`.
 ## Structure
 
 ```text
-neo.bank/
+open.bank/
 ├── works/                  # Go microservices, one module each (go.work workspace)
 │   ├── api-gateway/        # Go API gateway (routing, auth, rate limiting)
 │   ├── auth/               # Go Auth Service

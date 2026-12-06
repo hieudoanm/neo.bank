@@ -1,6 +1,6 @@
-# NEO Bank — Cassandra Best Practices
+# Open Bank — Cassandra Best Practices
 
-_Backend · part of the [NEO Bank tech stack](../../08-tech-stack.md) decision record · see the [backend index](./README.md)._
+_Backend · part of the [Open Bank tech stack](../../08-tech-stack.md) decision record · see the [backend index](./README.md)._
 
 ## 1. Schema Organization
 
@@ -29,18 +29,18 @@ Rules:
 
 Model from access patterns, not from entities. Decide the query, then design the table.
 
-| Query                                              | Table                  | Key                                      |
-| -------------------------------------------------- | ---------------------- | ---------------------------------------- |
-| Balance by account                                  | `accounts`             | `account_id`                             |
-| Accounts by user                                    | `accounts_by_user`     | `((user_id), account_id)`                |
-| User by email (login)                               | `users_by_email`       | `(email)`                                |
-| Refresh token lookup                                | `refresh_tokens`       | `(token_hash)`                           |
-| Refresh tokens by user                              | `refresh_tokens_by_user` | `((user_id), token_hash)`              |
-| Transfer by ID                                      | `transfers`            | `(transfer_id)`                          |
-| Transfers by account                                | `transfers_by_account` | `((account_id), transfer_id)`            |
-| Transactions by account, newest first               | `transactions`         | `((account_id), created_at, transaction_id)` |
-| Idempotency key lookup                              | `idempotency_keys`     | `(idempotency_key)`                      |
-| Audit events by time                                | `audit_events`         | `((service, day), timestamp, event_id)`  |
+| Query                                 | Table                    | Key                                          |
+| ------------------------------------- | ------------------------ | -------------------------------------------- |
+| Balance by account                    | `accounts`               | `account_id`                                 |
+| Accounts by user                      | `accounts_by_user`       | `((user_id), account_id)`                    |
+| User by email (login)                 | `users_by_email`         | `(email)`                                    |
+| Refresh token lookup                  | `refresh_tokens`         | `(token_hash)`                               |
+| Refresh tokens by user                | `refresh_tokens_by_user` | `((user_id), token_hash)`                    |
+| Transfer by ID                        | `transfers`              | `(transfer_id)`                              |
+| Transfers by account                  | `transfers_by_account`   | `((account_id), transfer_id)`                |
+| Transactions by account, newest first | `transactions`           | `((account_id), created_at, transaction_id)` |
+| Idempotency key lookup                | `idempotency_keys`       | `(idempotency_key)`                          |
+| Audit events by time                  | `audit_events`           | `((service, day), timestamp, event_id)`      |
 
 Every non-primary-key access path is a **lookup table** written by the owning service, never a secondary index — both because indexes scale poorly in Cassandra and because Amazon Keyspaces rejects `CREATE INDEX`.
 
@@ -92,12 +92,12 @@ Rules:
 
 ### Consistency levels
 
-| Operation                        | Production (RF=3) | Local / CI (RF=1)    |
-| -------------------------------- | ------------------ | -------------------- |
-| Reads                            | `gocql.Quorum`     | `gocql.One`          |
-| Writes (non-LWT)                 | `gocql.Quorum`     | `gocql.One`          |
-| Lightweight transactions (paxos) | `gocql.Serial`     | `gocql.Serial`       |
-| Read-after-write on own balance  | `gocql.Quorum`     | `gocql.One`          |
+| Operation                        | Production (RF=3) | Local / CI (RF=1) |
+| -------------------------------- | ----------------- | ----------------- |
+| Reads                            | `gocql.Quorum`    | `gocql.One`       |
+| Writes (non-LWT)                 | `gocql.Quorum`    | `gocql.One`       |
+| Lightweight transactions (paxos) | `gocql.Serial`    | `gocql.Serial`    |
+| Read-after-write on own balance  | `gocql.Quorum`    | `gocql.One`       |
 
 Set consistency explicitly at the query, and keep timeouts bounded so a slow node fails loudly. The level comes from configuration (environment), never from a hard-coded constant in shared code: a single-node cluster running `QUORUM` is meaningless, and asserting RF=3 locally would fail. Keyspaces in AWS honours `QUORUM`/`SERIAL` against its managed RF=3.
 

@@ -1,6 +1,6 @@
-# NEO Bank — React Best Practices
+# Open Bank — React Best Practices
 
-_Frontend · Core · part of the [NEO Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [core index](./README.md)._
+_Frontend · Core · part of the [Open Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [core index](./README.md)._
 
 This document covers React-proper concerns: components, client state, UI states, accessibility, and performance. Sibling documents own the surrounding stack:
 
@@ -43,7 +43,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { FormField } from '@/components/forms/FormField';
-import { transferSchema, type CreateTransferRequest } from '@/lib/validation/transfer';
+import {
+  transferSchema,
+  type CreateTransferRequest
+} from '@/lib/validation/transfer';
 
 interface TransferFormProps {
   onSubmit: (data: CreateTransferRequest) => Promise<void>;
@@ -53,7 +56,7 @@ interface TransferFormProps {
 export const TransferForm = ({ onSubmit, isLoading }: TransferFormProps) => {
   const form = useForm<CreateTransferRequest>({
     resolver: zodResolver(transferSchema),
-    defaultValues: { destinationAccountId: '', amount: 0 },
+    defaultValues: { destinationAccountId: '', amount: 0 }
   });
 
   return (
@@ -114,11 +117,18 @@ type AuthAction =
   | { type: 'LOGOUT' }
   | { type: 'REFRESH'; payload: { accessToken: string } };
 
-const AuthContext = createContext<{ state: AuthState; dispatch: React.Dispatch<AuthAction> } | null>(null);
+const AuthContext = createContext<{
+  state: AuthState;
+  dispatch: React.Dispatch<AuthAction>;
+} | null>(null);
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [state, dispatch] = useReducer(authReducer, initialState);
-  return <AuthContext.Provider value={{ state, dispatch }}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={{ state, dispatch }}>
+      {children}
+    </AuthContext.Provider>
+  );
 };
 
 export const useAuth = () => {
@@ -142,8 +152,15 @@ Every data screen renders all of these states. Data itself comes from the query 
 ```tsx
 // components/features/TransactionList.tsx
 export const TransactionList = () => {
-  const { data, isLoading, isError, error, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    useTransactions();
+  const {
+    data,
+    isLoading,
+    isError,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage
+  } = useTransactions();
 
   if (isLoading) return <TransactionListSkeleton />;
   if (isError) return <ErrorState error={error} />;
@@ -151,11 +168,17 @@ export const TransactionList = () => {
 
   return (
     <div className="space-y-3">
-      {data.pages.flatMap((page) => page.transactions).map((tx) => (
-        <TransactionItem key={tx.id} transaction={tx} />
-      ))}
+      {data.pages
+        .flatMap((page) => page.transactions)
+        .map((tx) => (
+          <TransactionItem key={tx.id} transaction={tx} />
+        ))}
       {hasNextPage && (
-        <Button onClick={() => fetchNextPage()} disabled={isFetchingNextPage} variant="outline">
+        <Button
+          onClick={() => fetchNextPage()}
+          disabled={isFetchingNextPage}
+          variant="outline"
+        >
           {isFetchingNextPage ? 'Loading...' : 'Load more'}
         </Button>
       )}

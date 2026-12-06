@@ -13,10 +13,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
-	"github.com/hieudoanm/neo.bank/works/accounts/internal/api/handlers"
-	"github.com/hieudoanm/neo.bank/works/accounts/internal/api/middleware"
-	"github.com/hieudoanm/neo.bank/works/accounts/internal/core/auth"
-	"github.com/hieudoanm/neo.bank/works/accounts/internal/services"
+	"github.com/hieudoanm/open.bank/works/accounts/internal/api/handlers"
+	"github.com/hieudoanm/open.bank/works/accounts/internal/api/middleware"
+	"github.com/hieudoanm/open.bank/works/accounts/internal/core/auth"
+	"github.com/hieudoanm/open.bank/works/accounts/internal/services"
 )
 
 func testRouter(t *testing.T) (*gin.Engine, *rsa.PrivateKey) {

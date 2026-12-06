@@ -1,4 +1,4 @@
-# NEO Bank — UI/UX Design — Iconography
+# Open Bank — UI/UX Design — Iconography
 
 _Part of [07-ui-ux-design.md](../../07-ui-ux-design.md)._
 
@@ -8,14 +8,14 @@ Defines icon style, sizing, semantics, and accessibility requirements. Icons are
 
 ## Icon Set
 
-NEO Bank uses a single, consistent icon set: **Phosphor Icons**, consumed through **`react-icons`** (the `react-icons/pi` entry point, [react-icons.github.io/react-icons/icons/pi](https://react-icons.github.io/react-icons/icons/pi/)). Mixing icon sets is prohibited, and icons must never be hand-authored as bespoke inline SVG.
+Open Bank uses a single, consistent icon set: **Phosphor Icons**, consumed through **`react-icons`** (the `react-icons/pi` entry point, [react-icons.github.io/react-icons/icons/pi](https://react-icons.github.io/react-icons/icons/pi/)). Mixing icon sets is prohibited, and icons must never be hand-authored as bespoke inline SVG.
 
 Install `react-icons` and import each icon as a React component (`Pi<Name>`); every icon renders `currentColor` and inherits its size from `font-size`:
 
 ```tsx
 import { PiLock, PiSun } from 'react-icons/pi';
 
-<PiLock aria-hidden="true" className="icon-sm text-text-tertiary" />
+<PiLock aria-hidden="true" className="icon-sm text-text-tertiary" />;
 ```
 
 | Property  | Value                                                                                              |

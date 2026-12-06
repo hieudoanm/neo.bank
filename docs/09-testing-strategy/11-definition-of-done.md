@@ -1,4 +1,4 @@
-# NEO Bank — Definition of Done (Testing)
+# Open Bank — Definition of Done (Testing)
 
 ## Purpose
 

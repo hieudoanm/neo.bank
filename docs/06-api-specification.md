@@ -1,8 +1,8 @@
-# NEO Bank — API Specification
+# Open Bank — API Specification
 
 ## 1. Purpose
 
-This document defines the REST API contract for NEO Bank, including endpoints, request/response models, status codes, and error handling.
+This document defines the REST API contract for Open Bank, including endpoints, request/response models, status codes, and error handling.
 
 The API must:
 
@@ -16,15 +16,15 @@ The API must:
 
 ## 2. Service Boundaries and API Files
 
-NEO Bank is decomposed into independently deployable microservices. Each service owns its OpenAPI specification:
+Open Bank is decomposed into independently deployable microservices. Each service owns its OpenAPI specification:
 
-| Service             | OpenAPI File                                                                  | Endpoints                                    | Owns                                                           |
-| ------------------- | ----------------------------------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------------- |
-| API Gateway         | [`api-gateway-openapi.yaml`](./06-api-specification/api-gateway/api-gateway-openapi.yaml)                 | `/healthz`, `/readyz` (root)                 | Routing, auth validation, rate limiting, CORS, correlation IDs |
-| Auth Service        | [`auth-service-openapi.yaml`](./06-api-specification/auth-service/auth-service-openapi.yaml)               | `/register`, `/login`, `/refresh`, `/logout` | Users, credentials, JWT issuance/refresh                       |
-| Account Service     | [`account-service-openapi.yaml`](./06-api-specification/account-service/account-service-openapi.yaml)         | `/accounts/{accountId}/balance`              | Accounts, balances                                             |
-| Transfer Service    | [`transfer-service-openapi.yaml`](./06-api-specification/transfer-service/transfer-service-openapi.yaml)       | `/transfers` (POST), `/transfers/{transferId}` (GET) | Transfer saga orchestration                                    |
-| Transaction Service | [`transaction-service-openapi.yaml`](./06-api-specification/transaction-service/transaction-service-openapi.yaml) | `/accounts/{accountId}/transactions`         | Transaction history read model                                 |
+| Service             | OpenAPI File                                                                                                      | Endpoints                                            | Owns                                                           |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------- |
+| API Gateway         | [`api-gateway-openapi.yaml`](./06-api-specification/api-gateway/api-gateway-openapi.yaml)                         | `/healthz`, `/readyz` (root)                         | Routing, auth validation, rate limiting, CORS, correlation IDs |
+| Auth Service        | [`auth-service-openapi.yaml`](./06-api-specification/auth-service/auth-service-openapi.yaml)                      | `/register`, `/login`, `/refresh`, `/logout`         | Users, credentials, JWT issuance/refresh                       |
+| Account Service     | [`account-service-openapi.yaml`](./06-api-specification/account-service/account-service-openapi.yaml)             | `/accounts/{accountId}/balance`                      | Accounts, balances                                             |
+| Transfer Service    | [`transfer-service-openapi.yaml`](./06-api-specification/transfer-service/transfer-service-openapi.yaml)          | `/transfers` (POST), `/transfers/{transferId}` (GET) | Transfer saga orchestration                                    |
+| Transaction Service | [`transaction-service-openapi.yaml`](./06-api-specification/transaction-service/transaction-service-openapi.yaml) | `/accounts/{accountId}/transactions`                 | Transaction history read model                                 |
 
 All service OpenAPI files live in [`./06-api-specification/`](./06-api-specification/). Each file is independently versioned and deployable with its service.
 
@@ -33,9 +33,9 @@ The Account Service also consumes saga commands and emits result events over Kaf
 ## 3. Base URL
 
 - Development: `http://localhost:8080/api/v1`
-- Production: `https://api.neo.bank/api/v1`
+- Production: `https://api.open.bank/api/v1`
 
-Gateway health endpoints (`/healthz`, `/readyz`) are served at the root (gateway servers: `http://localhost:8080` and `https://api.neo.bank`). All other endpoints are served under `/api/v1`.
+Gateway health endpoints (`/healthz`, `/readyz`) are served at the root (gateway servers: `http://localhost:8080` and `https://api.open.bank`). All other endpoints are served under `/api/v1`.
 
 ## 4. Authentication
 
@@ -68,31 +68,31 @@ All error responses follow this structure:
 
 ### Common Error Codes
 
-| Code                    | HTTP Status | Description                     |
-| ----------------------- | ----------- | ------------------------------- |
-| `VALIDATION_ERROR`      | 400         | Request validation failed (invalid amount, same-account transfer, malformed fields) |
-| `INSUFFICIENT_FUNDS`    | 422         | Insufficient funds              |
-| `UNAUTHORIZED`          | 401         | Missing or invalid auth         |
-| `INVALID_CREDENTIALS`   | 401         | Invalid credentials             |
-| `TOKEN_EXPIRED`         | 401         | Access token expired            |
-| `INVALID_REFRESH_TOKEN` | 401         | Invalid refresh token           |
-| `ACCOUNT_NOT_FOUND`     | 404         | Account not found               |
-| `TRANSFER_NOT_FOUND`    | 404         | Transfer not found              |
-| `EMAIL_ALREADY_REGISTERED` | 409      | Email already registered        |
-| `IDEMPOTENCY_KEY_EXISTS`| 409         | Idempotency key reused with different payload |
-| `RATE_LIMITED`          | 429         | Rate limit exceeded             |
-| `INTERNAL_ERROR`        | 500         | Internal server error           |
-| `SERVICE_UNAVAILABLE`   | 503         | Service unavailable             |
+| Code                       | HTTP Status | Description                                                                         |
+| -------------------------- | ----------- | ----------------------------------------------------------------------------------- |
+| `VALIDATION_ERROR`         | 400         | Request validation failed (invalid amount, same-account transfer, malformed fields) |
+| `INSUFFICIENT_FUNDS`       | 422         | Insufficient funds                                                                  |
+| `UNAUTHORIZED`             | 401         | Missing or invalid auth                                                             |
+| `INVALID_CREDENTIALS`      | 401         | Invalid credentials                                                                 |
+| `TOKEN_EXPIRED`            | 401         | Access token expired                                                                |
+| `INVALID_REFRESH_TOKEN`    | 401         | Invalid refresh token                                                               |
+| `ACCOUNT_NOT_FOUND`        | 404         | Account not found                                                                   |
+| `TRANSFER_NOT_FOUND`       | 404         | Transfer not found                                                                  |
+| `EMAIL_ALREADY_REGISTERED` | 409         | Email already registered                                                            |
+| `IDEMPOTENCY_KEY_EXISTS`   | 409         | Idempotency key reused with different payload                                       |
+| `RATE_LIMITED`             | 429         | Rate limit exceeded                                                                 |
+| `INTERNAL_ERROR`           | 500         | Internal server error                                                               |
+| `SERVICE_UNAVAILABLE`      | 503         | Service unavailable                                                                 |
 
 ## 6. Requirements Traceability
 
-| Requirement | Service     | Endpoints                                        |
-| ----------- | ----------- | ------------------------------------------------ |
-| FR-001..006 | Auth        | `POST /api/v1/register`                          |
+| Requirement | Service     | Endpoints                                                           |
+| ----------- | ----------- | ------------------------------------------------------------------- |
+| FR-001..006 | Auth        | `POST /api/v1/register`                                             |
 | FR-010..015 | Auth        | `POST /api/v1/login`, `POST /api/v1/refresh`, `POST /api/v1/logout` |
-| FR-020..024 | Account     | `GET /api/v1/accounts/{accountId}/balance`        |
-| FR-030..043 | Transfer    | `POST /api/v1/transfers`, `GET /api/v1/transfers/{transferId}` |
-| FR-050..052 | Transaction | `GET /api/v1/accounts/{accountId}/transactions`   |
+| FR-020..024 | Account     | `GET /api/v1/accounts/{accountId}/balance`                          |
+| FR-030..043 | Transfer    | `POST /api/v1/transfers`, `GET /api/v1/transfers/{transferId}`      |
+| FR-050..052 | Transaction | `GET /api/v1/accounts/{accountId}/transactions`                     |
 
 ## 7. Idempotency
 
@@ -116,11 +116,11 @@ The request body for `POST /api/v1/transfers` is `{ destinationAccountId, amount
 
 Rate limits are enforced **at the API Gateway** (the only component that sees every request), per IP for public auth endpoints and per authenticated user (JWT subject) for protected endpoints:
 
-| Endpoint                | Rate Limit                                           |
-| ----------------------- | ---------------------------------------------------- |
-| POST /register          | 100 req/min per IP                                    |
+| Endpoint                | Rate Limit                                                         |
+| ----------------------- | ------------------------------------------------------------------ |
+| POST /register          | 100 req/min per IP                                                 |
 | POST /login             | 100 req/min per IP; account lockout after 5 failed attempts/15 min |
-| Authenticated endpoints | 1000 req/min per user                                |
+| Authenticated endpoints | 1000 req/min per user                                              |
 
 Rate-limited responses include a `Retry-After` header:
 
@@ -133,7 +133,7 @@ Retry-After: 60
 CORS is restricted to the known frontend origin:
 
 ```
-Access-Control-Allow-Origin: https://app.neo.bank
+Access-Control-Allow-Origin: https://app.open.bank
 Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS
 Access-Control-Allow-Headers: Authorization, Content-Type, Idempotency-Key
 Access-Control-Max-Age: 86400
@@ -194,15 +194,15 @@ Clients should include this ID in support requests.
 
 Financial operations never run inside web request handlers. Transfers execute as a saga on the `transfers` Kafka topic; each service owns the commands it consumes and the events it produces. The balanced picture is:
 
-| Direction | Message | Producer | Consumer(s) |
-| --------- | ------- | -------- | ----------- |
-| Command | `account.debit.requested` | Transfer Service | Account Service |
-| Command | `account.credit.requested` | Transfer Service | Account Service |
-| Event | `account.debited` / `account.debit.failed` | Account Service | Transfer Service, Transaction Service |
-| Event | `account.credited` / `account.credit.failed` | Account Service | Transfer Service, Transaction Service |
-| Event | `transfer.initiated` | Transfer Service | Transfer Service (saga continuation) |
-| Event | `transfer.completed` / `transfer.failed` | Transfer Service | Transaction Service |
-| Event | `auth.user.created` | Auth Service | Account Service (account provisioning) |
+| Direction | Message                                      | Producer         | Consumer(s)                            |
+| --------- | -------------------------------------------- | ---------------- | -------------------------------------- |
+| Command   | `account.debit.requested`                    | Transfer Service | Account Service                        |
+| Command   | `account.credit.requested`                   | Transfer Service | Account Service                        |
+| Event     | `account.debited` / `account.debit.failed`   | Account Service  | Transfer Service, Transaction Service  |
+| Event     | `account.credited` / `account.credit.failed` | Account Service  | Transfer Service, Transaction Service  |
+| Event     | `transfer.initiated`                         | Transfer Service | Transfer Service (saga continuation)   |
+| Event     | `transfer.completed` / `transfer.failed`     | Transfer Service | Transaction Service                    |
+| Event     | `auth.user.created`                          | Auth Service     | Account Service (account provisioning) |
 
 Rules:
 

@@ -90,7 +90,7 @@ def to_postman(spec: dict) -> dict:
 
     collection = {
         "info": {
-            "name": info.get("title", "NEO Bank API"),
+            "name": info.get("title", "Open Bank API"),
             "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
             "description": info.get("description", ""),
             "version": info.get("version", "1.0.0"),

@@ -1,9 +1,9 @@
-# @neo.bank/landing
+# @open.bank/landing
 
-Landing page for [NEO Bank](https://github.com/hieudoanm/neo.bank) — "Instant
+Landing page for [Open Bank](https://github.com/hieudoanm/open.bank) — "Instant
 transfers, no waiting". Next.js 16 static export + Tailwind CSS v4 + DaisyUI,
-deployed to GitHub Pages at <https://hieudoanm.github.io/neo.bank/>
-(`basePath: /neo.bank` in production).
+deployed to GitHub Pages at <https://hieudoanm.github.io/open.bank/>
+(`basePath: /open.bank` in production).
 
 ## Commands
 
@@ -18,7 +18,7 @@ pnpm typecheck && pnpm lint && pnpm test
 
 - `src/app/layout.tsx` — metadata, Inter font, theme init script, Navbar/Footer
 - `src/app/page.tsx` — hero, features, security, how-it-works, install
-- `src/app/globals.css` — Tailwind + custom DaisyUI `neo-bank`/`neo-bank-dark`
+- `src/app/globals.css` — Tailwind + custom DaisyUI `open-bank`/`open-bank-dark`
   themes
 - `src/components/molecules/` — shared
   Navbar/Hero/Features/CTA/Footer/SectionHead/ThemeToggle (byte-identical across
@@ -28,6 +28,6 @@ pnpm typecheck && pnpm lint && pnpm test
 ## Conventions
 
 - Static export only (`output: "export"`); no server features or API routes.
-- Themes are `neo-bank` (light, default) and `neo-bank-dark` via `data-theme` on
-  `<html>`; `ThemeToggle` persists to `localStorage` under `neo-bank-theme`.
+- Themes are `open-bank` (light, default) and `open-bank-dark` via `data-theme`
+  on `<html>`; `ThemeToggle` persists to `localStorage` under `open-bank-theme`.
 - Inter via `next/font`; screenshots are plain `<img>` (`images.unoptimized`).

@@ -7,7 +7,7 @@ import (
 
 	gocql "github.com/apache/cassandra-gocql-driver/v2"
 	"github.com/google/uuid"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/models"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/models"
 )
 
 type TransactionRepository struct {

@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: NEO Bank — API Gateway
+  title: Open Bank — API Gateway
   version: 1.0.0
   description: |
     API Gateway service. Single entry point for all client requests.
@@ -9,7 +9,7 @@ info:
 servers:
   - url: http://localhost:8080
     description: Development server
-  - url: https://api.neo.bank
+  - url: https://api.open.bank
     description: Production server
 paths:
   /healthz:

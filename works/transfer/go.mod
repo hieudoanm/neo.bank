@@ -1,4 +1,4 @@
-module github.com/hieudoanm/neo.bank/works/transfer
+module github.com/hieudoanm/open.bank/works/transfer
 
 go 1.27.2
 

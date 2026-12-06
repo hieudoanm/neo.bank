@@ -1,6 +1,6 @@
 # AGENTS.md — packages/app
 
-React + TypeScript frontend (Vite + Vitest + Playwright) for NEO Bank.
+React + TypeScript frontend (Vite + Vitest + Playwright) for Open Bank.
 Strict TypeScript, no `any`; TanStack Query for all API access; every data
 screen implements loading/empty/error states. See the root
 [`AGENTS.md`](../../AGENTS.md) and

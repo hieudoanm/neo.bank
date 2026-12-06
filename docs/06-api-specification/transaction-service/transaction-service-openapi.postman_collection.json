@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "NEO Bank \u2014 Transaction Service",
+    "name": "Open Bank \u2014 Transaction Service",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "Transaction Service. Append-only read model for transaction history.\nConsumes transfer lifecycle events to build a denormalised view.\nProvides paginated transaction queries. Owns transaction read model.\n",
     "version": "1.0.0"
@@ -19,14 +19,8 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/accounts/{accountId}/transactions",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "accounts",
-            ":accountId",
-            "transactions"
-          ],
+          "host": ["{{baseUrl}}"],
+          "path": ["accounts", ":accountId", "transactions"],
           "variable": [
             {
               "key": "accountId",

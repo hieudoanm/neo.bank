@@ -97,7 +97,7 @@ export const LoginPage = () => {
     <div className="min-h-screen bg-background flex items-center justify-center p-6">
       <Card className="w-full max-w-sm mx-auto">
         <h1 className="text-text-primary text-2xl font-semibold tracking-tight text-center mb-1">
-          Sign in to NEO Bank
+          Sign in to Open Bank
         </h1>
         <p className="text-text-secondary text-center text-sm mb-6">
           Enter your email and password

@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Phase 2: Authentication
+# Open Bank — Implementation Plan — Phase 2: Authentication
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 
@@ -10,15 +10,15 @@ Implement user registration, login, token refresh, and logout. Phase 2 establish
 
 ## Deliverables
 
-| Deliverable | Description |
-|-------------|-------------|
-| Backend endpoints | `POST /register`, `POST /login`, `POST /refresh`, `POST /logout` |
-| Frontend screens | Register, Login |
-| JWT tokens | RS256-signed access (15 min) and refresh (7 days) tokens |
-| Password hashing | Argon2id with secure parameters |
+| Deliverable                 | Description                                                                                                                                                                                                                        |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Backend endpoints           | `POST /register`, `POST /login`, `POST /refresh`, `POST /logout`                                                                                                                                                                   |
+| Frontend screens            | Register, Login                                                                                                                                                                                                                    |
+| JWT tokens                  | RS256-signed access (15 min) and refresh (7 days) tokens                                                                                                                                                                           |
+| Password hashing            | Argon2id with secure parameters                                                                                                                                                                                                    |
 | API Gateway JWT enforcement | Deny-by-default middleware on the gateway: validate the RS256 access token on every `/api/v1/*` route except the public auth routes (`/register`, `/login`, `/refresh`, `/logout`), then forward the token to the upstream service |
-| Refresh token storage | Hashed refresh tokens in Cassandra |
-| Tests | Unit and integration tests for all auth endpoints and screens |
+| Refresh token storage       | Hashed refresh tokens in Cassandra                                                                                                                                                                                                 |
+| Tests                       | Unit and integration tests for all auth endpoints and screens                                                                                                                                                                      |
 
 ## Tasks
 

@@ -1,4 +1,4 @@
-# Backend conventions — NEO Bank
+# Backend conventions — Open Bank
 
 ## 4. Backend conventions
 

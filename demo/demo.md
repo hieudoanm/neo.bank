@@ -1,6 +1,6 @@
-# NEO Bank — End-to-End Demo
+# Open Bank — End-to-End Demo
 
-This folder holds the scripted end-to-end demo of NEO Bank and its recording.
+This folder holds the scripted end-to-end demo of Open Bank and its recording.
 
 - **`record-demo.sh`** — boots the whole stack, drives the UI with Playwright, and records **`demo.mp4`**.
 - **`demo.mp4`** — the recorded walkthrough (generated; see below).
@@ -71,12 +71,12 @@ The script:
 
 Useful knobs:
 
-| Variable          | Default                 | Purpose                                            |
-| ----------------- | ----------------------- | -------------------------------------------------- |
-| `KEEP_STACK=1`    | unset (stack is removed) | Leave the stack running after recording            |
-| `DEMO_SLOWMO`     | `300`                   | Milliseconds of slow-motion per action (bigger = clearer video) |
-| `DEMO_BASE_URL`   | `http://localhost:3000` | Frontend URL Playwright drives                     |
-| `DEMO_GATEWAY_URL`| `http://localhost:8080` | Gateway URL used by the readiness probe            |
+| Variable           | Default                  | Purpose                                                         |
+| ------------------ | ------------------------ | --------------------------------------------------------------- |
+| `KEEP_STACK=1`     | unset (stack is removed) | Leave the stack running after recording                         |
+| `DEMO_SLOWMO`      | `300`                    | Milliseconds of slow-motion per action (bigger = clearer video) |
+| `DEMO_BASE_URL`    | `http://localhost:3000`  | Frontend URL Playwright drives                                  |
+| `DEMO_GATEWAY_URL` | `http://localhost:8080`  | Gateway URL used by the readiness probe                         |
 
 Examples:
 

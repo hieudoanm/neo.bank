@@ -7,8 +7,8 @@ import (
 
 	gocql "github.com/apache/cassandra-gocql-driver/v2"
 	"github.com/google/uuid"
-	"github.com/hieudoanm/neo.bank/works/auth/internal/core/errors"
-	"github.com/hieudoanm/neo.bank/works/auth/internal/models"
+	"github.com/hieudoanm/open.bank/works/auth/internal/core/errors"
+	"github.com/hieudoanm/open.bank/works/auth/internal/models"
 )
 
 type UserRepository struct {

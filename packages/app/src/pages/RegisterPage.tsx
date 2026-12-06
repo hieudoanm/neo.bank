@@ -99,7 +99,7 @@ export const RegisterPage = () => {
         <h1 className="text-text-primary text-2xl font-semibold tracking-tight text-center mb-1">
           Create your account
         </h1>
-        <p className="text-text-secondary text-center text-sm mb-6">Join NEO Bank today</p>
+        <p className="text-text-secondary text-center text-sm mb-6">Join Open Bank today</p>
 
         {networkError && (
           <Alert type="error" className="mb-4" role="alert">

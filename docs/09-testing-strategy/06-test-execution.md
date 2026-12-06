@@ -1,4 +1,4 @@
-# NEO Bank — Test Execution
+# Open Bank — Test Execution
 
 ## Purpose
 
@@ -72,13 +72,13 @@ jobs:
     services:
       cassandra:
         image: cassandra:4.1
-        ports: ["9042:9042"]
+        ports: ['9042:9042']
       zookeeper:
         image: confluentinc/cp-zookeeper:7.4.0
         env: { ZOOKEEPER_CLIENT_PORT: 2181 }
       kafka:
         image: confluentinc/cp-kafka:7.4.0
-        ports: ["9092:9092"]
+        ports: ['9092:9092']
         env:
           KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
           KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1

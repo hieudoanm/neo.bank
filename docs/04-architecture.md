@@ -1,10 +1,10 @@
-# NEO Bank — System Architecture
+# Open Bank — System Architecture
 
 ## 1. Purpose
 
-This document describes the system architecture, component responsibilities, data flows, trust boundaries, and failure-recovery strategies for NEO Bank.
+This document describes the system architecture, component responsibilities, data flows, trust boundaries, and failure-recovery strategies for Open Bank.
 
-The architecture must support a secure banking workflow while remaining operationally robust. NEO Bank is designed as an event-driven microservices system with a choreography-orchestrated saga for transfers.
+The architecture must support a secure banking workflow while remaining operationally robust. Open Bank is designed as an event-driven microservices system with a choreography-orchestrated saga for transfers.
 
 The primary architectural goals are:
 
@@ -19,7 +19,7 @@ The primary architectural goals are:
 
 ## 2. Architectural Overview
 
-NEO Bank uses an event-driven microservices architecture. Each business capability is implemented as an independently deployable service with private data storage. Transfer execution is orchestrated through a saga pattern using Kafka as the event backbone.
+Open Bank uses an event-driven microservices architecture. Each business capability is implemented as an independently deployable service with private data storage. Transfer execution is orchestrated through a saga pattern using Kafka as the event backbone.
 
 The frontend, API Gateway, domain services, and supporting infrastructure have distinct responsibilities. Kubernetes is the required deployment platform for all environments that approximate production; local development may use Docker Compose for developer ergonomics, but the design targets cloud-native orchestration.
 
@@ -41,7 +41,7 @@ The diagram shows logical responsibilities. Kubernetes (EKS/GKE) runs each servi
 
 ### 3.1 Event-driven microservices
 
-NEO Bank is decomposed into bounded contexts, each implemented as an independently deployable microservice:
+Open Bank is decomposed into bounded contexts, each implemented as an independently deployable microservice:
 
 - **API Gateway**: Single entry point for all client requests; handles routing, authentication validation, rate limiting, CORS, and correlation/request IDs. No database of its own.
 - **Auth Service**: Owns users, credentials, password hashing (Argon2id), JWT issuance/refresh, and token revocation. Data: users, users_by_email, refresh_tokens, refresh_tokens_by_user, audit_events.
@@ -100,16 +100,16 @@ Boundaries are enforced at the network and data layers:
 
 ## 4. Component Responsibilities
 
-| Component | Responsibility |
-|-----------|---------------|
-| **Frontend** | Authentication UI, balance display, multi-step transfer flow, status monitoring, transaction history. UX validation only. |
-| **API Gateway** | Routes requests, validates JWTs, enforces rate limits/CORS, injects correlation IDs, uniform error envelopes. No database of its own. |
-| **Auth Service** | User registration/login, Argon2id password hashing, JWT access/refresh issuance, token revocation. Owns users, refresh tokens, and its own `audit_events`. |
-| **Account Service** | Manages accounts and balances. Validates ownership, serves balance, executes debit/credit as part of saga. Enforces non-negative balances. Owns accounts data and its own `audit_events`. |
-| **Transfer Service (Saga Orchestrator)** | Orchestrates transfer saga, creates transfer aggregates, tracks saga state, applies compensation on failure, manages idempotency. Owns transfers, idempotency keys, and its own `audit_events`. |
-| **Transaction Service (Read Model)** | Consumes transfer lifecycle events to build append-only transaction history. Exposes paginated queries. Owns transaction read model and its own `audit_events`. |
-| **Kafka** | Event backbone for saga coordination. Topic `transfers` with DLQ `transfers.dlq`. Ordering (partitioned by source account ID), `acks=all` in every environment; durability in production (RF=3, min.insync.replicas=2) — local/CI run a single broker at RF=1, min.insync.replicas=1. |
-| **Cassandra (per-service)** | Private, authoritative storage per service. Amounts as integers in minor units (cents). Each service uses its own keyspace; audit data is never stored in a shared keyspace. |
+| Component                                | Responsibility                                                                                                                                                                                                                                                                        |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Frontend**                             | Authentication UI, balance display, multi-step transfer flow, status monitoring, transaction history. UX validation only.                                                                                                                                                             |
+| **API Gateway**                          | Routes requests, validates JWTs, enforces rate limits/CORS, injects correlation IDs, uniform error envelopes. No database of its own.                                                                                                                                                 |
+| **Auth Service**                         | User registration/login, Argon2id password hashing, JWT access/refresh issuance, token revocation. Owns users, refresh tokens, and its own `audit_events`.                                                                                                                            |
+| **Account Service**                      | Manages accounts and balances. Validates ownership, serves balance, executes debit/credit as part of saga. Enforces non-negative balances. Owns accounts data and its own `audit_events`.                                                                                             |
+| **Transfer Service (Saga Orchestrator)** | Orchestrates transfer saga, creates transfer aggregates, tracks saga state, applies compensation on failure, manages idempotency. Owns transfers, idempotency keys, and its own `audit_events`.                                                                                       |
+| **Transaction Service (Read Model)**     | Consumes transfer lifecycle events to build append-only transaction history. Exposes paginated queries. Owns transaction read model and its own `audit_events`.                                                                                                                       |
+| **Kafka**                                | Event backbone for saga coordination. Topic `transfers` with DLQ `transfers.dlq`. Ordering (partitioned by source account ID), `acks=all` in every environment; durability in production (RF=3, min.insync.replicas=2) — local/CI run a single broker at RF=1, min.insync.replicas=1. |
+| **Cassandra (per-service)**              | Private, authoritative storage per service. Amounts as integers in minor units (cents). Each service uses its own keyspace; audit data is never stored in a shared keyspace.                                                                                                          |
 
 ### 4.1 Frontend
 
@@ -141,10 +141,10 @@ Kafka uses topic `transfers` (DLQ `transfers.dlq`) with partitioning by source a
 
 ## 5. Repository and Module Boundaries
 
-NEO Bank uses a polyrepo-friendly microservices layout. Each service is independently buildable and deployable. Frontend remains a separate deployable. Infrastructure (Terraform, Kubernetes manifests) lives at the repo root.
+Open Bank uses a polyrepo-friendly microservices layout. Each service is independently buildable and deployable. Frontend remains a separate deployable. Infrastructure (Terraform, Kubernetes manifests) lives at the repo root.
 
 ```text
-neo.bank/
+open.bank/
 ├── packages/
 │   ├── backend/
 │   │   ├── api-gateway/             # API gateway (Go) — routing, auth, rate limiting, no DB

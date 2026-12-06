@@ -1,4 +1,4 @@
-# NEO Bank — Infrastructure Best Practices
+# Open Bank — Infrastructure Best Practices
 
 This is the entry point for the infrastructure best-practice documents. Each concern has its own file; this README is the index and the shared rules that apply across all of them.
 
@@ -6,12 +6,12 @@ The **why** behind these choices (trade-offs and rejected alternatives) lives in
 
 ## 1. Documents
 
-| Document                                     | Covers                                                       |
-| -------------------------------------------- | ------------------------------------------------------------ |
-| [`docker.md`](./docker.md)                   | Dockerfiles, Compose topology, healthchecks, images          |
-| [`kubernetes.md`](./kubernetes.md)           | Workloads, probes, scaling, secrets, rollouts, hardening     |
-| [`terraform.md`](./terraform.md)             | Layout, remote state, modules, secrets, plan/apply           |
-| [`github-actions.md`](./github-actions.md)   | CI/CD workflows, service containers, caching, deploy gates   |
+| Document                                   | Covers                                                     |
+| ------------------------------------------ | ---------------------------------------------------------- |
+| [`docker.md`](./docker.md)                 | Dockerfiles, Compose topology, healthchecks, images        |
+| [`kubernetes.md`](./kubernetes.md)         | Workloads, probes, scaling, secrets, rollouts, hardening   |
+| [`terraform.md`](./terraform.md)           | Layout, remote state, modules, secrets, plan/apply         |
+| [`github-actions.md`](./github-actions.md) | CI/CD workflows, service containers, caching, deploy gates |
 
 ## 2. Shared Rules
 
@@ -30,22 +30,22 @@ These apply to every file in this folder:
 
 ## 3. Toolchain
 
-| Area            | Tool                                                        |
-| --------------- | ----------------------------------------------------------- |
-| Containers      | Docker, Docker Compose                                      |
-| Orchestration   | Kubernetes (`kubectl`, Kustomize) on EKS / GKE              |
-| IaC             | Terraform (AWS provider, Google provider)                   |
-| Cloud (AWS)     | EKS, MSK (Kafka), Keyspaces (Cassandra), ALB, CloudWatch, S3 |
-| Cloud (GCP)     | GKE, Cassandra on GKE, Kafka on GKE, Cloud Monitoring, GCS  |
-| CI/CD           | GitHub Actions                                              |
-| Image scanning  | Trivy                                                       |
+| Area           | Tool                                                         |
+| -------------- | ------------------------------------------------------------ |
+| Containers     | Docker, Docker Compose                                       |
+| Orchestration  | Kubernetes (`kubectl`, Kustomize) on EKS / GKE               |
+| IaC            | Terraform (AWS provider, Google provider)                    |
+| Cloud (AWS)    | EKS, MSK (Kafka), Keyspaces (Cassandra), ALB, CloudWatch, S3 |
+| Cloud (GCP)    | GKE, Cassandra on GKE, Kafka on GKE, Cloud Monitoring, GCS   |
+| CI/CD          | GitHub Actions                                               |
+| Image scanning | Trivy                                                        |
 
 ## 4. Repository Layout
 
 The repository layout is defined in [`11-deployment.md`](../../11-deployment.md):
 
 ```text
-neo.bank/
+open.bank/
 ├── packages/
 │   ├── backend/
 │   │   ├── api-gateway/     # Go gateway: routing, auth enforcement, rate limiting
@@ -67,12 +67,12 @@ neo.bank/
 
 ## 5. Environment Tiers
 
-| Tier       | Platform      | Purpose                          | Infrastructure |
-|------------|---------------|----------------------------------|----------------|
-| Local      | Docker Compose | Developer ergonomics             | Compose, no cloud |
-| CI         | GitHub Actions | Quality gates and tests          | Service containers |
-| Staging    | Kubernetes     | Pre-production validation        | EKS/GKE + managed services |
-| Production | Kubernetes     | Customer-facing workloads        | EKS/GKE + managed services |
+| Tier       | Platform       | Purpose                   | Infrastructure             |
+| ---------- | -------------- | ------------------------- | -------------------------- |
+| Local      | Docker Compose | Developer ergonomics      | Compose, no cloud          |
+| CI         | GitHub Actions | Quality gates and tests   | Service containers         |
+| Staging    | Kubernetes     | Pre-production validation | EKS/GKE + managed services |
+| Production | Kubernetes     | Customer-facing workloads | EKS/GKE + managed services |
 
 Local development never depends on cloud infrastructure. Staging and production are provisioned via Terraform and deployed to Kubernetes.
 
@@ -91,4 +91,4 @@ Local development never depends on cloud infrastructure. Staging and production 
 
 ---
 
-↑ Part of the [NEO Bank tech stack decision record](../../08-tech-stack.md).
+↑ Part of the [Open Bank tech stack decision record](../../08-tech-stack.md).

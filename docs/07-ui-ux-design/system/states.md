@@ -1,4 +1,4 @@
-# NEO Bank — UI/UX Design — States
+# Open Bank — UI/UX Design — States
 
 _Part of [07-ui-ux-design.md](../../07-ui-ux-design.md)._
 
@@ -173,8 +173,6 @@ Defines the state patterns used consistently across all screens: the six data-sc
 - Action button for next step (e.g., "View transactions" after transfer).
 - Auto-redirect where appropriate (e.g., after login, redirect to dashboard).
 - Never show success before the server confirms it.
-
-
 
 ## Disabled
 

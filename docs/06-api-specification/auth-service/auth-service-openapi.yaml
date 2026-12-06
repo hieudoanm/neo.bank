@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: NEO Bank — Auth Service
+  title: Open Bank — Auth Service
   version: 1.0.0
   description: |
     Auth Service. Owns identity: user registration/login, password hashing
@@ -9,7 +9,7 @@ info:
 servers:
   - url: http://localhost:8080/api/v1
     description: Development server
-  - url: https://api.neo.bank/api/v1
+  - url: https://api.open.bank/api/v1
     description: Production server
 paths:
   /register:
@@ -147,7 +147,7 @@ components:
         password:
           type: string
           minLength: 12
-          description: "Must contain: uppercase letter, lowercase letter, number, symbol"
+          description: 'Must contain: uppercase letter, lowercase letter, number, symbol'
       required: [email, password]
     LoginRequest:
       type: object
@@ -158,7 +158,7 @@ components:
         password:
           type: string
           minLength: 12
-          description: "Must contain: uppercase letter, lowercase letter, number, symbol"
+          description: 'Must contain: uppercase letter, lowercase letter, number, symbol'
       required: [email, password]
     TokenResponse:
       type: object
@@ -179,7 +179,8 @@ components:
         expiresIn:
           type: integer
           description: Seconds until expiration
-      required: [userId, accountId, accessToken, refreshToken, tokenType, expiresIn]
+      required:
+        [userId, accountId, accessToken, refreshToken, tokenType, expiresIn]
     Error:
       type: object
       properties:

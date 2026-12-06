@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "NEO Bank \u2014 API Gateway",
+    "name": "Open Bank \u2014 API Gateway",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "API Gateway service. Single entry point for all client requests.\nHandles routing, authentication validation, rate limiting, CORS,\nand correlation/request IDs. No domain business logic.\n",
     "version": "1.0.0"
@@ -19,12 +19,8 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/healthz",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "healthz"
-          ]
+          "host": ["{{baseUrl}}"],
+          "path": ["healthz"]
         },
         "description": "Liveness health check"
       },
@@ -64,12 +60,8 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/readyz",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "readyz"
-          ]
+          "host": ["{{baseUrl}}"],
+          "path": ["readyz"]
         },
         "description": "Readiness health check"
       },

@@ -1,8 +1,8 @@
-# NEO Bank — Test Layers
+# Open Bank — Test Layers
 
 ## Purpose
 
-Defines the seven test layers used across NEO Bank, their scope, coverage targets, and examples.
+Defines the seven test layers used across Open Bank, their scope, coverage targets, and examples.
 
 ## 1. Unit Tests
 

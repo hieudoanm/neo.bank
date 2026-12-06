@@ -2,36 +2,36 @@
 
 ## Purpose
 
-Defines the metrics, logging, and alerting strategy for NEO Bank in production. Observability enables rapid detection and response to issues affecting financial operations.
+Defines the metrics, logging, and alerting strategy for Open Bank in production. Observability enables rapid detection and response to issues affecting financial operations.
 
 ## 1. Metrics
 
 ### API metrics
 
-| Metric | Type | Description |
-|--------|------|-------------|
-| Request latency | Histogram | API endpoint latency by method and path |
-| Request rate | Counter | Requests per second by endpoint |
-| Error rate | Counter | Errors per second by status code |
-| Active connections | Gauge | Concurrent connections to the API |
+| Metric             | Type      | Description                             |
+| ------------------ | --------- | --------------------------------------- |
+| Request latency    | Histogram | API endpoint latency by method and path |
+| Request rate       | Counter   | Requests per second by endpoint         |
+| Error rate         | Counter   | Errors per second by status code        |
+| Active connections | Gauge     | Concurrent connections to the API       |
 
 ### Consumer metrics
 
-| Metric | Type | Description |
-|--------|------|-------------|
-| Kafka consumer lag | Gauge | Messages behind the latest offset |
-| Transfer processing rate | Counter | Transfers processed per second |
-| Transfer success rate | Counter | Transfers completed successfully |
-| Transfer failure rate | Counter | Transfers that failed |
+| Metric                   | Type    | Description                       |
+| ------------------------ | ------- | --------------------------------- |
+| Kafka consumer lag       | Gauge   | Messages behind the latest offset |
+| Transfer processing rate | Counter | Transfers processed per second    |
+| Transfer success rate    | Counter | Transfers completed successfully  |
+| Transfer failure rate    | Counter | Transfers that failed             |
 
 ### Infrastructure metrics
 
-| Metric | Type | Description |
-|--------|------|-------------|
-| CPU usage | Gauge | Pod CPU utilisation |
-| Memory usage | Gauge | Pod memory utilisation |
-| Disk usage | Gauge | Node disk utilisation |
-| Network I/O | Counter | Network bytes in/out |
+| Metric       | Type    | Description            |
+| ------------ | ------- | ---------------------- |
+| CPU usage    | Gauge   | Pod CPU utilisation    |
+| Memory usage | Gauge   | Pod memory utilisation |
+| Disk usage   | Gauge   | Node disk utilisation  |
+| Network I/O  | Counter | Network bytes in/out   |
 
 ## 2. SLOs and Error Budgets
 
@@ -39,14 +39,14 @@ Defines the metrics, logging, and alerting strategy for NEO Bank in production. 
 
 Targets align with the non-functional requirements (NFR-001–005, NFR-010):
 
-| SLI | SLO | Window |
-|-----|-----|--------|
-| Availability | 99.9% of successful requests | Monthly |
-| Registration latency (p95) | < 500 ms | Monthly |
-| Login latency (p95) | < 300 ms | Monthly |
-| Balance inquiry latency (p95) | < 100 ms | Monthly |
-| Transfer initiation latency (p95) | < 200 ms | Monthly |
-| Transfer processing latency (p95) | < 2 s | Monthly |
+| SLI                               | SLO                          | Window  |
+| --------------------------------- | ---------------------------- | ------- |
+| Availability                      | 99.9% of successful requests | Monthly |
+| Registration latency (p95)        | < 500 ms                     | Monthly |
+| Login latency (p95)               | < 300 ms                     | Monthly |
+| Balance inquiry latency (p95)     | < 100 ms                     | Monthly |
+| Transfer initiation latency (p95) | < 200 ms                     | Monthly |
+| Transfer processing latency (p95) | < 2 s                        | Monthly |
 
 ### Error budget
 
@@ -82,15 +82,15 @@ All services emit structured JSON to stdout/stderr:
 
 ### Log fields
 
-| Field | Description |
-|-------|-------------|
-| `timestamp` | ISO 8601 UTC timestamp |
-| `level` | Log level (debug, info, warn, error, fatal) |
-| `requestId` | Correlation ID for request tracing |
-| `operation` | Business operation being performed |
-| `userId` | Authenticated user ID |
-| `accountId` | Account ID involved |
-| `transferId` | Transfer ID (for transfer operations) |
+| Field         | Description                                  |
+| ------------- | -------------------------------------------- |
+| `timestamp`   | ISO 8601 UTC timestamp                       |
+| `level`       | Log level (debug, info, warn, error, fatal)  |
+| `requestId`   | Correlation ID for request tracing           |
+| `operation`   | Business operation being performed           |
+| `userId`      | Authenticated user ID                        |
+| `accountId`   | Account ID involved                          |
+| `transferId`  | Transfer ID (for transfer operations)        |
 | `amountCents` | Amount in minor units (financial operations) |
 
 ### Log aggregation
@@ -104,21 +104,21 @@ All services emit structured JSON to stdout/stderr:
 
 ### Alert rules
 
-| Alert | Condition | Severity |
-|-------|-----------|----------|
-| High error rate | Error rate > 1% for 5 minutes | Critical |
-| High p99 latency | p99 latency > 2s for 5 minutes | Critical |
-| Kafka consumer lag | Consumer lag > 1000 for 5 minutes | Warning |
-| Disk usage | Disk usage > 80% | Warning |
-| High CPU usage | CPU usage > 90% for 5 minutes | Warning |
-| High memory usage | Memory usage > 90% for 5 minutes | Warning |
-| Negative balance detected | Any account balance < 0 (integer cents) | Critical |
-| Reconciliation mismatch | Ledger/transaction imbalance or reconciliation mismatch detected | Critical |
-| DLQ growth | `transfers.dlq` message count > 0 and increasing for 5 minutes | Warning |
-| DLQ backlog | `transfers.dlq` message count > 100 for 10 minutes | Critical |
-| Backup failure | Scheduled backup or snapshot fails | Warning |
-| Backup schedule miss | Expected backup/PITR window missed | Critical |
-| Error budget fast burn | > 2% of monthly budget consumed in 1 hour | Critical |
+| Alert                     | Condition                                                        | Severity |
+| ------------------------- | ---------------------------------------------------------------- | -------- |
+| High error rate           | Error rate > 1% for 5 minutes                                    | Critical |
+| High p99 latency          | p99 latency > 2s for 5 minutes                                   | Critical |
+| Kafka consumer lag        | Consumer lag > 1000 for 5 minutes                                | Warning  |
+| Disk usage                | Disk usage > 80%                                                 | Warning  |
+| High CPU usage            | CPU usage > 90% for 5 minutes                                    | Warning  |
+| High memory usage         | Memory usage > 90% for 5 minutes                                 | Warning  |
+| Negative balance detected | Any account balance < 0 (integer cents)                          | Critical |
+| Reconciliation mismatch   | Ledger/transaction imbalance or reconciliation mismatch detected | Critical |
+| DLQ growth                | `transfers.dlq` message count > 0 and increasing for 5 minutes   | Warning  |
+| DLQ backlog               | `transfers.dlq` message count > 100 for 10 minutes               | Critical |
+| Backup failure            | Scheduled backup or snapshot fails                               | Warning  |
+| Backup schedule miss      | Expected backup/PITR window missed                               | Critical |
+| Error budget fast burn    | > 2% of monthly budget consumed in 1 hour                        | Critical |
 
 ### Notification channels
 

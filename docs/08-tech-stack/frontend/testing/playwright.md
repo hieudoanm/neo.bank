@@ -1,6 +1,6 @@
-# NEO Bank — Playwright Best Practices
+# Open Bank — Playwright Best Practices
 
-_Frontend · Testing · part of the [NEO Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [testing index](./README.md)._
+_Frontend · Testing · part of the [Open Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [testing index](./README.md)._
 
 ## 1. Configuration
 
@@ -21,25 +21,25 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     viewport: { width: 1280, height: 720 },
-    ignoreHTTPSErrors: true,
+    ignoreHTTPSErrors: true
   },
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'] }
     },
     {
       name: 'mobile',
-      use: { ...devices['Pixel 5'] },
-    },
+      use: { ...devices['Pixel 5'] }
+    }
   ],
   webServer: process.env.CI
     ? undefined
     : {
         command: 'pnpm dev',
         port: 3000,
-        reuseExistingServer: !process.env.CI,
-      },
+        reuseExistingServer: !process.env.CI
+      }
 });
 ```
 
@@ -110,7 +110,9 @@ test.describe('transfer flow', () => {
     await page.getByRole('button', { name: 'Transfer' }).click();
 
     await expect(page.getByTestId('transfer-status')).toHaveText('pending');
-    await expect(page.getByTestId('transfer-status')).toHaveText('completed', { timeout: 10_000 });
+    await expect(page.getByTestId('transfer-status')).toHaveText('completed', {
+      timeout: 10_000
+    });
     await expect(page.getByTestId('balance')).toContainText('900.00');
   });
 
@@ -136,13 +138,13 @@ Rules:
 
 Cover the journeys in `09-testing-strategy.md`:
 
-| Journey | Steps |
-|---------|-------|
-| Core banking | Register → login → view balance → transfer → view transaction history |
-| Transfer lifecycle | Login → transfer → monitor status → view completed transfer |
-| Transaction history | Login → transaction history → paginate |
-| Negative auth | Unauthenticated access redirects to login |
-| Negative authorisation | Another account's data is not shown (404) |
+| Journey                | Steps                                                                 |
+| ---------------------- | --------------------------------------------------------------------- |
+| Core banking           | Register → login → view balance → transfer → view transaction history |
+| Transfer lifecycle     | Login → transfer → monitor status → view completed transfer           |
+| Transaction history    | Login → transaction history → paginate                                |
+| Negative auth          | Unauthenticated access redirects to login                             |
+| Negative authorisation | Another account's data is not shown (404)                             |
 
 Rules:
 
@@ -166,7 +168,9 @@ test.step('initiate transfer', async () => {
 });
 
 test.step('monitor status', async () => {
-  await expect(page.getByTestId('transfer-status')).toHaveText('completed', { timeout: 10_000 });
+  await expect(page.getByTestId('transfer-status')).toHaveText('completed', {
+    timeout: 10_000
+  });
 });
 ```
 

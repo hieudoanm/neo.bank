@@ -1,7 +1,7 @@
 /* TEAM */
-Project: NEO Bank — Instant transfers, no waiting
-Site: https://hieudoanm.github.io/neo.bank/
-Source: https://github.com/hieudoanm/neo.bank
+Project: Open Bank — Instant transfers, no waiting
+Site: https://hieudoanm.github.io/open.bank/
+Source: https://github.com/hieudoanm/open.bank
 
 /* SITE */
 Last update: 2026/11/08

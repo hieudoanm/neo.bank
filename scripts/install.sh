@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install.sh — One-command local setup for neo.bank.
+# install.sh — One-command local setup for open.bank.
 #
 # Creates .env from .env.example with a generated development RSA key pair,
 # then starts the full stack with Docker Compose.
@@ -38,7 +38,7 @@ echo "Starting the stack with Docker Compose..."
 docker compose up --build -d
 
 echo
-echo "neo.bank is running:"
+echo "open.bank is running:"
 echo "  Frontend : http://localhost:3000"
 echo "  API      : http://localhost:8080 (/healthz, /api/v1)"
 echo

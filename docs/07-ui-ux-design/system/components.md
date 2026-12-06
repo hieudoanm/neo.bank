@@ -1,4 +1,4 @@
-# NEO Bank — UI/UX Design — Components
+# Open Bank — UI/UX Design — Components
 
 _Part of [07-ui-ux-design.md](../../07-ui-ux-design.md)._
 
@@ -129,11 +129,11 @@ Defines reusable UI components: buttons, form fields, cards, badges, alerts, and
 
 ## Theme Switcher
 
-A small control that toggles between `neo-light` and `neo-dark`.
+A small control that toggles between `open-light` and `open-dark`.
 
 - Placement: header, right-hand cluster on desktop; in the account menu on mobile.
 - Form: a two-state segmented control (sun / moon icons) or an icon button; either is acceptable.
 - Size: 32px tall, icons 16–20px, min touch target 44px.
 - Active theme is visually selected and marked with `aria-pressed="true"`.
-- Changing the theme applies immediately, persists to `localStorage` (`neo-theme`), and updates `color-scheme` so native controls follow.
+- Changing the theme applies immediately, persists to `localStorage` (`open-theme`), and updates `color-scheme` so native controls follow.
 - Accessible label: "Colour theme"; the control is keyboard operable.

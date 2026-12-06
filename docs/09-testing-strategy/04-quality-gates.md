@@ -1,8 +1,8 @@
-# NEO Bank — Quality Gates
+# Open Bank — Quality Gates
 
 ## Purpose
 
-Defines the pre-commit hooks, CI pipeline checks, and pull request requirements that act as quality gates for all changes to NEO Bank.
+Defines the pre-commit hooks, CI pipeline checks, and pull request requirements that act as quality gates for all changes to Open Bank.
 
 ## 1. Pre-commit
 
@@ -36,17 +36,17 @@ GitHub Actions runs on every push and pull request.
 
 ### 2.1 Backend
 
-| Step               | Command                           | Gate                             |
-| ------------------ | --------------------------------- | -------------------------------- |
-| Checkout           | `actions/checkout`                | Get source                       |
-| Setup Go           | `actions/setup-go`                | Install Go 1.22+                 |
-| Lint               | `golangci-lint run ./...`         | Must pass                        |
-| Vet                | `go vet ./...`                    | Must pass                        |
-| Test (unit)        | `go test -short ./...`            | Must pass                        |
-| Test (integration) | `go test ./tests/integration/...` | Must pass (real Cassandra/Kafka) |
+| Step               | Command                                     | Gate                                                                                                 |
+| ------------------ | ------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Checkout           | `actions/checkout`                          | Get source                                                                                           |
+| Setup Go           | `actions/setup-go`                          | Install Go 1.22+                                                                                     |
+| Lint               | `golangci-lint run ./...`                   | Must pass                                                                                            |
+| Vet                | `go vet ./...`                              | Must pass                                                                                            |
+| Test (unit)        | `go test -short ./...`                      | Must pass                                                                                            |
+| Test (integration) | `go test ./tests/integration/...`           | Must pass (real Cassandra/Kafka)                                                                     |
 | Coverage           | `bash scripts/coverage/backend.sh <module>` | Must be ≥ 80% per backend service module (excludes `cmd/`, `internal/db/`, `internal/repositories/`) |
-| Security           | `trivy fs .`                      | No high-severity findings        |
-| Build              | `go build ./...`                  | Must pass                        |
+| Security           | `trivy fs .`                                | No high-severity findings                                                                            |
+| Build              | `go build ./...`                            | Must pass                                                                                            |
 
 ### 2.2 Frontend
 

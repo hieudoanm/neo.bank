@@ -5,15 +5,15 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/api"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/api/handlers"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/api/middleware"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/core/auth"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/core/config"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/db"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/producer"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/repositories"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/services"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/api"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/api/handlers"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/api/middleware"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/core/auth"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/core/config"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/db"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/producer"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/repositories"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/services"
 )
 
 func main() {

@@ -1,8 +1,8 @@
-# NEO Bank — Testing Strategy
+# Open Bank — Testing Strategy
 
 ## 1. Purpose
 
-This document defines the testing strategy for NEO Bank, including test layers, fixtures, acceptance criteria, and quality gates.
+This document defines the testing strategy for Open Bank, including test layers, fixtures, acceptance criteria, and quality gates.
 
 The testing strategy must ensure:
 

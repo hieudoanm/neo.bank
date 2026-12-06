@@ -1,10 +1,10 @@
-# NEO Bank — Go Best Practices — Error Handling
+# Open Bank — Go Best Practices — Error Handling
 
 _Part of [go.md](./go.md)._
 
 ## Purpose
 
-Defines error types, the error response envelope, and error handling patterns used consistently across all NEO Bank backend services.
+Defines error types, the error response envelope, and error handling patterns used consistently across all Open Bank backend services.
 
 ## Error Types
 

@@ -50,11 +50,11 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "neo-bank-terraform-state-<account-id>-<region>" # must be globally unique
+    bucket         = "open-bank-terraform-state-<account-id>-<region>" # must be globally unique
     key            = "aws/terraform.tfstate"
     region         = "us-east-1"
     encrypt        = true
-    dynamodb_table = "neo-bank-terraform-locks"
+    dynamodb_table = "open-bank-terraform-locks"
   }
 }
 
@@ -81,7 +81,7 @@ variable "environment" {
 variable "app_name" {
   description = "Application name"
   type        = string
-  default     = "neo-bank"
+  default     = "open-bank"
 }
 ```
 
@@ -182,7 +182,7 @@ resource "aws_keyspaces_keyspace" "service" {
 
 CI/CD uses **OIDC with AWS IAM role-to-assume**, avoiding long-lived credentials. GitHub Actions authenticates to AWS via `aws-actions/configure-aws-credentials` using `role-to-assume` and a scoped trust policy restricted to this repository's workflows. No long-lived AWS access key credentials are stored as repository secrets.
 
-The S3 Terraform state bucket name must be **globally unique**; use a placeholder such as `neo-bank-terraform-state-<account-id>-<region>` or an environment-specific unique suffix.
+The S3 Terraform state bucket name must be **globally unique**; use a placeholder such as `open-bank-terraform-state-<account-id>-<region>` or an environment-specific unique suffix.
 
 ## Deployment Commands (PLANNED)
 
@@ -199,7 +199,7 @@ terraform plan -out=tfplan
 terraform apply tfplan
 
 # Deploy workloads to the cluster
-aws eks update-kubeconfig --name neo-bank-production
+aws eks update-kubeconfig --name open-bank-production
 kubectl apply -k infrastructure/kubernetes/overlays/production
 
 # Destroy deployment
@@ -213,10 +213,10 @@ terraform destroy
 kubectl apply -k infrastructure/kubernetes/overlays/production
 
 # Watch the rollout; readiness gates traffic
-kubectl rollout status deployment/api-gateway -n neo-bank
+kubectl rollout status deployment/api-gateway -n open-bank
 
 # Roll back if the new revision is unhealthy
-kubectl rollout undo deployment/api-gateway -n neo-bank
+kubectl rollout undo deployment/api-gateway -n open-bank
 ```
 
 Rules (see [`08-tech-stack/infrastructure/kubernetes.md`](../08-tech-stack/infrastructure/kubernetes.md)):
@@ -286,7 +286,7 @@ jobs:
           terraform apply tfplan
       - name: Deploy workloads to EKS
         run: |
-          aws eks update-kubeconfig --name neo-bank-production
+          aws eks update-kubeconfig --name open-bank-production
           kubectl apply -k infrastructure/kubernetes/overlays/production
-          kubectl rollout status deployment/api-gateway -n neo-bank
+          kubectl rollout status deployment/api-gateway -n open-bank
 ```

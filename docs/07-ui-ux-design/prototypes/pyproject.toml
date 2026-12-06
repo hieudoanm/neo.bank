@@ -1,7 +1,7 @@
 [project]
-name = "neo-bank-design"
+name = "open-bank-design"
 version = "0.1.0"
-description = "Neo Bank design screenshot generation"
+description = "Open Bank design screenshot generation"
 requires-python = ">=3.12"
 dependencies = [
     "playwright==1.65.3",

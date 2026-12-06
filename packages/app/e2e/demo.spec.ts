@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 
-// A single end-to-end journey through the NEO Bank UI:
+// A single end-to-end journey through the Open Bank UI:
 //   register a recipient -> register a sender -> transfer funds ->
 //   watch the async saga complete -> verify both balances and histories.
 //
@@ -29,7 +29,7 @@ const register = async (page: Page, email: string, password: string): Promise<vo
 }
 
 const signIn = async (page: Page, email: string, password: string): Promise<void> => {
-  await expect(page.getByRole('heading', { name: 'Sign in to NEO Bank' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Sign in to Open Bank' })).toBeVisible()
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Password').fill(password)
   await page.getByRole('button', { name: 'Sign in' }).click()

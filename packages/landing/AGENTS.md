@@ -2,10 +2,10 @@
 
 ## Overview
 
-Landing page for NEO Bank. Next.js 16 (App Router) static-export site + Tailwind
-CSS v4 + DaisyUI 5, deployed to GitHub Pages at
-`https://hieudoanm.github.io/neo.bank/` (project site — `basePath: "/neo.bank"`,
-`assetPrefix` likewise in production).
+Landing page for Open Bank. Next.js 16 (App Router) static-export site +
+Tailwind CSS v4 + DaisyUI 5, deployed to GitHub Pages at
+`https://hieudoanm.github.io/open.bank/` (project site —
+`basePath: "/open.bank"`, `assetPrefix` likewise in production).
 
 ## Commands
 
@@ -31,22 +31,22 @@ pnpm run test:coverage  # vitest + v8, 80% thresholds enforced
   theme names in `ThemeToggle` differ per repo) — do not fork them; pass content
   via props instead.
 - `src/app/globals.css` — Tailwind v4 import + the custom DaisyUI
-  `neo-bank-light`/`neo-bank-dark` themes.
+  `open-bank-light`/`open-bank-dark` themes.
 - `public/` — `favicon.*`, `logo*.svg`, `og.png`, `dashboard.png`,
   `transactions.png`, `robots.txt`, `sitemap.xml`, `humans.txt`, `llms.txt`,
-  served under `/neo.bank/` in production.
+  served under `/open.bank/` in production.
 
 ## Conventions
 
 - Keep `output: "export"` in `next.config.ts` — the site must build to static
   HTML in `out/`; no server features, no API routes, no `next/image`
   optimization (screenshots are plain `<img>`).
-- `basePath`/`assetPrefix` are `/neo.bank` in production only (`''` in dev — see
-  `next.config.ts`); `next/link` and metadata get it automatically, raw asset
-  URLs must include it (see `BASE` in `page.tsx`, `LOGO` in `layout.tsx`).
-- Themes are `neo-bank-light` and `neo-bank-dark` (dark default); `ThemeToggle`
-  persists the choice in `localStorage` under `neo-bank-theme`, and the init
-  script in `layout.tsx` must stay in sync with those names.
+- `basePath`/`assetPrefix` are `/open.bank` in production only (`''` in dev —
+  see `next.config.ts`); `next/link` and metadata get it automatically, raw
+  asset URLs must include it (see `BASE` in `page.tsx`, `LOGO` in `layout.tsx`).
+- Themes are `open-bank-light` and `open-bank-dark` (dark default);
+  `ThemeToggle` persists the choice in `localStorage` under `open-bank-theme`,
+  and the init script in `layout.tsx` must stay in sync with those names.
 - Fonts: Inter via `next/font`; terminal/code uses DaisyUI `mockup-code`.
 - Design follows the "AI unslop" rules: no filler badges, monospace only for
   code/commands, real UI screenshots instead of illustrations.
@@ -58,16 +58,16 @@ pnpm run test:coverage  # vitest + v8, 80% thresholds enforced
 - `#features`, `#security`, `#how-it-works`, and `#install` follow the shared
   template: centered `.section-head`-style blocks, card grids, and closing CTA
   buttons. Keep copy and link targets per-repo.
-- NEO Bank is a portfolio demonstration — synthetic data, no real money; keep
+- Open Bank is a portfolio demonstration — synthetic data, no real money; keep
   that disclaimer visible.
 
 ## Validation
 
 ```bash
-pnpm --filter @neo.bank/landing typecheck
-pnpm --filter @neo.bank/landing lint
-pnpm --filter @neo.bank/landing test
-pnpm --filter @neo.bank/landing build   # inspect out/ for /neo.bank/ paths
+pnpm --filter @open.bank/landing typecheck
+pnpm --filter @open.bank/landing lint
+pnpm --filter @open.bank/landing test
+pnpm --filter @open.bank/landing build   # inspect out/ for /open.bank/ paths
 ```
 
 Keep test coverage at or above 80% for new and changed code.

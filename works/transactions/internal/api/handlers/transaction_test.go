@@ -9,8 +9,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	applierrors "github.com/hieudoanm/neo.bank/works/transactions/internal/core/errors"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/models"
+	applierrors "github.com/hieudoanm/open.bank/works/transactions/internal/core/errors"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/models"
 )
 
 type fakeReader struct {

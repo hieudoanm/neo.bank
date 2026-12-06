@@ -1,6 +1,6 @@
-# NEO Bank — Tailwind CSS Best Practices
+# Open Bank — Tailwind CSS Best Practices
 
-_Frontend · Styles · part of the [NEO Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [styles index](./README.md)._
+_Frontend · Styles · part of the [Open Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [styles index](./README.md)._
 
 ## 1. Configuration & Design Tokens
 
@@ -16,7 +16,7 @@ export default {
         primary: {
           DEFAULT: '#2563EB',
           hover: '#1D4ED8',
-          active: '#1E40AF',
+          active: '#1E40AF'
         },
         success: { DEFAULT: '#10B981', bg: '#D1FAE5' },
         error: { DEFAULT: '#EF4444', bg: '#FEE2E2' },
@@ -25,21 +25,28 @@ export default {
         text: {
           primary: '#111827',
           secondary: '#6B7280',
-          tertiary: '#9CA3AF',
+          tertiary: '#9CA3AF'
         },
-        border: { DEFAULT: '#E5E7EB', light: '#F3F4F6' },
+        border: { DEFAULT: '#E5E7EB', light: '#F3F4F6' }
       },
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: [
+          'Inter',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Segoe UI',
+          'Roboto',
+          'sans-serif'
+        ]
       },
       borderRadius: {
         md: '0.375rem',
         lg: '0.5rem',
-        xl: '0.75rem',
-      },
-    },
+        xl: '0.75rem'
+      }
+    }
   },
-  plugins: [],
+  plugins: []
 };
 ```
 
@@ -58,7 +65,9 @@ Write utilities in markup; extract a component before you extract CSS.
 export const BalanceCard = ({ balance }: { balance: string }) => {
   return (
     <section className="rounded-xl border border-border bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
-      <h2 className="text-sm font-medium text-text-secondary">Current balance</h2>
+      <h2 className="text-sm font-medium text-text-secondary">
+        Current balance
+      </h2>
       <p className="mt-2 text-3xl font-bold text-text-primary">{balance}</p>
     </section>
   );
@@ -83,16 +92,22 @@ import type { ButtonHTMLAttributes } from 'react';
 type Variant = 'primary' | 'secondary' | 'danger';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-primary text-white hover:bg-primary-hover active:bg-primary-active',
-  secondary: 'bg-white text-primary border border-border hover:bg-background-secondary',
-  danger: 'bg-error text-white hover:opacity-90',
+  primary:
+    'bg-primary text-white hover:bg-primary-hover active:bg-primary-active',
+  secondary:
+    'bg-white text-primary border border-border hover:bg-background-secondary',
+  danger: 'bg-error text-white hover:opacity-90'
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
 }
 
-export const Button = ({ variant = 'primary', className = '', ...props }: ButtonProps) => {
+export const Button = ({
+  variant = 'primary',
+  className = '',
+  ...props
+}: ButtonProps) => {
   return (
     <button
       className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${className}`}
@@ -155,7 +170,7 @@ const badgeClass: Record<TransferStatus, string> = {
   pending: 'bg-warning-bg text-warning',
   completed: 'bg-success-bg text-success',
   failed: 'bg-error-bg text-error',
-  reversed: 'bg-background-secondary text-text-secondary',
+  reversed: 'bg-background-secondary text-text-secondary'
 };
 ```
 

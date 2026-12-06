@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Phase 1: Data Model and Migrations
+# Open Bank — Implementation Plan — Phase 1: Data Model and Migrations
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 
@@ -10,12 +10,12 @@ Define and implement the Cassandra data model, migration runner, and test fixtur
 
 ## Deliverables
 
-| Deliverable | Description |
-|-------------|-------------|
-| CQL schema | Tables for accounts, users, refresh_tokens, transfers, transactions, idempotency_keys, audit_events |
-| Migration runner | Go-based migration runner applying versioned CQL scripts |
-| Test fixtures | Synthetic, deterministic test data for all tables |
-| Documentation | [`docs/05-data-model.md`](../05-data-model.md) updated with full schema |
+| Deliverable      | Description                                                                                         |
+| ---------------- | --------------------------------------------------------------------------------------------------- |
+| CQL schema       | Tables for accounts, users, refresh_tokens, transfers, transactions, idempotency_keys, audit_events |
+| Migration runner | Go-based migration runner applying versioned CQL scripts                                            |
+| Test fixtures    | Synthetic, deterministic test data for all tables                                                   |
+| Documentation    | [`docs/05-data-model.md`](../05-data-model.md) updated with full schema                             |
 
 ## Tasks
 

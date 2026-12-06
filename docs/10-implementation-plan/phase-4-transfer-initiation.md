@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Phase 4: Transfer Initiation
+# Open Bank — Implementation Plan — Phase 4: Transfer Initiation
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 
@@ -10,14 +10,14 @@ Implement the transfer initiation endpoint and frontend form. Phase 4 delivers t
 
 ## Deliverables
 
-| Deliverable | Description |
-|-------------|-------------|
-| Backend endpoint | `POST /transfers` creating a pending transfer record |
-| Frontend screen | Transfer form with validation |
-| Transfer repository | CQL queries for transfer records |
-| Kafka producer | Publishes `transfer.initiated` events |
-| Idempotency | Idempotency key handling for duplicate requests |
-| Tests | Unit and integration tests for transfer endpoint and screen |
+| Deliverable         | Description                                                 |
+| ------------------- | ----------------------------------------------------------- |
+| Backend endpoint    | `POST /transfers` creating a pending transfer record        |
+| Frontend screen     | Transfer form with validation                               |
+| Transfer repository | CQL queries for transfer records                            |
+| Kafka producer      | Publishes `transfer.initiated` events                       |
+| Idempotency         | Idempotency key handling for duplicate requests             |
+| Tests               | Unit and integration tests for transfer endpoint and screen |
 
 ## Tasks
 

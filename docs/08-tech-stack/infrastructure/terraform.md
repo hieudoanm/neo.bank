@@ -1,6 +1,6 @@
-# NEO Bank — Terraform Best Practices
+# Open Bank — Terraform Best Practices
 
-_Infrastructure · part of the [NEO Bank tech stack](../../08-tech-stack.md) decision record · see the [infrastructure index](./README.md)._
+_Infrastructure · part of the [Open Bank tech stack](../../08-tech-stack.md) decision record · see the [infrastructure index](./README.md)._
 
 Terraform provisions the optional cloud layer on AWS and GCP. It is provider-neutral and never required for local development. The resources and full configuration live in [`11-deployment.md`](../../11-deployment.md).
 
@@ -84,11 +84,11 @@ State is shared, encrypted, locked, and never in the repository.
 ```hcl
 terraform {
   backend "s3" {
-    bucket         = "neo-bank-terraform-state"
+    bucket         = "open-bank-terraform-state"
     key            = "aws/terraform.tfstate"
     region         = "us-east-1"
     encrypt        = true
-    dynamodb_table = "neo-bank-terraform-locks"
+    dynamodb_table = "open-bank-terraform-locks"
   }
 }
 ```
@@ -98,7 +98,7 @@ terraform {
 ```hcl
 terraform {
   backend "gcs" {
-    bucket = "neo-bank-terraform-state"
+    bucket = "open-bank-terraform-state"
     prefix = "gcp/terraform.tfstate"
   }
 }

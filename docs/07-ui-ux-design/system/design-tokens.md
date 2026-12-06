@@ -1,4 +1,4 @@
-# NEO Bank — UI/UX Design — Design Tokens
+# Open Bank — UI/UX Design — Design Tokens
 
 _Part of [07-ui-ux-design.md](../../07-ui-ux-design.md)._
 
@@ -135,20 +135,20 @@ In the dark theme, elevation is carried mostly by the lighter surface and border
 
 ## Themes & Implementation Mapping
 
-NEO Bank ships **two themes**: `neo-light` (default) and `neo-dark`. Everything above is expressed as a token, so a component written once renders correctly in both.
+Open Bank ships **two themes**: `open-light` (default) and `open-dark`. Everything above is expressed as a token, so a component written once renders correctly in both.
 
 ### Mapping to Tailwind CSS + DaisyUI
 
 The frontend uses Tailwind CSS + DaisyUI. The token set maps to implementation as follows:
 
 - **Tailwind CSS configuration:** All color, spacing, typography, radius, and shadow tokens are defined in the Tailwind config (via `@theme`/theme extension) so classes like `bg-surface`, `text-text-primary`, `gap-4`, `rounded-xl`, etc. reference tokens rather than arbitrary values.
-- **DaisyUI theme:** A custom DaisyUI theme (extending DaisyUI) defines the semantic color roles (primary, secondary, success, warning, error, info, neutral) using the same token values for light (`neo-light`) and dark (`neo-dark`). The HTML `data-theme` attribute (e.g. `data-theme="neo-light"`) activates the theme.
-- **Usage:** Components must use these token-based classes/utilities; hardcoded hex or pixel values must not be used. The `neo-theme` localStorage key and `prefers-color-scheme` fallback apply the active theme.
+- **DaisyUI theme:** A custom DaisyUI theme (extending DaisyUI) defines the semantic color roles (primary, secondary, success, warning, error, info, neutral) using the same token values for light (`open-light`) and dark (`open-dark`). The HTML `data-theme` attribute (e.g. `data-theme="open-light"`) activates the theme.
+- **Usage:** Components must use these token-based classes/utilities; hardcoded hex or pixel values must not be used. The `open-theme` localStorage key and `prefers-color-scheme` fallback apply the active theme.
 
 ### Switching
 
-- The active theme is set with `data-theme="neo-light" | "neo-dark"` on the `<html>` element.
-- The choice is persisted in `localStorage` under the `neo-theme` key.
+- The active theme is set with `data-theme="open-light" | "open-dark"` on the `<html>` element.
+- The choice is persisted in `localStorage` under the `open-theme` key.
 - When no choice is stored, the theme follows the operating system (`prefers-color-scheme`).
 - The stored theme is applied by an inline script **before first paint** so there is no flash of the wrong theme.
 - A visible switcher lets the user change it; the change applies immediately and is announced to assistive technology.
@@ -158,9 +158,11 @@ The frontend uses Tailwind CSS + DaisyUI. The token set maps to implementation a
 <script>
   (function () {
     try {
-      var t = localStorage.getItem('neo-theme');
-      if (t !== 'neo-light' && t !== 'neo-dark') {
-        t = matchMedia('(prefers-color-scheme: dark)').matches ? 'neo-dark' : 'neo-light';
+      var t = localStorage.getItem('open-theme');
+      if (t !== 'open-light' && t !== 'open-dark') {
+        t = matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'open-dark'
+          : 'open-light';
       }
       document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}

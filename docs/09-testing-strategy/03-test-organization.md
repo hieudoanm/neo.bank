@@ -1,4 +1,4 @@
-# NEO Bank — Test Organization
+# Open Bank — Test Organization
 
 ## Purpose
 
@@ -123,14 +123,14 @@ packages/app/
 
 ## 3. Naming Conventions
 
-| File Type | Pattern | Example |
-|-----------|---------|---------|
-| Unit test (Go) | `*_test.go` | `auth_service_test.go` |
-| Integration test (Go) | `*_integration_test.go` | `api_integration_test.go` |
-| E2E test (Go) | `*_e2e_test.go` | `transfer_workflow_e2e_test.go` |
-| Unit test (TS) | `*.test.tsx` or `*.test.ts` | `LoginForm.test.tsx` |
-| E2E spec (TS) | `*.spec.ts` | `transfer.spec.ts` |
-| Test helper | `*_test_helper.go` or `test_*.ts` | `test_setup.ts` |
+| File Type             | Pattern                           | Example                         |
+| --------------------- | --------------------------------- | ------------------------------- |
+| Unit test (Go)        | `*_test.go`                       | `auth_service_test.go`          |
+| Integration test (Go) | `*_integration_test.go`           | `api_integration_test.go`       |
+| E2E test (Go)         | `*_e2e_test.go`                   | `transfer_workflow_e2e_test.go` |
+| Unit test (TS)        | `*.test.tsx` or `*.test.ts`       | `LoginForm.test.tsx`            |
+| E2E spec (TS)         | `*.spec.ts`                       | `transfer.spec.ts`              |
+| Test helper           | `*_test_helper.go` or `test_*.ts` | `test_setup.ts`                 |
 
 ## 4. Test Categorisation
 
@@ -150,6 +150,7 @@ go test -run Security ./...
 ```
 
 Tags:
+
 - `unit` — no external dependencies, runs in seconds.
 - `integration` — needs real Cassandra/Kafka, runs in minutes.
 - `e2e` — needs full stack, runs in Playwright browser.

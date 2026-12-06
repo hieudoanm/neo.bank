@@ -1,4 +1,4 @@
-# NEO Bank — UI/UX Design — Animation
+# Open Bank — UI/UX Design — Animation
 
 _Part of [07-ui-ux-design.md](../../07-ui-ux-design.md)._
 
@@ -21,10 +21,14 @@ Defines animation timing, easing, and motion preferences used across the UI. Ani
 transition: all 300ms ease-in-out;
 
 /* Fast transition for subtle feedback */
-transition: color 200ms ease-in-out, background-color 200ms ease-in-out;
+transition:
+  color 200ms ease-in-out,
+  background-color 200ms ease-in-out;
 
 /* Slow transition for layout changes */
-transition: transform 500ms ease-in-out, opacity 500ms ease-in-out;
+transition:
+  transform 500ms ease-in-out,
+  opacity 500ms ease-in-out;
 ```
 
 ## Loading Animations
@@ -113,19 +117,22 @@ When the user has requested reduced motion:
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  
+
   .skeleton {
     animation: none;
     background: color-background-secondary;
   }
-  
-  .modal, .drawer {
+
+  .modal,
+  .drawer {
     transition: opacity 50ms ease-in-out;
   }
 }

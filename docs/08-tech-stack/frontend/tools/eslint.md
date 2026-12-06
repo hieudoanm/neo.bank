@@ -1,6 +1,6 @@
-# NEO Bank — ESLint Best Practices
+# Open Bank — ESLint Best Practices
 
-_Frontend · Tools · part of the [NEO Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [tools index](./README.md)._
+_Frontend · Tools · part of the [Open Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [tools index](./README.md)._
 
 ## 1. Setup
 
@@ -16,29 +16,32 @@ import typescriptParser from '@typescript-eslint/parser';
 
 export default [
   {
-    ignores: ['dist/', 'node_modules/', '*.config.*', 'playwright.config.ts'],
+    ignores: ['dist/', 'node_modules/', '*.config.*', 'playwright.config.ts']
   },
   {
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
       parser: typescriptParser,
-      parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
+      parserOptions: { ecmaVersion: 'latest', sourceType: 'module' }
     },
     plugins: {
       '@typescript-eslint': typescriptEslint,
       react: eslintPluginReact,
       'react-hooks': eslintPluginReactHooks,
-      tailwindcss: eslintPluginTailwindcss,
+      tailwindcss: eslintPluginTailwindcss
     },
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_' }
+      ],
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
       'react/display-name': 'off',
-      'tailwindcss/no-custom-classname': 'warn',
-    },
-  },
+      'tailwindcss/no-custom-classname': 'warn'
+    }
+  }
 ];
 ```
 
@@ -81,4 +84,5 @@ Exit non-zero on any error; warnings do not fail the build but must be addressed
 - Shared rules: [`../README.md`](../README.md#2-shared-rules) — arrow functions, named exports.
 
 ---
-↑ Part of the [NEO Bank tech stack decision record](../../../08-tech-stack.md).
+
+↑ Part of the [Open Bank tech stack decision record](../../../08-tech-stack.md).

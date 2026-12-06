@@ -1,19 +1,19 @@
-# NEO Bank — Kubernetes Best Practices
+# Open Bank — Kubernetes Best Practices
 
-_Infrastructure · part of the [NEO Bank tech stack](../../08-tech-stack.md) decision record · see the [infrastructure index](./README.md)._
+_Infrastructure · part of the [Open Bank tech stack](../../08-tech-stack.md) decision record · see the [infrastructure index](./README.md)._
 
-Kubernetes orchestrates the NEO Bank workloads — the API gateway, the four Go services, and the frontend — using the same images built for Docker ([`docker.md`](./docker.md)). The cluster (EKS or GKE) is provisioned by Terraform ([`terraform.md`](./terraform.md)); the workloads are declared as manifests and applied by CI ([`github-actions.md`](./github-actions.md)).
+Kubernetes orchestrates the Open Bank workloads — the API gateway, the four Go services, and the frontend — using the same images built for Docker ([`docker.md`](./docker.md)). The cluster (EKS or GKE) is provisioned by Terraform ([`terraform.md`](./terraform.md)); the workloads are declared as manifests and applied by CI ([`github-actions.md`](./github-actions.md)).
 
 ## 1. Workloads
 
-| Component            | Kind         | Notes                                                                        |
-| -------------------- | ------------ | ---------------------------------------------------------------------------- |
-| `api-gateway`        | `Deployment` | Stateless; routing, auth enforcement, rate limiting; behind a `Service` + `Ingress`. |
-| `auth-service`       | `Deployment` | Stateless; owns `auth_keyspace`; scales horizontally.                         |
-| `account-service`    | `Deployment` | Stateless; owns `account_keyspace`.                                          |
-| `transfer-service`   | `Deployment` | Stateless; saga orchestrator; owns `transfer_keyspace`; bounded by Kafka partitions. |
-| `transaction-service`| `Deployment` | Stateless; read model; owns `transaction_keyspace`.                          |
-| `frontend`           | `Deployment` | Serves the built static assets (`dist/`); read-only.                         |
+| Component             | Kind         | Notes                                                                                |
+| --------------------- | ------------ | ------------------------------------------------------------------------------------ |
+| `api-gateway`         | `Deployment` | Stateless; routing, auth enforcement, rate limiting; behind a `Service` + `Ingress`. |
+| `auth-service`        | `Deployment` | Stateless; owns `auth_keyspace`; scales horizontally.                                |
+| `account-service`     | `Deployment` | Stateless; owns `account_keyspace`.                                                  |
+| `transfer-service`    | `Deployment` | Stateless; saga orchestrator; owns `transfer_keyspace`; bounded by Kafka partitions. |
+| `transaction-service` | `Deployment` | Stateless; read model; owns `transaction_keyspace`.                                  |
+| `frontend`            | `Deployment` | Serves the built static assets (`dist/`); read-only.                                 |
 
 Rules:
 
@@ -66,7 +66,7 @@ spec:
     spec:
       containers:
         - name: api-gateway
-          image: ghcr.io/neo-bank/api-gateway:${GIT_SHA}
+          image: ghcr.io/open-bank/api-gateway:${GIT_SHA}
           ports: [{ containerPort: 8080 }]
           readinessProbe:
             httpGet: { path: /readyz, port: 8080 }
@@ -77,8 +77,8 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 20
           resources:
-            requests: { cpu: "100m", memory: "128Mi" }
-            limits:   { cpu: "500m", memory: "512Mi" }
+            requests: { cpu: '100m', memory: '128Mi' }
+            limits: { cpu: '500m', memory: '512Mi' }
 ```
 
 Rules:
@@ -91,12 +91,12 @@ Rules:
 ## 4. Configuration & Secrets
 
 ```yaml
-          envFrom:
-            - configMapRef: { name: api-gateway-config }
-          env:
-            - name: JWT_PUBLIC_KEY_PEM
-              valueFrom:
-                secretKeyRef: { name: api-gateway-secrets, key: jwt_public_key }
+envFrom:
+  - configMapRef: { name: api-gateway-config }
+env:
+  - name: JWT_PUBLIC_KEY_PEM
+    valueFrom:
+      secretKeyRef: { name: api-gateway-secrets, key: jwt_public_key }
 ```
 
 Rules:
@@ -118,7 +118,8 @@ spec:
   maxReplicas: 10
   metrics:
     - type: Resource
-      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }
+      resource:
+        { name: cpu, target: { type: Utilization, averageUtilization: 70 } }
 ```
 
 Rules:
@@ -165,12 +166,12 @@ Rules:
 - Secrets are mounted/`env`-only, never baked into images.
 
 ```yaml
-          securityContext:
-            runAsNonRoot: true
-            runAsUser: 65532
-            readOnlyRootFilesystem: true
-            allowPrivilegeEscalation: false
-            capabilities: { drop: ["ALL"] }
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+  capabilities: { drop: ['ALL'] }
 ```
 
 ## 11. Code Style & Rules

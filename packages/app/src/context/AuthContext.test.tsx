@@ -49,7 +49,7 @@ describe('AuthContext', () => {
 
   it('restores the session from sessionStorage on mount', () => {
     sessionStorage.setItem(
-      'neo.bank.session',
+      'open.bank.session',
       JSON.stringify({
         user: { userId: 'u9', accountId: 'a9', email: 'user@example.com' },
         accessToken: 'stored-at',
@@ -67,11 +67,11 @@ describe('AuthContext', () => {
     act(() => {
       result.current.login({ userId: 'u1', accountId: 'a1', email: 'user@example.com' }, 'at', 'rt')
     })
-    expect(sessionStorage.getItem('neo.bank.session')).not.toBeNull()
+    expect(sessionStorage.getItem('open.bank.session')).not.toBeNull()
     act(() => {
       result.current.logout()
     })
-    expect(sessionStorage.getItem('neo.bank.session')).toBeNull()
+    expect(sessionStorage.getItem('open.bank.session')).toBeNull()
   })
 
   it('throws when useAuth is used outside of AuthProvider', () => {

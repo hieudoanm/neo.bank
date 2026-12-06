@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines how NEO Bank rolls back failed deployments across API, database, and Kafka consumer layers. Rollback restores the last known-good state quickly and safely.
+Defines how Open Bank rolls back failed deployments across API, database, and Kafka consumer layers. Rollback restores the last known-good state quickly and safely.
 
 ## 1. API Rollback
 
@@ -49,12 +49,12 @@ Defines how NEO Bank rolls back failed deployments across API, database, and Kaf
 
 Alerts fire at the 5-minute mark (see [`monitoring-alerting.md`](./monitoring-alerting.md)); the on-call engineer has up to 10 minutes from the trigger to decide and complete the rollback.
 
-| Condition | Action |
-|-----------|--------|
-| Error rate > 1% for 5 minutes | Rollback API |
-| p99 latency > 2s for 5 minutes | Rollback API |
-| Any critical alert fires | Rollback affected component |
-| Failed health check | Rollback to previous revision |
+| Condition                      | Action                        |
+| ------------------------------ | ----------------------------- |
+| Error rate > 1% for 5 minutes  | Rollback API                  |
+| p99 latency > 2s for 5 minutes | Rollback API                  |
+| Any critical alert fires       | Rollback affected component   |
+| Failed health check            | Rollback to previous revision |
 
 ## 5. Rollback Verification
 

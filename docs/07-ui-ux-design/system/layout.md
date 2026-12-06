@@ -1,4 +1,4 @@
-# NEO Bank — UI/UX Design — Layout
+# Open Bank — UI/UX Design — Layout
 
 _Part of [07-ui-ux-design.md](../../07-ui-ux-design.md)._
 
@@ -20,7 +20,8 @@ Defines page layout, responsive breakpoints, navigation patterns, and grid syste
 | Z-index       | 100                                                     | Above content, below modals |
 
 **Header content (left to right):**
-- **Logo**: the NEO Bank mark plus the `NEO` wordmark, links to dashboard. Use the `light` brand asset on light surfaces and the `dark` asset on dark surfaces ([`brand/README.md`](../brand/README.md)).
+
+- **Logo**: the Open Bank mark plus the `OPEN` wordmark, links to dashboard. Use the `light` brand asset on light surfaces and the `dark` asset on dark surfaces ([`brand/README.md`](../brand/README.md)).
 - **Navigation**: Horizontal menu (desktop only); hidden on mobile.
 - **User menu**: Profile, theme switcher, logout (right side).
 

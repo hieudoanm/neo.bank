@@ -6,8 +6,8 @@ import (
 	"time"
 
 	"github.com/apache/cassandra-gocql-driver/v2"
-	"github.com/hieudoanm/neo.bank/works/auth/internal/core/auth"
-	"github.com/hieudoanm/neo.bank/works/auth/internal/repositories"
+	"github.com/hieudoanm/open.bank/works/auth/internal/core/auth"
+	"github.com/hieudoanm/open.bank/works/auth/internal/repositories"
 )
 
 func contactPoints() []string {

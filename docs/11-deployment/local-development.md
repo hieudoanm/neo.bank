@@ -12,7 +12,7 @@
 ## Repository Structure
 
 ```text
-neo.bank/
+open.bank/
 ├── packages/
 │   ├── backend/
 │   │   ├── api-gateway/     # Go API gateway (routing, auth enforcement, rate limiting)
@@ -38,7 +38,6 @@ service names are `zookeeper`, `kafka`, `kafka-init`, `cassandra`, `api-gateway`
 `account-consumer`, `transfer-consumer`, `transaction-consumer`, and `frontend`.
 
 ![Local Docker Compose topology](../11-deployment/svg/01-local-topology.svg)
-
 
 ### Core Services
 
@@ -283,6 +282,7 @@ make compose-ps    # show running stack containers
 ### Port Conflicts
 
 If ports 9042, 29092, 8080, or 3000 are already in use:
+
 - Identify the conflicting process: `sudo lsof -i :9042`
 - Or modify the published ports in `docker-compose.yaml`
 
@@ -334,12 +334,12 @@ If ports 9042, 29092, 8080, or 3000 are already in use:
 
 ## Technology Versions
 
-| Component | Version | Purpose |
-|-----------|---------|---------|
-| Docker Compose | v2.0+ | Orchestration |
-| Cassandra | 4.1 | Primary database |
-| Kafka | `confluentinc/cp-kafka:7.4.0` | Event streaming |
-| Go | 1.22+ | Backend language |
-| Node.js | pinned in `package.json` `engines` | Frontend runtime |
-| React | 19.x | Frontend library |
-| Vite | 8.x | Frontend build tool |
+| Component      | Version                            | Purpose             |
+| -------------- | ---------------------------------- | ------------------- |
+| Docker Compose | v2.0+                              | Orchestration       |
+| Cassandra      | 4.1                                | Primary database    |
+| Kafka          | `confluentinc/cp-kafka:7.4.0`      | Event streaming     |
+| Go             | 1.22+                              | Backend language    |
+| Node.js        | pinned in `package.json` `engines` | Frontend runtime    |
+| React          | 19.x                               | Frontend library    |
+| Vite           | 8.x                                | Frontend build tool |

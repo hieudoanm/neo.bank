@@ -1,6 +1,6 @@
-# NEO Bank — Kafka Best Practices
+# Open Bank — Kafka Best Practices
 
-_Backend · part of the [NEO Bank tech stack](../../08-tech-stack.md) decision record · see the [backend index](./README.md)._
+_Backend · part of the [Open Bank tech stack](../../08-tech-stack.md) decision record · see the [backend index](./README.md)._
 
 ## 1. Topic Design
 
@@ -85,7 +85,7 @@ type AccountEvent struct {
 Rules:
 
 - The **Transfer Service** issues `account.debit.requested` then, on `account.debited`, `account.credit.requested`. The **Account Service** consumes those commands, moves funds with a Cassandra LWT, and emits the matching result event.
-- `counterpartyAccountId` is the *other* account in the transfer: the destination on a source-account movement, the source on a destination-account movement. The saga sets it on the command and the Account Service echoes it on the result, so the Transaction Service can denormalise the counterparty into the read model without a cross-keyspace lookup.
+- `counterpartyAccountId` is the _other_ account in the transfer: the destination on a source-account movement, the source on a destination-account movement. The saga sets it on the command and the Account Service echoes it on the result, so the Transaction Service can denormalise the counterparty into the read model without a cross-keyspace lookup.
 - Command `idempotencyKey` is **deterministic per transfer and movement**: `<transferId>:debit`, `<transferId>:credit`, `<transferId>:compensation`. The Account Service claims it in `processed_commands` (see the [Account Service data model](../../05-data-model/account-service/README.md#processed_commands)), so a redelivered command re-emits the stored result instead of moving funds twice.
 - On credit failure the Transfer Service compensates by issuing `account.credit.requested` for the **source** account with the `:compensation` key, then marks the transfer `failed`.
 - The Transaction Service consumes `account.debited`/`account.credited` to create read-model rows and `transfer.completed`/`transfer.failed` to finalise their status (see the [Transaction Service data model](../../05-data-model/transaction-service/README.md#projection-logic)).

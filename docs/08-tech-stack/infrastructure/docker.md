@@ -1,6 +1,6 @@
-# NEO Bank — Docker Best Practices
+# Open Bank — Docker Best Practices
 
-_Infrastructure · part of the [NEO Bank tech stack](../../08-tech-stack.md) decision record · see the [infrastructure index](./README.md)._
+_Infrastructure · part of the [Open Bank tech stack](../../08-tech-stack.md) decision record · see the [infrastructure index](./README.md)._
 
 Docker provides the reproducible local topology and the image that runs in every environment — local Compose, CI, and the Kubernetes cluster ([`kubernetes.md`](./kubernetes.md)). The full service list and Compose file are specified in [`11-deployment.md`](../../11-deployment.md).
 
@@ -97,7 +97,7 @@ services:
       - ZOOKEEPER_CLIENT_PORT=2181
       - ZOOKEEPER_TICK_TIME=2000
     healthcheck:
-      test: ["CMD-SHELL", "cub zk-ready localhost:2181 30"]
+      test: ['CMD-SHELL', 'cub zk-ready localhost:2181 30']
       interval: 10s
       timeout: 5s
       retries: 12
@@ -123,7 +123,11 @@ services:
       - KAFKA_MIN_INSYNC_REPLICAS=1
       - KAFKA_AUTO_CREATE_TOPICS_ENABLE=false
     healthcheck:
-      test: ["CMD-SHELL", "kafka-topics --bootstrap-server localhost:9092 --list || exit 1"]
+      test:
+        [
+          'CMD-SHELL',
+          'kafka-topics --bootstrap-server localhost:9092 --list || exit 1'
+        ]
       interval: 10s
       timeout: 5s
       retries: 12
@@ -136,22 +140,22 @@ services:
     depends_on:
       kafka:
         condition: service_healthy
-    entrypoint: ["/bin/sh", "-c"]
+    entrypoint: ['/bin/sh', '-c']
     command:
       - |
         kafka-topics --bootstrap-server kafka:9092 --create --if-not-exists --topic transfers --partitions 3 --replication-factor 1
         kafka-topics --bootstrap-server kafka:9092 --create --if-not-exists --topic transfers.dlq --partitions 3 --replication-factor 1
         kafka-topics --bootstrap-server kafka:9092 --create --if-not-exists --topic transfers-test --partitions 1 --replication-factor 1
-    restart: "no"
+    restart: 'no'
 
   cassandra:
     image: cassandra:4.1
     environment:
-      - CASSANDRA_CLUSTER_NAME=neo_bank
+      - CASSANDRA_CLUSTER_NAME=open_bank
     ports:
-      - "9042:9042"
+      - '9042:9042'
     healthcheck:
-      test: ["CMD-SHELL", "cqlsh -e 'describe keyspaces' || exit 1"]
+      test: ['CMD-SHELL', "cqlsh -e 'describe keyspaces' || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 12
@@ -168,7 +172,7 @@ services:
       - transfer-service
       - transaction-service
     ports:
-      - "8080:8080"
+      - '8080:8080'
 
   auth-service:
     build:
@@ -193,7 +197,7 @@ services:
     depends_on:
       - api-gateway
     ports:
-      - "3000:80"
+      - '3000:80'
 
 volumes:
   cassandra_data:
@@ -208,7 +212,7 @@ Rules:
   account-consumer:
     build:
       context: ./works/accounts
-    entrypoint: ["/consumer"]
+    entrypoint: ['/consumer']
     environment:
       - CASSANDRA_HOST=cassandra
       - CASSANDRA_KEYSPACE=account_keyspace
@@ -222,6 +226,7 @@ Rules:
   ```
 
   This keeps the API and the saga/projection consumer on separate event loops while shipping a single artifact per service.
+
 - Use `depends_on` with `condition: service_healthy` so each service waits for Cassandra, not just the container start.
 - Every stateful service declares a `healthcheck`; startup order follows health, not hope.
 - Named volumes for state (`cassandra_data`); `docker-compose down -v` is the explicit reset.
@@ -249,14 +254,14 @@ Rules:
 
 ## 6. Image Variants
 
-| Stage | Image | Purpose |
-|-------|-------|---------|
-| Build | `golang:1.27-alpine` | Compile Go binaries |
-| Build | `node:24.22.0-alpine` | Build frontend assets |
+| Stage   | Image                               | Purpose                         |
+| ------- | ----------------------------------- | ------------------------------- |
+| Build   | `golang:1.27-alpine`                | Compile Go binaries             |
+| Build   | `node:24.22.0-alpine`               | Build frontend assets           |
 | Runtime | `gcr.io/distroless/static-debian12` | Run the Go gateway and services |
-| Runtime | `nginx:alpine` | Serve static frontend |
-| Data | `cassandra:4.1` | Database |
-| Data | `confluentinc/cp-kafka:7.4.0` | Message broker |
+| Runtime | `nginx:alpine`                      | Serve static frontend           |
+| Data    | `cassandra:4.1`                     | Database                        |
+| Data    | `confluentinc/cp-kafka:7.4.0`       | Message broker                  |
 
 ## 7. Code Style & Rules
 

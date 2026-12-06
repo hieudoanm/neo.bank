@@ -1,4 +1,4 @@
-# NEO Bank — Test Documentation
+# Open Bank — Test Documentation
 
 ## Purpose
 
@@ -8,16 +8,16 @@ Defines how test cases, test reports, and test evidence are documented across al
 
 Critical test cases are documented with the following fields:
 
-| Field | Description | Example |
-|-------|-------------|---------|
-| Test ID | Unique identifier | `FIN-001`, `SEC-003` |
-| Description | What the test verifies | "Transfer with insufficient funds is rejected" |
-| Preconditions | Setup required | "Account with 1000 cents balance exists" |
-| Steps | Actions performed | "Initiate transfer of 5000 cents" |
-| Expected result | Expected outcome | "Transfer status = failed, balance unchanged" |
-| Actual result | Observed outcome (if failed) | Filled in on failure |
-| Status | Pass/Fail/Skip | `pass` |
-| Related requirement | FR/NFR reference | `FR-032`, `NFR-020` |
+| Field               | Description                  | Example                                        |
+| ------------------- | ---------------------------- | ---------------------------------------------- |
+| Test ID             | Unique identifier            | `FIN-001`, `SEC-003`                           |
+| Description         | What the test verifies       | "Transfer with insufficient funds is rejected" |
+| Preconditions       | Setup required               | "Account with 1000 cents balance exists"       |
+| Steps               | Actions performed            | "Initiate transfer of 5000 cents"              |
+| Expected result     | Expected outcome             | "Transfer status = failed, balance unchanged"  |
+| Actual result       | Observed outcome (if failed) | Filled in on failure                           |
+| Status              | Pass/Fail/Skip               | `pass`                                         |
+| Related requirement | FR/NFR reference             | `FR-032`, `NFR-020`                            |
 
 ### Test Case Template
 
@@ -27,17 +27,20 @@ Critical test cases are documented with the following fields:
 **Description:** Transfer with sufficient funds completes successfully.
 
 **Preconditions:**
+
 - Source account `acc-test-1` has balance 10000 cents
 - Destination account `acc-test-2` exists
 - User is authenticated
 
 **Steps:**
+
 1. Initiate transfer of 5000 cents from `acc-test-1` to `acc-test-2`
 2. Wait for transfer status to reach terminal state
 3. Query source account balance
 4. Query destination account balance
 
 **Expected Result:**
+
 - Transfer status: `completed`
 - Source balance: 5000 cents
 - Destination balance: increased by 5000 cents

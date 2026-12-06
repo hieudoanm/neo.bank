@@ -1,6 +1,6 @@
 # Non-Functional Requirements
 
-This document specifies the non-functional requirements (NFRs) for NEO Bank, organized by quality attribute. Each requirement carries a unique ID (NFR-###), a description, and a target value. NFRs are traced to architecture components and tests in the traceability table at the end.
+This document specifies the non-functional requirements (NFRs) for Open Bank, organized by quality attribute. Each requirement carries a unique ID (NFR-###), a description, and a target value. NFRs are traced to architecture components and tests in the traceability table at the end.
 
 ## Performance
 
@@ -21,11 +21,11 @@ This document specifies the non-functional requirements (NFRs) for NEO Bank, org
 
 ## Availability
 
-| ID      | Requirement                                                                    | Target |
-| ------- | ------------------------------------------------------------------------------ | ------ |
-| NFR-010 | The API shall be available 99.9% of the time (excluding planned maintenance).  | 99.9%  |
-| NFR-011 | In production, the system shall tolerate single AZ failure without data loss.  | Must   |
-| NFR-012 | In production, Cassandra shall be configured with RF=3 across 3 AZs and QUORUM consistency. | Must   |
+| ID      | Requirement                                                                                   | Target |
+| ------- | --------------------------------------------------------------------------------------------- | ------ |
+| NFR-010 | The API shall be available 99.9% of the time (excluding planned maintenance).                 | 99.9%  |
+| NFR-011 | In production, the system shall tolerate single AZ failure without data loss.                 | Must   |
+| NFR-012 | In production, Cassandra shall be configured with RF=3 across 3 AZs and QUORUM consistency.   | Must   |
 | NFR-013 | In production, Kafka shall be configured with replication factor 3 and min.insync.replicas=2. | Must   |
 
 **Rationale:** 99.9% availability allows ~8.77 hours of downtime per year. Cassandra RF=3 across AZs ensures no data loss on single AZ failure. QUORUM consistency (2 of 3) balances availability with consistency. Kafka RF=3 with min.insync.replicas=2 ensures producers can write as long as 2 of 3 replicas are in sync.
@@ -38,13 +38,13 @@ This document specifies the non-functional requirements (NFRs) for NEO Bank, org
 
 ## Consistency and Durability
 
-| ID      | Requirement                                                                         | Target |
-| ------- | ----------------------------------------------------------------------------------- | ------ |
-| NFR-020 | Account balances shall never go negative (enforced by lightweight transactions).    | Must   |
+| ID      | Requirement                                                                                                                                                         | Target |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| NFR-020 | Account balances shall never go negative (enforced by lightweight transactions).                                                                                    | Must   |
 | NFR-021 | Transfer consistency: every balance change is atomic (LWT, never negative), and the saga with compensation guarantees no funds are lost or created across accounts. | Must   |
-| NFR-022 | No transfer shall be processed more than once (idempotency guarantee).              | Must   |
-| NFR-023 | All financial events shall be durably persisted in Cassandra before acknowledgment. | Must   |
-| NFR-024 | Kafka events shall be persisted with acks=all.                                      | Must   |
+| NFR-022 | No transfer shall be processed more than once (idempotency guarantee).                                                                                              | Must   |
+| NFR-023 | All financial events shall be durably persisted in Cassandra before acknowledgment.                                                                                 | Must   |
+| NFR-024 | Kafka events shall be persisted with acks=all.                                                                                                                      | Must   |
 
 **Rationale:** Financial integrity is non-negotiable. Cassandra lightweight transactions (Paxos) provide compare-and-set semantics for each balance update, preventing negative balances under concurrent debits. Each debit and credit is a separate atomic statement and they are **not** atomic with respect to one another; the saga pattern with compensation makes cross-account transfers consistent (no funds lost or created) without distributed transactions. Idempotency keys tracked per transfer prevent double-processing on consumer redelivery. `acks=all` ensures Kafka events are not lost on broker failure.
 

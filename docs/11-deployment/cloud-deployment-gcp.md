@@ -29,7 +29,7 @@ terraform {
   }
 
   backend "gcs" {
-    bucket = "neo-bank-terraform-state-<env>-<suffix>" # Must be globally unique
+    bucket = "open-bank-terraform-state-<env>-<suffix>" # Must be globally unique
     prefix = "gcp/terraform"
   }
 }
@@ -69,7 +69,7 @@ variable "environment" {
 variable "app_name" {
   description = "Application name"
   type        = string
-  default     = "neo-bank"
+  default     = "open-bank"
 }
 
 variable "cassandra_replicas" {
@@ -93,7 +93,7 @@ variable "kafka_brokers" {
 resource "google_container_cluster" "main" {
   name     = "${var.app_name}-${var.environment}"
   location = var.gcp_region
-  
+
   remove_default_node_pool = true
   initial_node_count       = 1
   network                  = google_compute_network.main.name
@@ -154,7 +154,7 @@ terraform plan -out=tfplan
 terraform apply tfplan
 
 # Deploy workloads to the cluster (same manifests as AWS; overlay differs)
-gcloud container clusters get-credentials neo-bank-production --region us-central1
+gcloud container clusters get-credentials open-bank-production --region us-central1
 kubectl apply -k infrastructure/kubernetes/overlays/production
 
 # Destroy deployment — interactive confirmation only; never automated on shared environments
@@ -163,9 +163,9 @@ terraform destroy
 
 ## Instance Guidance
 
-| Environment | GKE Nodes | Cassandra | Kafka (Strimzi) |
-|-------------|-----------|-----------|-----------------|
-| **dev**     | 1 node (e2-standard-2) | 1 replica (dev) | 3 brokers (small), single AZ acceptable |
-| **prod**    | 3 nodes (e2-standard-4+) | 3 replicas (RF=3) | 3 brokers minimum (RF>=3), multi-AZ |
+| Environment | GKE Nodes                | Cassandra         | Kafka (Strimzi)                         |
+| ----------- | ------------------------ | ----------------- | --------------------------------------- |
+| **dev**     | 1 node (e2-standard-2)   | 1 replica (dev)   | 3 brokers (small), single AZ acceptable |
+| **prod**    | 3 nodes (e2-standard-4+) | 3 replicas (RF=3) | 3 brokers minimum (RF>=3), multi-AZ     |
 
-GCS bucket names for Terraform state must be globally unique; use placeholders like `neo-bank-terraform-state-<env>-<suffix>`.
+GCS bucket names for Terraform state must be globally unique; use placeholders like `open-bank-terraform-state-<env>-<suffix>`.

@@ -1,6 +1,6 @@
-# NEO Bank — DaisyUI Best Practices
+# Open Bank — DaisyUI Best Practices
 
-_Frontend · Styles · part of the [NEO Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [styles index](./README.md)._
+_Frontend · Styles · part of the [Open Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [styles index](./README.md)._
 
 ## 1. Role of DaisyUI
 
@@ -12,7 +12,7 @@ DaisyUI does not replace the tokens in `07-ui-ux-design.md`; it is configured fr
 
 ## 2. Theme Configuration
 
-Map DaisyUI's semantic names to the NEO Bank tokens so `btn-primary`, `badge-success`, and `text-error` resolve to the documented colours.
+Map DaisyUI's semantic names to the Open Bank tokens so `btn-primary`, `badge-success`, and `text-error` resolve to the documented colours.
 
 ```js
 // tailwind.config.js
@@ -25,7 +25,7 @@ export default {
     logs: false,
     themes: [
       {
-        neobank: {
+        openbank: {
           primary: '#2563EB',
           'primary-content': '#FFFFFF',
           secondary: '#64748B',
@@ -39,19 +39,19 @@ export default {
           info: '#3B82F6',
           success: '#10B981',
           warning: '#F59E0B',
-          error: '#EF4444',
-        },
-      },
+          error: '#EF4444'
+        }
+      }
     ],
-    darkTheme: false, // banking UI ships a single, audited light theme
-  },
+    darkTheme: false // banking UI ships a single, audited light theme
+  }
 };
 ```
 
 Rules:
 
-- One custom theme named `neobank`; `darkTheme: false`.
-- Set `default: true` on the theme (or apply `data-theme="neobank"` on `<html>`) so components never fall back to DaisyUI defaults.
+- One custom theme named `openbank`; `darkTheme: false`.
+- Set `default: true` on the theme (or apply `data-theme="openbank"` on `<html>`) so components never fall back to DaisyUI defaults.
 - Values must match `07-ui-ux-design.md`; change the theme there and here together.
 - Keep `logs: false` so CI output stays clean.
 
@@ -62,16 +62,27 @@ Rules:
 <form className="card card-body gap-4" onSubmit={handleSubmit}>
   <label className="form-control w-full">
     <span className="label-text">Destination account ID</span>
-    <input name="destinationAccountId" className="input input-bordered w-full" />
+    <input
+      name="destinationAccountId"
+      className="input input-bordered w-full"
+    />
   </label>
 
   <label className="form-control w-full">
     <span className="label-text">Amount (cents)</span>
-    <input name="amount" type="number" className="input input-bordered w-full" />
+    <input
+      name="amount"
+      type="number"
+      className="input input-bordered w-full"
+    />
   </label>
 
   <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
-    {isSubmitting ? <span className="loading loading-spinner loading-sm" /> : 'Transfer'}
+    {isSubmitting ? (
+      <span className="loading loading-spinner loading-sm" />
+    ) : (
+      'Transfer'
+    )}
   </button>
 </form>
 ```
@@ -98,16 +109,32 @@ const variantClass: Record<BadgeVariant, string> = {
   warning: 'badge-warning',
   error: 'badge-error',
   info: 'badge-info',
-  neutral: 'badge-neutral',
+  neutral: 'badge-neutral'
 };
 
-export const Badge = ({ variant, children }: { variant: BadgeVariant; children: ReactNode }) => {
+export const Badge = ({
+  variant,
+  children
+}: {
+  variant: BadgeVariant;
+  children: ReactNode;
+}) => {
   return <span className={`badge ${variantClass[variant]}`}>{children}</span>;
 };
 
 // components/ui/Card.tsx
-export const Card = ({ className = '', children }: { className?: string; children: ReactNode }) => {
-  return <div className={`card card-body bg-base-100 shadow-sm ${className}`}>{children}</div>;
+export const Card = ({
+  className = '',
+  children
+}: {
+  className?: string;
+  children: ReactNode;
+}) => {
+  return (
+    <div className={`card card-body bg-base-100 shadow-sm ${className}`}>
+      {children}
+    </div>
+  );
 };
 ```
 
@@ -128,7 +155,7 @@ const statusBadge: Record<TransferStatus, BadgeVariant> = {
   processing: 'info',
   completed: 'success',
   failed: 'error',
-  reversed: 'neutral',
+  reversed: 'neutral'
 };
 
 const transactionBadge = (type: 'debit' | 'credit'): BadgeVariant =>
@@ -173,7 +200,7 @@ Rules:
 ## 10. Code Style & Rules
 
 - DaisyUI first, Tailwind utilities for layout, custom CSS last.
-- One custom `neobank` light theme, derived from `07-ui-ux-design.md`.
+- One custom `openbank` light theme, derived from `07-ui-ux-design.md`.
 - Wrap components once; variant maps use static full class strings.
 - Wrappers are arrow functions (`export const Badge = (...) => { ... }`); no `function` declarations.
 - Status and financial semantics use a single, shared badge mapping.

@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Risk Mitigation
+# Open Bank — Implementation Plan — Risk Mitigation
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 

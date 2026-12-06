@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/core/errors"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/models"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/core/errors"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/models"
 )
 
 const maxAmountCents = 9999999999

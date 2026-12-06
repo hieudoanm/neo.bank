@@ -14,7 +14,7 @@
 
   <!-- Header -->
   <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
-    <text x="76" y="75" font-size="17" font-weight="700" letter-spacing="3">NEO.BANK</text>
+    <text x="76" y="75" font-size="17" font-weight="700" letter-spacing="3">OPEN.BANK</text>
     <text x="1204" y="75" text-anchor="end" font-size="12" letter-spacing="2" fill="#7D8492">HIEUDOANM.GITHUB.IO</text>
   </g>
   <path d="M76 100H1204" stroke="#E6E8ED" stroke-opacity=".18"/>
@@ -29,7 +29,7 @@
   <!-- Main -->
   <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
     <text x="490" y="190" font-size="16" letter-spacing="3" fill="#7D8492">BANKING DEMO</text>
-    <text x="484" y="280" font-size="76" font-weight="700" letter-spacing="-4">neo.bank</text>
+    <text x="484" y="280" font-size="76" font-weight="700" letter-spacing="-4">open.bank</text>
     <text x="490" y="350" font-size="23" fill="#B0B5C0">Event-driven banking microservices in Go.</text>
   </g>
 
@@ -37,6 +37,6 @@
   <path d="M76 570H1204" stroke="#E6E8ED" stroke-opacity=".18"/>
   <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#7D8492" letter-spacing="1.5">
     <text x="76" y="598">go · microservices · cassandra · kafka</text>
-    <text x="1204" y="598" text-anchor="end">HIEUDOANM.GITHUB.IO/NEO.BANK/</text>
+    <text x="1204" y="598" text-anchor="end">HIEUDOANM.GITHUB.IO/OPEN.BANK/</text>
   </g>
 </svg>

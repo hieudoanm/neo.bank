@@ -1,4 +1,4 @@
-# NEO Bank — UI/UX Design — Screen Designs
+# Open Bank — UI/UX Design — Screen Designs
 
 _Part of [07-ui-ux-design.md](../../07-ui-ux-design.md)._
 
@@ -16,7 +16,7 @@ Defines the design of each screen: Login, Register, Dashboard (includes balance)
 
 **Content:**
 
-- Page heading: "Sign in to NEO Bank"
+- Page heading: "Sign in to Open Bank"
 - Email field
 - Password field
 - "Forgot password?" link (future enhancement)

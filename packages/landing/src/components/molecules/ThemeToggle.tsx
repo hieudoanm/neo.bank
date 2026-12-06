@@ -3,9 +3,9 @@
 import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
-export const THEME_STORAGE_KEY = 'neo-bank-theme';
-export const LIGHT_THEME = 'neo-bank-light';
-export const DARK_THEME = 'neo-bank-dark';
+export const THEME_STORAGE_KEY = 'open-bank-theme';
+export const LIGHT_THEME = 'open-bank-light';
+export const DARK_THEME = 'open-bank-dark';
 
 const toggleTheme = () => {
   const root = document.documentElement;

@@ -1,4 +1,4 @@
-# NEO Bank — Frontend Best Practices
+# Open Bank — Frontend Best Practices
 
 This is the entry point for the frontend best-practice documents. The documents are grouped by concern — **core** (the application framework), **styles** (the token layer), and **testing** (the two test layers). Each group has its own index with group-specific rules; this README is the top-level index and the shared rules that apply across all of them.
 
@@ -53,10 +53,14 @@ These apply to every document in every group and to the group indices themselves
 
    ```tsx
    // Good
-   export const TransferForm = ({ onSubmit }: TransferFormProps) => { /* ... */ };
+   export const TransferForm = ({ onSubmit }: TransferFormProps) => {
+     /* ... */
+   };
 
    // Bad
-   export function TransferForm({ onSubmit }: TransferFormProps) { /* ... */ }
+   export function TransferForm({ onSubmit }: TransferFormProps) {
+     /* ... */
+   }
    ```
 
 2. **Named exports** for components and utilities; **default exports** only for pages and layouts.
@@ -107,4 +111,4 @@ Run the frontend checks through the root Makefile or CI pipeline. Never weaken a
 
 ---
 
-↑ Part of the [NEO Bank tech stack decision record](../../08-tech-stack.md).
+↑ Part of the [Open Bank tech stack decision record](../../08-tech-stack.md).

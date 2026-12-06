@@ -5,14 +5,14 @@ import Footer from '@/components/molecules/Footer';
 import Navbar from '@/components/molecules/Navbar';
 import './globals.css';
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('neo-bank-theme');if(!t){t='neo-bank-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('open-bank-theme');if(!t){t='open-bank-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 const inter = Inter({ subsets: ['latin'] });
 
-const GITHUB = 'https://github.com/hieudoanm/neo.bank';
+const GITHUB = 'https://github.com/hieudoanm/open.bank';
 const LOGO =
   process.env.NODE_ENV === 'production'
-    ? '/neo.bank/logo.svg'
+    ? '/open.bank/logo.svg'
     : '/logo-light.svg';
 const NAV_LINKS = [
   { label: 'Features', href: '/#features' },
@@ -22,15 +22,15 @@ const NAV_LINKS = [
 ];
 
 const DESCRIPTION =
-  'NEO Bank is an event-driven banking platform demo: register in minutes, check your balance in real time, and send money instantly with bank-grade security.';
+  'Open Bank is an event-driven banking platform demo: register in minutes, check your balance in real time, and send money instantly with bank-grade security.';
 
-const BASE = process.env.NODE_ENV === 'production' ? '/neo.bank' : '';
+const BASE = process.env.NODE_ENV === 'production' ? '/open.bank' : '';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hieudoanm.github.io/neo.bank/'),
+  metadataBase: new URL('https://hieudoanm.github.io/open.bank/'),
   title: {
-    default: 'NEO Bank — Instant transfers, no waiting',
-    template: '%s — neo.bank',
+    default: 'Open Bank — Instant transfers, no waiting',
+    template: '%s — open.bank',
   },
   description: DESCRIPTION,
   keywords: [
@@ -44,7 +44,9 @@ export const metadata: Metadata = {
     'React',
     'event-driven',
   ],
-  authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm/neo.bank' }],
+  authors: [
+    { name: 'hieudoan', url: 'https://github.com/hieudoanm/open.bank' },
+  ],
   category: 'finance',
   icons: {
     icon: [
@@ -53,11 +55,11 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    siteName: 'NEO Bank',
+    siteName: 'Open Bank',
     type: 'website',
-    title: 'NEO Bank — Instant transfers, no waiting',
+    title: 'Open Bank — Instant transfers, no waiting',
     description: DESCRIPTION,
-    url: 'https://hieudoanm.github.io/neo.bank/',
+    url: 'https://hieudoanm.github.io/open.bank/',
     images: ['/og.png'],
   },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
@@ -68,17 +70,17 @@ const JSON_LD = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: 'NEO Bank',
-      url: 'https://hieudoanm.github.io/neo.bank/',
+      name: 'Open Bank',
+      url: 'https://hieudoanm.github.io/open.bank/',
       description: DESCRIPTION,
     },
     {
       '@type': 'WebApplication',
-      name: 'NEO Bank',
+      name: 'Open Bank',
       applicationCategory: 'FinanceApplication',
       description:
         'Event-driven banking platform demo — instant transfers, real-time balances, bank-grade security.',
-      url: 'https://hieudoanm.github.io/neo.bank/',
+      url: 'https://hieudoanm.github.io/open.bank/',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
   ],
@@ -91,7 +93,7 @@ interface RootLayoutProps {
 const RootLayout: FC<RootLayoutProps> = ({ children }) => (
   <html
     lang="en"
-    data-theme="neo-bank-dark"
+    data-theme="open-bank-dark"
     suppressHydrationWarning
     className={`scroll-smooth antialiased motion-reduce:scroll-auto ${inter.className}`}>
     <body className="bg-base-100 text-base-content m-0 leading-relaxed">
@@ -101,14 +103,14 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <Navbar
-        name="NEO Bank"
+        name="Open Bank"
         logoSrc={LOGO}
         links={NAV_LINKS}
         githubUrl={GITHUB}
       />
       {children}
       <Footer
-        name="neo.bank"
+        name="open.bank"
         tagline="A portfolio demonstration — not a financial product"
         githubUrl={GITHUB}
       />

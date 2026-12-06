@@ -10,7 +10,7 @@ import (
 	gocql "github.com/apache/cassandra-gocql-driver/v2"
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"github.com/hieudoanm/neo.bank/works/auth/internal/api/handlers"
+	"github.com/hieudoanm/open.bank/works/auth/internal/api/handlers"
 )
 
 var logger = slog.New(slog.NewJSONHandler(os.Stdout, nil))

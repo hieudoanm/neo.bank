@@ -1,4 +1,4 @@
-# NEO Bank — Tools
+# Open Bank — Tools
 
 Cross-cutting tooling for repository scripts (not application code): Ruff for Python lint/format.
 
@@ -6,8 +6,8 @@ Back to the [tech stack decision record](../../08-tech-stack.md) · [shared back
 
 ## 1. Documents
 
-| Document         | Covers                        |
-| ---------------- | ----------------------------- |
+| Document               | Covers                       |
+| ---------------------- | ---------------------------- |
 | [`ruff.md`](./ruff.md) | Python lint and format rules |
 
 ## 2. Toolchain Rules
@@ -27,4 +27,5 @@ Back to the [tech stack decision record](../../08-tech-stack.md) · [shared back
 - Screenshot script: [`../../07-ui-ux-design/prototypes/screenshot.py`](../../07-ui-ux-design/prototypes/screenshot.py)
 
 ---
-↑ Part of the [NEO Bank tech stack decision record](../../08-tech-stack.md).
+
+↑ Part of the [Open Bank tech stack decision record](../../08-tech-stack.md).

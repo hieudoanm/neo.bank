@@ -65,7 +65,7 @@ const AuthContext = createContext<AuthContextValue | null>(null)
 
 // Session tokens are persisted in sessionStorage so a page reload does not
 // silently log the user out; the tab session still ends when the tab closes.
-const SESSION_STORAGE_KEY = 'neo.bank.session'
+const SESSION_STORAGE_KEY = 'open.bank.session'
 
 type StoredSession = { user: User; accessToken: string; refreshToken: string }
 

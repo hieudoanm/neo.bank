@@ -1,4 +1,4 @@
-# NEO Bank — Frontend: Core
+# Open Bank — Frontend: Core
 
 The application framework: component model, routing, server state, language, and build.
 
@@ -6,13 +6,13 @@ Back to the [frontend index](../README.md) · [shared frontend rules](../README.
 
 ## 1. Documents
 
-| Document                                     | Covers                                          |
-| -------------------------------------------- | ----------------------------------------------- |
-| [`react.md`](./react.md)                     | Components, client state, UI states, a11y       |
-| [`react-router.md`](./react-router.md)       | Route structure, protected routes, lazy loading |
-| [`tanstack-query.md`](./tanstack-query.md)   | Server state, caching, mutations, polling       |
-| [`typescript.md`](./typescript.md)           | Strict typing, API client, runtime validation   |
-| [`vite.md`](./vite.md)                       | Build config, env vars, aliases, code splitting |
+| Document                                   | Covers                                          |
+| ------------------------------------------ | ----------------------------------------------- |
+| [`react.md`](./react.md)                   | Components, client state, UI states, a11y       |
+| [`react-router.md`](./react-router.md)     | Route structure, protected routes, lazy loading |
+| [`tanstack-query.md`](./tanstack-query.md) | Server state, caching, mutations, polling       |
+| [`typescript.md`](./typescript.md)         | Strict typing, API client, runtime validation   |
+| [`vite.md`](./vite.md)                     | Build config, env vars, aliases, code splitting |
 
 ## 2. Core Rules
 
@@ -31,4 +31,4 @@ Back to the [frontend index](../README.md) · [shared frontend rules](../README.
 
 ---
 
-↑ Part of the [NEO Bank tech stack decision record](../../../08-tech-stack.md).
+↑ Part of the [Open Bank tech stack decision record](../../../08-tech-stack.md).

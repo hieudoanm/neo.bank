@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document defines operational procedures for NEO Bank, including backup, monitoring, security, rollback, and disaster recovery.
+This document defines operational procedures for Open Bank, including backup, monitoring, security, rollback, and disaster recovery.
 
 ## Scope
 

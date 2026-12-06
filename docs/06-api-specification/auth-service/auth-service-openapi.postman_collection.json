@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "NEO Bank \u2014 Auth Service",
+    "name": "Open Bank \u2014 Auth Service",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "Auth Service. Owns identity: user registration/login, password hashing\n(Argon2id), JWT access/refresh issuance, token revocation, credential\nvalidation. Owns users and refresh tokens.\n",
     "version": "1.0.0"
@@ -19,12 +19,8 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/register",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "register"
-          ]
+          "host": ["{{baseUrl}}"],
+          "path": ["register"]
         },
         "description": "Register a new account",
         "body": {
@@ -125,12 +121,8 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/login",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "login"
-          ]
+          "host": ["{{baseUrl}}"],
+          "path": ["login"]
         },
         "description": "Log in with email and password",
         "body": {
@@ -231,12 +223,8 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/refresh",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "refresh"
-          ]
+          "host": ["{{baseUrl}}"],
+          "path": ["refresh"]
         },
         "description": "Refresh access token using refresh token",
         "body": {
@@ -337,12 +325,8 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/logout",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "logout"
-          ]
+          "host": ["{{baseUrl}}"],
+          "path": ["logout"]
         },
         "description": "Log out and invalidate refresh token",
         "body": {

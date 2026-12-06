@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "NEO Bank \u2014 Auth Service",
+    "title": "Open Bank \u2014 Auth Service",
     "version": "1.0.0",
     "description": "Auth Service. Owns identity: user registration/login, password hashing\n(Argon2id), JWT access/refresh issuance, token revocation, credential\nvalidation. Owns users and refresh tokens.\n"
   },
@@ -11,7 +11,7 @@
       "description": "Development server"
     },
     {
-      "url": "https://api.neo.bank/api/v1",
+      "url": "https://api.open.bank/api/v1",
       "description": "Production server"
     }
   ],
@@ -127,9 +127,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "refreshToken"
-                ]
+                "required": ["refreshToken"]
               }
             }
           }
@@ -183,9 +181,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "refreshToken"
-                ]
+                "required": ["refreshToken"]
               }
             }
           }
@@ -233,10 +229,7 @@
             "description": "Must contain: uppercase letter, lowercase letter, number, symbol"
           }
         },
-        "required": [
-          "email",
-          "password"
-        ]
+        "required": ["email", "password"]
       },
       "LoginRequest": {
         "type": "object",
@@ -251,10 +244,7 @@
             "description": "Must contain: uppercase letter, lowercase letter, number, symbol"
           }
         },
-        "required": [
-          "email",
-          "password"
-        ]
+        "required": ["email", "password"]
       },
       "TokenResponse": {
         "type": "object",
@@ -312,11 +302,7 @@
                 "format": "uuid"
               }
             },
-            "required": [
-              "code",
-              "message",
-              "requestId"
-            ]
+            "required": ["code", "message", "requestId"]
           }
         }
       }

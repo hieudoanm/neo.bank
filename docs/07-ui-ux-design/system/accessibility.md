@@ -1,10 +1,10 @@
-# NEO Bank — UI/UX Design — Accessibility
+# Open Bank — UI/UX Design — Accessibility
 
 _Part of [07-ui-ux-design.md](../../07-ui-ux-design.md)._
 
 ## Purpose
 
-Defines accessibility requirements aligned to WCAG 2.1 AA. NEO Bank must be usable by people with visual, auditory, motor, and cognitive impairments. Accessibility is not an add-on — it is built into every component and screen from the start.
+Defines accessibility requirements aligned to WCAG 2.1 AA. Open Bank must be usable by people with visual, auditory, motor, and cognitive impairments. Accessibility is not an add-on — it is built into every component and screen from the start.
 
 ## Keyboard Navigation
 
@@ -40,7 +40,7 @@ All interactive elements must be keyboard accessible:
 | UI components (borders, inputs)  | 3:1           | AA         |
 | Graphical objects                | 3:1           | AA         |
 
-All color tokens in [`design-tokens.md`](./design-tokens.md) are contrast-checked in both `neo-light` and `neo-dark` themes. Text never sits directly on semantic accent colors (`color-success`, `color-error`, `color-warning`, `color-info`) — it sits on the matching `-bg` using the `-fg` value.
+All color tokens in [`design-tokens.md`](./design-tokens.md) are contrast-checked in both `open-light` and `open-dark` themes. Text never sits directly on semantic accent colors (`color-success`, `color-error`, `color-warning`, `color-info`) — it sits on the matching `-bg` using the `-fg` value.
 
 ## Focus Management
 

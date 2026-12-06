@@ -1,6 +1,6 @@
-# NEO Bank — Vite Best Practices
+# Open Bank — Vite Best Practices
 
-_Frontend · Core · part of the [NEO Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [core index](./README.md)._
+_Frontend · Core · part of the [Open Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [core index](./README.md)._
 
 Vite builds and serves the React + TypeScript SPA. It owns the dev server, the production bundle, environment variables, path aliases, and the shared transform pipeline that Vitest reuses.
 
@@ -17,14 +17,14 @@ import path from 'node:path';
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: { '@': path.resolve(__dirname, './src') },
+    alias: { '@': path.resolve(__dirname, './src') }
   },
   server: {
     port: 3000,
     open: true,
     proxy: {
-      '/api': { target: 'http://localhost:8080', changeOrigin: true },
-    },
+      '/api': { target: 'http://localhost:8080', changeOrigin: true }
+    }
   },
   build: {
     outDir: 'dist',
@@ -35,16 +35,16 @@ export default defineConfig({
         manualChunks: {
           react: ['react', 'react-dom'],
           router: ['react-router-dom'],
-          query: ['@tanstack/react-query'],
-        },
-      },
-    },
+          query: ['@tanstack/react-query']
+        }
+      }
+    }
   },
   test: {
     environment: 'jsdom',
     globals: true,
-    setupFiles: ['./src/test/setup.ts'],
-  },
+    setupFiles: ['./src/test/setup.ts']
+  }
 });
 ```
 
@@ -70,7 +70,7 @@ versioned prefix (e.g. `/api/v1/login`):
 
 ```ts
 // src/lib/api/client.ts
-const API_BASE = import.meta.env.VITE_API_BASE ?? ''
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
 ```
 
 Rules:
@@ -138,13 +138,13 @@ import path from 'node:path';
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: { '@': path.resolve(__dirname, './src') },
+    alias: { '@': path.resolve(__dirname, './src') }
   },
   test: {
     environment: 'jsdom',
     globals: true,
-    setupFiles: ['./src/test/setup.ts'],
-  },
+    setupFiles: ['./src/test/setup.ts']
+  }
 });
 ```
 

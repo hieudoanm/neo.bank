@@ -15,8 +15,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/hieudoanm/neo.bank/works/api-gateway/internal/api/middleware"
-	"github.com/hieudoanm/neo.bank/works/api-gateway/internal/core/auth"
+	"github.com/hieudoanm/open.bank/works/api-gateway/internal/api/middleware"
+	"github.com/hieudoanm/open.bank/works/api-gateway/internal/core/auth"
 )
 
 func init() {

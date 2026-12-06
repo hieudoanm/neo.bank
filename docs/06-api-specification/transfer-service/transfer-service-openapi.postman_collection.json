@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "NEO Bank \u2014 Transfer Service",
+    "name": "Open Bank \u2014 Transfer Service",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": "Transfer Service. Saga orchestrator. Creates transfer aggregates,\ntracks saga state, applies compensating actions on failure, marks\ntransfers completed/failed, and manages orchestration-level idempotency.\nOwns transfers and orchestration idempotency keys.\n",
     "version": "1.0.0"
@@ -19,12 +19,8 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/transfers",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "transfers"
-          ]
+          "host": ["{{baseUrl}}"],
+          "path": ["transfers"]
         },
         "description": "Initiate a transfer to another account",
         "body": {
@@ -174,13 +170,8 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/transfers/{transferId}",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "transfers",
-            ":transferId"
-          ],
+          "host": ["{{baseUrl}}"],
+          "path": ["transfers", ":transferId"],
           "variable": [
             {
               "key": "transferId",

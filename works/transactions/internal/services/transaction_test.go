@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	apperrors "github.com/hieudoanm/neo.bank/works/transactions/internal/core/errors"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/models"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/repositories"
+	apperrors "github.com/hieudoanm/open.bank/works/transactions/internal/core/errors"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/models"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/repositories"
 )
 
 type fakeReader struct {

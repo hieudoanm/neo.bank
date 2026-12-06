@@ -1,4 +1,4 @@
-# NEO Bank — Go Best Practices — Testing
+# Open Bank — Go Best Practices — Testing
 
 _Part of [go.md](./go.md)._
 
@@ -8,12 +8,12 @@ Defines unit and integration testing patterns for the Go backend. Tests assert o
 
 ## Test Pyramid
 
-| Layer | Tool | Target Coverage | Speed |
-|-------|------|-----------------|-------|
-| Unit | Go testing + testify | 80% of backend code | Fast (< 2 min) |
-| Integration | Go testing + testify | Critical paths (auth, transfer, balance) | Medium |
-| Contract | API response validation | All endpoints | Medium |
-| E2E | Playwright (frontend) | Core user journeys | Slow |
+| Layer       | Tool                    | Target Coverage                          | Speed          |
+| ----------- | ----------------------- | ---------------------------------------- | -------------- |
+| Unit        | Go testing + testify    | 80% of backend code                      | Fast (< 2 min) |
+| Integration | Go testing + testify    | Critical paths (auth, transfer, balance) | Medium         |
+| Contract    | API response validation | All endpoints                            | Medium         |
+| E2E         | Playwright (frontend)   | Core user journeys                       | Slow           |
 
 ## Unit Tests
 
@@ -161,11 +161,11 @@ func TestTransferConsumer_IdempotentUnderDuplicateDelivery(t *testing.T) {
 
 ## Test Organization
 
-| Directory | Contents |
-|-----------|----------|
-| `internal/*/*_test.go` | Unit tests alongside source code |
-| `internal/*/*_integration_test.go` | Integration tests (real Cassandra/Kafka) |
-| `testdata/` | Synthetic test fixtures (never real financial data) |
+| Directory                          | Contents                                            |
+| ---------------------------------- | --------------------------------------------------- |
+| `internal/*/*_test.go`             | Unit tests alongside source code                    |
+| `internal/*/*_integration_test.go` | Integration tests (real Cassandra/Kafka)            |
+| `testdata/`                        | Synthetic test fixtures (never real financial data) |
 
 ## Fixtures
 

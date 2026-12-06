@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Phase 7: Transaction History
+# Open Bank — Implementation Plan — Phase 7: Transaction History
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 
@@ -10,12 +10,12 @@ Implement the transaction history endpoint and frontend display with cursor-base
 
 ## Deliverables
 
-| Deliverable | Description |
-|-------------|-------------|
-| Backend endpoint | `GET /api/v1/accounts/{accountId}/transactions` with cursor-based pagination |
-| Frontend screen | Transactions list with pagination controls |
-| Transaction repository | CQL queries with cursor-based pagination |
-| Tests | Unit and integration tests for transactions endpoint and screen |
+| Deliverable            | Description                                                                  |
+| ---------------------- | ---------------------------------------------------------------------------- |
+| Backend endpoint       | `GET /api/v1/accounts/{accountId}/transactions` with cursor-based pagination |
+| Frontend screen        | Transactions list with pagination controls                                   |
+| Transaction repository | CQL queries with cursor-based pagination                                     |
+| Tests                  | Unit and integration tests for transactions endpoint and screen              |
 
 ## Tasks
 

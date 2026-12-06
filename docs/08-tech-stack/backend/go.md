@@ -1,34 +1,34 @@
-# NEO Bank — Go Best Practices
+# Open Bank — Go Best Practices
 
-_Backend · part of the [NEO Bank tech stack](../../08-tech-stack.md) decision record · see the [backend index](./README.md)._
+_Backend · part of the [Open Bank tech stack](../../08-tech-stack.md) decision record · see the [backend index](./README.md)._
 
 ## 1. Documents
 
-| Document                                | Covers                                                       |
-| --------------------------------------- | ------------------------------------------------------------ |
-| [`structure.md`](./structure.md)         | Project structure, code organization, dependency injection   |
-| [`error-handling.md`](./error-handling.md) | Error types, error response envelope                         |
-| [`cassandra.md`](./cassandra.md)         | Parameterised queries, lightweight transactions (LWTs)       |
-| [`configuration.md`](./configuration.md) | Configuration structure, required env vars                   |
-| [`testing.md`](./testing.md)             | Unit tests, integration tests with real Cassandra/Kafka      |
-| [`observability.md`](./observability.md) | Structured logging, Prometheus metrics                       |
-| [`code-style.md`](./code-style.md)       | Go code style, linting rules                                 |
+| Document                                   | Covers                                                     |
+| ------------------------------------------ | ---------------------------------------------------------- |
+| [`structure.md`](./structure.md)           | Project structure, code organization, dependency injection |
+| [`error-handling.md`](./error-handling.md) | Error types, error response envelope                       |
+| [`cassandra.md`](./cassandra.md)           | Parameterised queries, lightweight transactions (LWTs)     |
+| [`configuration.md`](./configuration.md)   | Configuration structure, required env vars                 |
+| [`testing.md`](./testing.md)               | Unit tests, integration tests with real Cassandra/Kafka    |
+| [`observability.md`](./observability.md)   | Structured logging, Prometheus metrics                     |
+| [`code-style.md`](./code-style.md)         | Go code style, linting rules                               |
 
 ## 2. Project Structure
 
-| Path                          | Purpose                              |
-|-------------------------------|--------------------------------------|
-| `cmd/api/`                    | API server entry point               |
-| `cmd/consumer/`               | Kafka consumer entry point           |
-| `cmd/migrate/`                | Migration runner                     |
-| `internal/api/`               | HTTP handlers, middleware, routes    |
-| `internal/core/`              | Config, logging, errors, security    |
-| `internal/db/`                | Cassandra connection, migrations     |
-| `internal/repositories/`      | CQL queries, row mapping             |
-| `internal/services/`          | Business logic, orchestration        |
-| `internal/models/`            | Domain entities, DTOs                |
-| `internal/consumer/`          | Kafka consumer logic                 |
-| `internal/validation/`        | Input validation                     |
+| Path                     | Purpose                           |
+| ------------------------ | --------------------------------- |
+| `cmd/api/`               | API server entry point            |
+| `cmd/consumer/`          | Kafka consumer entry point        |
+| `cmd/migrate/`           | Migration runner                  |
+| `internal/api/`          | HTTP handlers, middleware, routes |
+| `internal/core/`         | Config, logging, errors, security |
+| `internal/db/`           | Cassandra connection, migrations  |
+| `internal/repositories/` | CQL queries, row mapping          |
+| `internal/services/`     | Business logic, orchestration     |
+| `internal/models/`       | Domain entities, DTOs             |
+| `internal/consumer/`     | Kafka consumer logic              |
+| `internal/validation/`   | Input validation                  |
 
 ## 3. Code Organization
 

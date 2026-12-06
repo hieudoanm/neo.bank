@@ -8,8 +8,8 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
-	"github.com/hieudoanm/neo.bank/works/auth/internal/api/handlers"
-	"github.com/hieudoanm/neo.bank/works/auth/internal/services"
+	"github.com/hieudoanm/open.bank/works/auth/internal/api/handlers"
+	"github.com/hieudoanm/open.bank/works/auth/internal/services"
 )
 
 type stubService struct{}

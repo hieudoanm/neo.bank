@@ -1,6 +1,6 @@
-# NEO Bank — TanStack Query Best Practices
+# Open Bank — TanStack Query Best Practices
 
-_Frontend · Core · part of the [NEO Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [core index](./README.md)._
+_Frontend · Core · part of the [Open Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [core index](./README.md)._
 
 ## 1. Server State vs Client State
 
@@ -23,9 +23,9 @@ export const queryClient = new QueryClient({
     queries: {
       staleTime: 30_000,
       retry: 2,
-      refetchOnWindowFocus: false,
-    },
-  },
+      refetchOnWindowFocus: false
+    }
+  }
 });
 ```
 
@@ -45,7 +45,7 @@ export const keys = {
   balance: ['balance'] as const,
   transfers: ['transfers'] as const,
   transfer: (id: string) => ['transfers', id] as const,
-  transactions: ['transactions'] as const,
+  transactions: ['transactions'] as const
 };
 ```
 
@@ -68,7 +68,7 @@ export const useBalance = () => {
     queryKey: keys.balance,
     queryFn: () => api.accounts.getBalance(),
     staleTime: 10_000,
-    refetchInterval: 30_000, // poll for balance changes
+    refetchInterval: 30_000 // poll for balance changes
   });
 };
 ```
@@ -96,7 +96,7 @@ export const useCreateTransfer = () => {
       queryClient.invalidateQueries({ queryKey: keys.balance });
       queryClient.invalidateQueries({ queryKey: keys.transactions });
       queryClient.setQueryData(keys.transfer(transfer.id), transfer);
-    },
+    }
   });
 };
 ```
@@ -123,7 +123,7 @@ export const useTransactions = () => {
     queryKey: keys.transactions,
     queryFn: ({ pageParam }) => api.transactions.list(pageParam),
     initialPageParam: undefined as string | undefined,
-    getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
+    getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined
   });
 };
 ```
@@ -151,7 +151,7 @@ export const useTransferStatus = (transferId: string) => {
     refetchInterval: (query) => {
       const status = query.state.data?.status;
       return status === 'completed' || status === 'failed' ? false : 2_000;
-    },
+    }
   });
 };
 ```
@@ -183,7 +183,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react';
 
 const wrapper = ({ children }: { children: React.ReactNode }) => {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } }
+  });
   return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
 };
 

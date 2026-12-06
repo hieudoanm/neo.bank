@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "NEO Bank \u2014 Transfer Service",
+    "title": "Open Bank \u2014 Transfer Service",
     "version": "1.0.0",
     "description": "Transfer Service. Saga orchestrator. Creates transfer aggregates,\ntracks saga state, applies compensating actions on failure, marks\ntransfers completed/failed, and manages orchestration-level idempotency.\nOwns transfers and orchestration idempotency keys.\n"
   },
@@ -11,7 +11,7 @@
       "description": "Development server"
     },
     {
-      "url": "https://api.neo.bank/api/v1",
+      "url": "https://api.open.bank/api/v1",
       "description": "Production server"
     }
   ],
@@ -177,10 +177,7 @@
             "maximum": 9999999999
           }
         },
-        "required": [
-          "destinationAccountId",
-          "amountCents"
-        ]
+        "required": ["destinationAccountId", "amountCents"]
       },
       "TransferResponse": {
         "type": "object",
@@ -191,13 +188,7 @@
           },
           "status": {
             "type": "string",
-            "enum": [
-              "pending",
-              "processing",
-              "completed",
-              "failed",
-              "reversed"
-            ]
+            "enum": ["pending", "processing", "completed", "failed", "reversed"]
           },
           "createdAt": {
             "type": "string",
@@ -223,11 +214,7 @@
             "nullable": true
           }
         },
-        "required": [
-          "transferId",
-          "status",
-          "createdAt"
-        ]
+        "required": ["transferId", "status", "createdAt"]
       },
       "TransferDetailResponse": {
         "type": "object",
@@ -249,13 +236,7 @@
           },
           "status": {
             "type": "string",
-            "enum": [
-              "pending",
-              "processing",
-              "completed",
-              "failed",
-              "reversed"
-            ]
+            "enum": ["pending", "processing", "completed", "failed", "reversed"]
           },
           "createdAt": {
             "type": "string",
@@ -301,11 +282,7 @@
                 "format": "uuid"
               }
             },
-            "required": [
-              "code",
-              "message",
-              "requestId"
-            ]
+            "required": ["code", "message", "requestId"]
           }
         }
       }

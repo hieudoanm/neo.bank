@@ -1,20 +1,20 @@
-# NEO Bank — pnpm Best Practices
+# Open Bank — pnpm Best Practices
 
-_Frontend · Tools · part of the [NEO Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md)._
+_Frontend · Tools · part of the [Open Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md)._
 
 pnpm is the root-level package manager for the repository (see [tech stack §13.1](../../../08-tech-stack.md#13-package-manager--git-hooks)). It manages the frontend app and the root tooling (husky, lint-staged) through a content-addressable store.
 
 ## 1. Commands
 
-| Task           | Command                                                        |
-| -------------- | -------------------------------------------------------------- |
-| Install (root) | `pnpm install`                                                 |
+| Task           | Command                                               |
+| -------------- | ----------------------------------------------------- |
+| Install (root) | `pnpm install`                                        |
 | Frontend dev   | `pnpm -C packages/app dev`                            |
 | Frontend build | `pnpm -C packages/app build`                          |
 | Typecheck      | `pnpm -C packages/app typecheck`                      |
 | Tests          | `pnpm -C packages/app test`                           |
 | Add dependency | `pnpm -C packages/app add <pkg>` (runtime) / `add -D` |
-| Add at root    | `pnpm add -D <pkg>` (run from repo root)                       |
+| Add at root    | `pnpm add -D <pkg>` (run from repo root)              |
 
 Rules:
 

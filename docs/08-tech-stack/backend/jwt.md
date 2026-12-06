@@ -1,21 +1,22 @@
-# NEO Bank — JWT Best Practices
+# Open Bank — JWT Best Practices
 
-_Backend · part of the [NEO Bank tech stack](../../08-tech-stack.md) decision record · see the [backend index](./README.md)._
+_Backend · part of the [Open Bank tech stack](../../08-tech-stack.md) decision record · see the [backend index](./README.md)._
 
 ## 1. Purpose
 
-This document defines how NEO Bank issues, validates, rotates, and revokes JWT access tokens and refresh tokens. It is the **how**; the **why** (RS256, short-lived access tokens, hashed refresh tokens) lives in [`§8`](../../08-tech-stack.md#8-authentication).
+This document defines how Open Bank issues, validates, rotates, and revokes JWT access tokens and refresh tokens. It is the **how**; the **why** (RS256, short-lived access tokens, hashed refresh tokens) lives in [`§8`](../../08-tech-stack.md#8-authentication).
 
 JWTs keep the API stateless and horizontally scalable. RS256 lets verification happen with a public key only — the private key never leaves the signing service.
 
 ## 2. Token Lifetimes
 
-| Token type | Algorithm | Lifetime | Storage | Revocation |
-|------------|-----------|----------|---------|------------|
-| Access token | RS256 | 15 minutes | Client (memory only) | Short expiry; no server-side revocation |
-| Refresh token | SHA-256 hash stored | 7 days | Hashed in Cassandra | Explicit revoke on logout / password change |
+| Token type    | Algorithm           | Lifetime   | Storage              | Revocation                                  |
+| ------------- | ------------------- | ---------- | -------------------- | ------------------------------------------- |
+| Access token  | RS256               | 15 minutes | Client (memory only) | Short expiry; no server-side revocation     |
+| Refresh token | SHA-256 hash stored | 7 days     | Hashed in Cassandra  | Explicit revoke on logout / password change |
 
 **Rules:**
+
 - Access tokens expire after 15 minutes; clients must use the refresh endpoint to obtain new ones.
 - Refresh tokens are hashed (SHA-256) before storage — a database leak does not yield usable tokens.
 - Refresh tokens are rotated on every use (new refresh token issued, old one revoked).
@@ -35,6 +36,7 @@ type AccessClaims struct {
 ```
 
 **Required claims:**
+
 - `sub` — subject (user ID)
 - `accountId` — account ID for ownership checks
 - `email` — user email
@@ -65,6 +67,7 @@ func NewKeyManager(privateKeyPEM, publicKeyPEM []byte, keyID string) (*KeyManage
 ```
 
 **Rules:**
+
 - Private key signs access tokens; public key verifies them.
 - Keys rotated every 90 days.
 - Old public keys retained during rotation for in-flight token verification.
@@ -92,6 +95,7 @@ func (m *KeyManager) SignAccessToken(userID, accountID, email string) (string, e
 ```
 
 **Rules:**
+
 - Always sign with RS256.
 - Include `kid` (key ID) header for key rotation support.
 - Set `exp` — never issue tokens without expiration.
@@ -120,6 +124,7 @@ func (m *KeyManager) Validate(tokenString string) (*AccessClaims, error) {
 ```
 
 **Rules:**
+
 - Validate the signing method is RS256 — reject `none` and HS256.
 - Check `exp`, `iat`, `nbf` via `jwt.ParseWithClaims`.
 - Reject tokens with missing required claims (`sub`, `accountId`, `email`).
@@ -132,7 +137,7 @@ func (m *KeyManager) Validate(tokenString string) (*AccessClaims, error) {
 func (s *AuthService) IssueRefreshToken(ctx context.Context, userID string) (string, error) {
     raw := uuid.New().String()
     hash := sha256.Sum256([]byte(raw))
-    
+
     // Store hash in Cassandra
     if err := s.refreshTokenRepo.Insert(ctx, hash, userID, time.Now().Add(7*24*time.Hour)); err != nil {
         return "", err
@@ -153,29 +158,30 @@ func (s *AuthService) RotateRefreshToken(ctx context.Context, oldHash string) (s
     if time.Now().After(rt.ExpiresAt) {
         return "", "", errors.New("refresh token expired")
     }
-    
+
     // 2. Revoke old hash
     if err := s.refreshTokenRepo.Revoke(ctx, oldHash); err != nil {
         return "", "", err
     }
-    
+
     // 3. Issue new refresh token
     newRaw, err := s.IssueRefreshToken(ctx, rt.UserID)
     if err != nil {
         return "", "", err
     }
-    
+
     // 4. Issue new access token
     accessToken, err := s.keyManager.SignAccessToken(rt.UserID, rt.AccountID, rt.Email)
     if err != nil {
         return "", "", err
     }
-    
+
     return accessToken, newRaw, nil
 }
 ```
 
 **Rules:**
+
 - Refresh tokens are rotated on every use — old hash revoked, new hash issued.
 - Revoked refresh tokens cannot be reused.
 - Expired refresh tokens require re-login.
@@ -190,6 +196,7 @@ func (s *AuthService) RevokeRefreshToken(ctx context.Context, rawToken string) e
 ```
 
 **Rules:**
+
 - Logout revokes the refresh token hash.
 - Password change revokes all refresh tokens for the user (force re-login on all devices).
 
@@ -220,6 +227,7 @@ func (m *AuthMiddleware) RequireAuth(c *gin.Context) {
 ```
 
 **Rules:**
+
 - Extract bearer token from `Authorization: Bearer <token>` header.
 - Validate with `jwt.ParseWithClaims` (RS256 only).
 - Store claims in Gin context via `c.Set` for handlers to read.
@@ -249,6 +257,7 @@ func VerifyPassword(password, encodedHash string) bool {
 ```
 
 **Rules:**
+
 - Argon2id: memory=64MB, iterations=3, parallelism=4, key length=32 bytes.
 - Random 16-byte salt per password.
 - Use `subtle.ConstantTimeCompare` for comparison — never `==`.
@@ -266,22 +275,23 @@ Every 90 days:
 5. Store the new private key in secret manager; update application configuration.
 
 **Rules:**
+
 - Rotation is transparent to clients — no re-login required.
 - Old public keys retained until all tokens signed with the old private key have expired.
 - Rotation events logged and audited.
 
 ## 9. Security Rules
 
-| Rule | Reason |
-|------|--------|
-| RS256 only — reject `none` and HS256 | Prevents algorithm confusion attacks |
-| Access tokens expire in 15 minutes | Limits window of opportunity if stolen |
-| Refresh tokens hashed in DB | Database leak does not yield usable tokens |
-| Refresh token rotation on every use | Detects token reuse / theft |
-| Revoke on logout and password change | Force re-login on all devices |
-| `kid` header for key rotation | Zero-downtime key rotation |
-| No sensitive data in token payload | JWTs are base64-encoded, not encrypted |
-| Access tokens carry no PII beyond email | Minimise exposure if token is logged |
+| Rule                                    | Reason                                     |
+| --------------------------------------- | ------------------------------------------ |
+| RS256 only — reject `none` and HS256    | Prevents algorithm confusion attacks       |
+| Access tokens expire in 15 minutes      | Limits window of opportunity if stolen     |
+| Refresh tokens hashed in DB             | Database leak does not yield usable tokens |
+| Refresh token rotation on every use     | Detects token reuse / theft                |
+| Revoke on logout and password change    | Force re-login on all devices              |
+| `kid` header for key rotation           | Zero-downtime key rotation                 |
+| No sensitive data in token payload      | JWTs are base64-encoded, not encrypted     |
+| Access tokens carry no PII beyond email | Minimise exposure if token is logged       |
 
 ## 10. Code Style
 
@@ -293,4 +303,5 @@ Every 90 days:
 - **`c.Abort()`** after writing an authentication error response.
 
 ---
-↑ Part of the [NEO Bank tech stack](../../08-tech-stack.md) decision record · see the [backend index](./README.md).
+
+↑ Part of the [Open Bank tech stack](../../08-tech-stack.md) decision record · see the [backend index](./README.md).

@@ -1,4 +1,4 @@
-# NEO Bank — Technology Stack & Decisions
+# Open Bank — Technology Stack & Decisions
 
 ## 1. Purpose
 
@@ -95,7 +95,7 @@ Two rules are non-negotiable, and every decision below is subordinate to them:
 
 - **Chosen:** React 18 with TypeScript, bundled by Vite.
 - **Considered:** Next.js (with SSR), plain Vite + React.
-- **Why:** NEO Bank is an authenticated single-page application. It needs no SEO, no server rendering, and no edge routes, so SSR would add a runtime and a data-fetching model we do not need. Vite gives a fast dev server and a small client build; React 18's concurrent features and ecosystem (Router, TanStack Query, Testing Library) are mature. TypeScript is non-negotiable for modelling transfer states and API contracts.
+- **Why:** Open Bank is an authenticated single-page application. It needs no SEO, no server rendering, and no edge routes, so SSR would add a runtime and a data-fetching model we do not need. Vite gives a fast dev server and a small client build; React 18's concurrent features and ecosystem (Router, TanStack Query, Testing Library) are mature. TypeScript is non-negotiable for modelling transfer states and API contracts.
 - **Consequences:** Client-side routing and code splitting are our responsibility; every data screen must implement its own loading/empty/error states.
 - **How:** [`react.md`](./08-tech-stack/frontend/core/react.md), [`typescript.md`](./08-tech-stack/frontend/core/typescript.md), [`vite.md`](./08-tech-stack/frontend/core/vite.md).
 
@@ -159,7 +159,7 @@ Two rules are non-negotiable, and every decision below is subordinate to them:
 | Fiber      | Express-like, fasthttp | Extreme     | Limited       | fasthttp-specific  | `fiber-swagger` | Growing          |
 | `net/http` | Minimal stdlib         | Baseline    | Full          | Manual (stdlib)    | None            | Standard library |
 
-**Why Gin was chosen over Chi (previous choice):** Gin offers the largest community, most middleware, best documentation, and structured request binding/validation that maps cleanly to Neo Bank's OpenAPI-defined per-service contracts. Chi's stdlib purity was a nice fit for a minimal demo, but Gin's ecosystem reduces the amount of custom middleware code needed for CORS, recovery, logging, rate limiting, and JWT auth — all required for a banking surface. Gin's performance is production-grade for the expected load, and its context-based handler model makes validation and JSON responses explicit, matching the requirement that request/response models are pre-defined.
+**Why Gin was chosen over Chi (previous choice):** Gin offers the largest community, most middleware, best documentation, and structured request binding/validation that maps cleanly to Open Bank's OpenAPI-defined per-service contracts. Chi's stdlib purity was a nice fit for a minimal demo, but Gin's ecosystem reduces the amount of custom middleware code needed for CORS, recovery, logging, rate limiting, and JWT auth — all required for a banking surface. Gin's performance is production-grade for the expected load, and its context-based handler model makes validation and JSON responses explicit, matching the requirement that request/response models are pre-defined.
 
 ### 5.3 gocql
 

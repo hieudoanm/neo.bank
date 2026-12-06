@@ -1,10 +1,10 @@
-# NEO Bank — Go Best Practices — Structure
+# Open Bank — Go Best Practices — Structure
 
 _Part of [go.md](./go.md)._
 
 ## Purpose
 
-Defines Go project structure, code organization, and dependency injection patterns used across all NEO Bank backend services. Each service is independently buildable and deployable.
+Defines Go project structure, code organization, and dependency injection patterns used across all Open Bank backend services. Each service is independently buildable and deployable.
 
 ## Project Structure
 

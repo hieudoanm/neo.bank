@@ -1,6 +1,6 @@
-# NEO Bank — TypeScript Best Practices
+# Open Bank — TypeScript Best Practices
 
-_Frontend · Core · part of the [NEO Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [core index](./README.md)._
+_Frontend · Core · part of the [Open Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [core index](./README.md)._
 
 ## 1. Type Safety
 
@@ -71,11 +71,16 @@ type TransferState =
 
 const describeTransfer = (state: TransferState): string => {
   switch (state.status) {
-    case 'pending': return `Pending: ${state.transferId}`;
-    case 'processing': return `Processing since ${state.startedAt}`;
-    case 'completed': return `Completed at ${state.completedAt}`;
-    case 'failed': return `Failed: ${state.error}`;
-    case 'reversed': return `Reversed at ${state.reversedAt}`;
+    case 'pending':
+      return `Pending: ${state.transferId}`;
+    case 'processing':
+      return `Processing since ${state.startedAt}`;
+    case 'completed':
+      return `Completed at ${state.completedAt}`;
+    case 'failed':
+      return `Failed: ${state.error}`;
+    case 'reversed':
+      return `Reversed at ${state.reversedAt}`;
     default:
       const _exhaustive: never = state;
       return `Unknown state: ${_exhaustive}`;
@@ -118,22 +123,25 @@ export const api = {
     refresh: (refreshToken: string) =>
       fetchWrapper.post<TokenResponse>('/refresh', { refreshToken }),
     logout: (refreshToken: string) =>
-      fetchWrapper.post<{ ok: boolean }>('/logout', { refreshToken }),
+      fetchWrapper.post<{ ok: boolean }>('/logout', { refreshToken })
   },
   accounts: {
     getBalance: (accountId: AccountId) =>
-      fetchWrapper.get<BalanceResponse>(`/accounts/${accountId}/balance`),
+      fetchWrapper.get<BalanceResponse>(`/accounts/${accountId}/balance`)
   },
   transfers: {
     create: (data: CreateTransferRequest) =>
       fetchWrapper.post<TransferResponse>('/transfers', data),
     getStatus: (transferId: TransferId) =>
-      fetchWrapper.get<TransferStatusResponse>(`/transfers/${transferId}`),
+      fetchWrapper.get<TransferStatusResponse>(`/transfers/${transferId}`)
   },
   transactions: {
     list: (accountId: AccountId, cursor?: string) =>
-      fetchWrapper.get<TransactionListResponse>(`/accounts/${accountId}/transactions`, { cursor }),
-  },
+      fetchWrapper.get<TransactionListResponse>(
+        `/accounts/${accountId}/transactions`,
+        { cursor }
+      )
+  }
 };
 ```
 
@@ -149,7 +157,7 @@ export class ApiError extends Error {
     public readonly code: string,
     public readonly message: string,
     public readonly details?: Record<string, string[]>,
-    public readonly requestId?: string,
+    public readonly requestId?: string
   ) {
     super(message);
     this.name = 'ApiError';
@@ -175,7 +183,7 @@ import { z } from 'zod';
 
 export const transferSchema = z.object({
   destinationAccountId: z.string().uuid('Invalid account ID'),
-  amountCents: z.number().int().positive('Amount must be positive'),
+  amountCents: z.number().int().positive('Amount must be positive')
 });
 
 export type CreateTransferRequest = z.infer<typeof transferSchema>;
@@ -205,14 +213,14 @@ If the backend adds a field, the frontend type is updated before the UI consumes
 
 ## 5. Related Documents
 
-| Concern | Document |
-|---------|----------|
-| Components, UI states | [`react.md`](./react.md) |
-| Routing | [`react-router.md`](./react-router.md) |
-| Server state / fetching | [`tanstack-query.md`](./tanstack-query.md) |
-| Build config, env vars, aliases | [`vite.md`](./vite.md) |
-| Unit & component tests | [`vitest.md`](../testing/vitest.md) |
-| End-to-end tests | [`playwright.md`](../testing/playwright.md) |
+| Concern                         | Document                                    |
+| ------------------------------- | ------------------------------------------- |
+| Components, UI states           | [`react.md`](./react.md)                    |
+| Routing                         | [`react-router.md`](./react-router.md)      |
+| Server state / fetching         | [`tanstack-query.md`](./tanstack-query.md)  |
+| Build config, env vars, aliases | [`vite.md`](./vite.md)                      |
+| Unit & component tests          | [`vitest.md`](../testing/vitest.md)         |
+| End-to-end tests                | [`playwright.md`](../testing/playwright.md) |
 
 ## 6. Code Style
 

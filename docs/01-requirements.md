@@ -1,6 +1,6 @@
-# NEO Bank — Requirements
+# Open Bank — Requirements
 
-This document defines the functional and non-functional requirements for NEO Bank. Each requirement category is documented in a separate file:
+This document defines the functional and non-functional requirements for Open Bank. Each requirement category is documented in a separate file:
 
 ## Functional Requirements
 

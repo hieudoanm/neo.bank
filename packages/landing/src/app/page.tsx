@@ -17,10 +17,10 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const GITHUB = 'https://github.com/hieudoanm/neo.bank';
-const APP = 'https://app.neo.bank';
+const GITHUB = 'https://github.com/hieudoanm/open.bank';
+const APP = 'https://app.open.bank';
 
-const BASE = process.env.NODE_ENV === 'production' ? '/neo.bank' : '';
+const BASE = process.env.NODE_ENV === 'production' ? '/open.bank' : '';
 
 type TokKind = 'prompt' | 'cmd' | 'flag' | 'dim' | 'ok' | 'out';
 interface Tok {
@@ -68,7 +68,7 @@ const Terminal: FC<{ lines: Tok[][]; caption?: string }> = ({
 const FEATURES: Feature[] = [
   {
     title: 'Instant transfers',
-    body: 'Send money to any NEO account by ID. The saga debits and credits atomically, so a transfer either completes fully or compensates cleanly.',
+    body: 'Send money to any Open Bank account by ID. The saga debits and credits atomically, so a transfer either completes fully or compensates cleanly.',
     icon: PiLightning,
   },
   {
@@ -117,7 +117,7 @@ const STEPS: Step[] = [
     num: '01',
     title: 'Register',
     body: 'Open an account in minutes. Credentials are hashed with Argon2id and sessions run on rotating RS256 JWT refresh tokens.',
-    snippet: 'app.neo.bank/register',
+    snippet: 'app.open.bank/register',
   },
   {
     num: '02',
@@ -137,12 +137,12 @@ const INSTALL_LINES: Tok[][] = [
   [
     { t: '$ ', c: 'prompt' },
     { t: 'git', c: 'cmd' },
-    { t: ' clone https://github.com/hieudoanm/neo.bank', c: 'dim' },
+    { t: ' clone https://github.com/hieudoanm/open.bank', c: 'dim' },
   ],
   [
     { t: '$ ', c: 'prompt' },
     { t: 'cd', c: 'cmd' },
-    { t: ' neo.bank', c: 'dim' },
+    { t: ' open.bank', c: 'dim' },
   ],
   [
     { t: '$ ', c: 'prompt' },
@@ -167,7 +167,7 @@ const Home: NextPage = () => (
   <main id="top">
     <Hero
       title="Instant transfers, no waiting."
-      description="Open an account in minutes, watch your balance update the moment a transfer settles, and send money to any NEO account by ID — all behind bank-grade session security."
+      description="Open an account in minutes, watch your balance update the moment a transfer settles, and send money to any Open Bank account by ID — all behind bank-grade session security."
       primary={{
         label: 'Open an account',
         href: `${APP}/register`,
@@ -182,7 +182,7 @@ const Home: NextPage = () => (
       {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
       <img
         src={`${BASE}/dashboard.png`}
-        alt="NEO Bank dashboard showing an account balance of $12,480.55 USD, recent transactions, and quick actions"
+        alt="Open Bank dashboard showing an account balance of $12,480.55 USD, recent transactions, and quick actions"
         width={1200}
         height={800}
         className="border-base-300 w-full rounded-2xl border shadow-xl"
@@ -199,7 +199,7 @@ const Home: NextPage = () => (
       <div className="mx-auto w-full max-w-6xl px-5">
         <SectionHead
           title="Security is architectural, not bolted on"
-          description="NEO Bank denies by default: every protected endpoint validates a JWT, every account-scoped query is authorised against verified ownership, and cross-account access returns 404 rather than leaking existence."
+          description="Open Bank denies by default: every protected endpoint validates a JWT, every account-scoped query is authorised against verified ownership, and cross-account access returns 404 rather than leaking existence."
         />
         <ul className="mx-auto flex max-w-2xl flex-col gap-3">
           {SECURITY_POINTS.map((point) => (
@@ -214,7 +214,7 @@ const Home: NextPage = () => (
         {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
         <img
           src={`${BASE}/transactions.png`}
-          alt="NEO Bank transaction history showing debit and credit entries with status badges"
+          alt="Open Bank transaction history showing debit and credit entries with status badges"
           width={1200}
           height={800}
           loading="lazy"
@@ -258,7 +258,7 @@ const Home: NextPage = () => (
         />
         <Terminal lines={INSTALL_LINES} caption="Install" />
         <p className="text-base-content/60 mt-5 text-sm">
-          NEO Bank is a software demonstration — synthetic data, no real money.
+          Open Bank is a software demonstration — synthetic data, no real money.
           See the{' '}
           <a
             href={`${GITHUB}#readme`}

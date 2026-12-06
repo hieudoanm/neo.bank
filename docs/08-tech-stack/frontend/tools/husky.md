@@ -1,6 +1,6 @@
-# NEO Bank — Husky Best Practices
+# Open Bank — Husky Best Practices
 
-_Frontend · Tools · part of the [NEO Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md)._
+_Frontend · Tools · part of the [Open Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md)._
 
 Husky is the Git-hook manager at the repository root (see [tech stack §13.2](../../../08-tech-stack.md#13-package-manager--git-hooks)). Hooks live under `.husky/` and run on commit/push.
 

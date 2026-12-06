@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "NEO Bank \u2014 Transaction Service",
+    "title": "Open Bank \u2014 Transaction Service",
     "version": "1.0.0",
     "description": "Transaction Service. Append-only read model for transaction history.\nConsumes transfer lifecycle events to build a denormalised view.\nProvides paginated transaction queries. Owns transaction read model.\n"
   },
@@ -11,7 +11,7 @@
       "description": "Development server"
     },
     {
-      "url": "https://api.neo.bank/api/v1",
+      "url": "https://api.open.bank/api/v1",
       "description": "Production server"
     }
   ],
@@ -109,10 +109,7 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "debit",
-              "credit"
-            ]
+            "enum": ["debit", "credit"]
           },
           "amountCents": {
             "type": "integer"
@@ -123,12 +120,7 @@
           },
           "status": {
             "type": "string",
-            "enum": [
-              "pending",
-              "completed",
-              "failed",
-              "reversed"
-            ],
+            "enum": ["pending", "completed", "failed", "reversed"],
             "nullable": true
           },
           "createdAt": {
@@ -161,11 +153,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "transactions",
-          "nextCursor",
-          "hasMore"
-        ]
+        "required": ["transactions", "nextCursor", "hasMore"]
       },
       "Error": {
         "type": "object",
@@ -188,11 +176,7 @@
                 "format": "uuid"
               }
             },
-            "required": [
-              "code",
-              "message",
-              "requestId"
-            ]
+            "required": ["code", "message", "requestId"]
           }
         }
       }

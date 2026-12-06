@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Phase 3: Balance Inquiry
+# Open Bank — Implementation Plan — Phase 3: Balance Inquiry
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 
@@ -10,12 +10,12 @@ Implement the balance inquiry endpoint and frontend dashboard. Phase 3 delivers 
 
 ## Deliverables
 
-| Deliverable | Description |
-|-------------|-------------|
-| Backend endpoint | `GET /api/v1/accounts/{accountId}/balance` returning balance in cents with currency code |
-| Frontend screen | Dashboard with balance display |
-| Account repository | CQL queries for account lookup by authenticated user |
-| Tests | Unit and integration tests for balance endpoint and dashboard |
+| Deliverable        | Description                                                                              |
+| ------------------ | ---------------------------------------------------------------------------------------- |
+| Backend endpoint   | `GET /api/v1/accounts/{accountId}/balance` returning balance in cents with currency code |
+| Frontend screen    | Dashboard with balance display                                                           |
+| Account repository | CQL queries for account lookup by authenticated user                                     |
+| Tests              | Unit and integration tests for balance endpoint and dashboard                            |
 
 ## Tasks
 

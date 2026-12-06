@@ -1,8 +1,8 @@
-# NEO Bank — Data Model
+# Open Bank — Data Model
 
 ## 1. Purpose
 
-This document defines the data model for NEO Bank, including entities, relationships, constraints, and state transitions. The model is implemented in Apache Cassandra 4.x.
+This document defines the data model for Open Bank, including entities, relationships, constraints, and state transitions. The model is implemented in Apache Cassandra 4.x.
 
 The data model must support:
 
@@ -22,13 +22,12 @@ Each microservice owns a private Cassandra keyspace. Cross-service direct databa
 
 ![Data model overview](./05-data-model/svg/01-data-model-overview.svg)
 
-
-| Service             | Data Model File                                                            | Tables                                                     | Keyspace               |
-| ------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------- | ---------------------- |
-| Auth Service        | [`README.md`](./05-data-model/auth-service/README.md)                 | `users`, `users_by_email`, `refresh_tokens`, `refresh_tokens_by_user`, `audit_events` | `auth_keyspace`        |
-| Account Service     | [`README.md`](./05-data-model/account-service/README.md)               | `accounts`, `accounts_by_user`, `processed_commands`, `audit_events` | `account_keyspace`     |
-| Transfer Service    | [`README.md`](./05-data-model/transfer-service/README.md)             | `transfers`, `transfers_by_account`, `idempotency_keys`, `audit_events` | `transfer_keyspace`    |
-| Transaction Service | [`README.md`](./05-data-model/transaction-service/README.md)           | `transactions`, `audit_events`                             | `transaction_keyspace` |
+| Service             | Data Model File                                              | Tables                                                                                | Keyspace               |
+| ------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------- | ---------------------- |
+| Auth Service        | [`README.md`](./05-data-model/auth-service/README.md)        | `users`, `users_by_email`, `refresh_tokens`, `refresh_tokens_by_user`, `audit_events` | `auth_keyspace`        |
+| Account Service     | [`README.md`](./05-data-model/account-service/README.md)     | `accounts`, `accounts_by_user`, `processed_commands`, `audit_events`                  | `account_keyspace`     |
+| Transfer Service    | [`README.md`](./05-data-model/transfer-service/README.md)    | `transfers`, `transfers_by_account`, `idempotency_keys`, `audit_events`               | `transfer_keyspace`    |
+| Transaction Service | [`README.md`](./05-data-model/transaction-service/README.md) | `transactions`, `audit_events`                                                        | `transaction_keyspace` |
 
 ## 3. Design Principles
 
@@ -168,10 +167,10 @@ WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1};
 
 ### 6.2 Consistency Levels
 
-| Profile | Reads | Writes | Lightweight transactions |
-| ------- | ----- | ------ | ------------------------ |
-| Production (RF=3) | `QUORUM` | `QUORUM` | `SERIAL` |
-| Local / CI (RF=1) | `QUORUM` | `QUORUM` | `SERIAL` |
+| Profile           | Reads    | Writes   | Lightweight transactions |
+| ----------------- | -------- | -------- | ------------------------ |
+| Production (RF=3) | `QUORUM` | `QUORUM` | `SERIAL`                 |
+| Local / CI (RF=1) | `QUORUM` | `QUORUM` | `SERIAL`                 |
 
 Repositories issue reads and writes at `QUORUM` unconditionally and lightweight transactions at `SERIAL`; do not rely on the cluster default. On a single-node RF=1 cluster `QUORUM` resolves to the only replica, so the same code path runs locally but multi-replica quorum semantics are only exercised in production.
 

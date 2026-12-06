@@ -1,6 +1,6 @@
-# NEO Bank — Vitest Best Practices
+# Open Bank — Vitest Best Practices
 
-_Frontend · Testing · part of the [NEO Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [testing index](./README.md)._
+_Frontend · Testing · part of the [Open Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [testing index](./README.md)._
 
 ## 1. Setup
 
@@ -15,7 +15,7 @@ import path from 'node:path';
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: { '@': path.resolve(__dirname, './src') },
+    alias: { '@': path.resolve(__dirname, './src') }
   },
   test: {
     environment: 'jsdom',
@@ -28,12 +28,18 @@ export default defineConfig({
         lines: 80,
         functions: 80,
         branches: 80,
-        statements: 80,
+        statements: 80
       },
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['**/*.test.tsx', '**/*.test.ts', '**/*.d.ts', 'src/main.tsx', 'src/setupTests.ts'],
-    },
-  },
+      exclude: [
+        '**/*.test.tsx',
+        '**/*.test.ts',
+        '**/*.d.ts',
+        'src/main.tsx',
+        'src/setupTests.ts'
+      ]
+    }
+  }
 });
 ```
 
@@ -43,7 +49,7 @@ import '@testing-library/jest-dom';
 import { vi } from 'vitest';
 
 vi.mock('@/lib/api/client', () => ({
-  api: { auth: {}, accounts: {}, transfers: {}, transactions: {} },
+  api: { auth: {}, accounts: {}, transfers: {}, transactions: {} }
 }));
 ```
 
@@ -75,7 +81,10 @@ test('submits a valid transfer', async () => {
   await user.click(screen.getByRole('button', { name: 'Transfer' }));
 
   await waitFor(() =>
-    expect(onSubmit).toHaveBeenCalledWith({ destinationAccountId: 'acc-123', amount: 10000 }),
+    expect(onSubmit).toHaveBeenCalledWith({
+      destinationAccountId: 'acc-123',
+      amount: 10000
+    })
   );
 });
 
@@ -122,8 +131,12 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { QueryClient } from '@tanstack/react-query';
 
 const wrapper = ({ children }: { children: React.ReactNode }) => {
-  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } }
+  });
+  return (
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+  );
 };
 
 test('exposes the balance once loaded', async () => {
@@ -160,15 +173,18 @@ export const server = setupServer(
       accountId: '018b4a2e-1111-7000-8000-000000000001',
       balanceCents: 100_000,
       currencyCode: 'USD',
-      updatedAt: '2026-10-15T20:00:00Z',
-    }),
+      updatedAt: '2026-10-15T20:00:00Z'
+    })
   ),
   http.post('/api/v1/transfers', () =>
-    HttpResponse.json({ transferId: 'transfer-1', status: 'pending' }, { status: 202 }),
+    HttpResponse.json(
+      { transferId: 'transfer-1', status: 'pending' },
+      { status: 202 }
+    )
   ),
   http.get('/api/v1/accounts/:accountId/transactions', () =>
-    HttpResponse.json({ transactions: [], nextCursor: null, hasMore: false }),
-  ),
+    HttpResponse.json({ transactions: [], nextCursor: null, hasMore: false })
+  )
 );
 
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));

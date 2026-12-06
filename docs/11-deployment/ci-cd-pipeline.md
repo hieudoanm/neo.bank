@@ -2,7 +2,7 @@
 
 ## 3.1 GitHub Actions Workflows
 
-The NEO Bank project uses GitHub Actions for continuous integration and deployment. The CI workflow is implemented; the deployment workflows are planned:
+The Open Bank project uses GitHub Actions for continuous integration and deployment. The CI workflow is implemented; the deployment workflows are planned:
 
 1. CI workflow (`.github/workflows/ci.yml`) — implemented; runs on pull requests and pushes to `master`
 2. AWS Deployment workflow (`.github/workflows/deploy-aws.yml`) — planned; deploys to AWS on main branch pushes
@@ -42,7 +42,7 @@ Runs on `ubuntu-latest`:
 Matrix over the six container images (five Go services and the frontend). Each job:
 
 1. **Checkout** (`actions/checkout@v7.0.1`)
-2. **Build image** (`docker build -t neo-bank-ci/<name>:latest -f <context>/Dockerfile <context>`)
+2. **Build image** (`docker build -t open-bank-ci/<name>:latest -f <context>/Dockerfile <context>`)
 3. **Run Trivy image scan** (`aquasecurity/trivy-action@v0.36.0`, `scan-type: image`)
    - Checks OS packages and application dependencies
    - Outputs results in SARIF format; **fails on fixable Critical/High severity findings**
@@ -51,6 +51,7 @@ Matrix over the six container images (five Go services and the frontend). Each j
 The scan jobs request `security-events: write` on the job token to publish SARIF to GitHub code scanning.
 
 #### Integration Tests Job (planned)
+
 Would run tests requiring external services. The CI workflow must **start real Cassandra and Kafka services** (e.g., via GitHub Actions service containers for `cassandra:4.1` and `confluentinc/cp-kafka:7.4.0` with `zookeeper`) as defined in the testing strategy.
 
 1. **Checkout** and **Setup Go** (same as backend)
@@ -60,6 +61,7 @@ Would run tests requiring external services. The CI workflow must **start real C
    - Assumes duplicate message delivery and verifies consumer idempotency against the real Kafka broker
 
 #### End-to-End Tests Job (planned)
+
 Would test complete user workflows:
 
 1. **Checkout**, **Setup pnpm**, **Setup Node** (same as frontend)
@@ -108,9 +110,9 @@ Triggers on pushes to the `main` branch. Authenticates with **OIDC** (no static 
    - Provisions EKS cluster, MSK cluster, Amazon Keyspaces (one keyspace per service), VPC, IAM roles
 8. **Deploy Workloads to EKS**
    ```bash
-   aws eks update-kubeconfig --name neo-bank-production
+   aws eks update-kubeconfig --name open-bank-production
    kubectl apply -k infrastructure/kubernetes/overlays/production
-   kubectl rollout status deployment/api-gateway -n neo-bank
+   kubectl rollout status deployment/api-gateway -n open-bank
    ```
 
 ### GCP Deployment Workflow (`.github/workflows/deploy-gcp.yml`) (planned)
@@ -127,25 +129,27 @@ Similar structure with GCP-specific steps. Authenticates with **Workload Identit
    - Provisions GKE cluster, Cassandra on GKE, Kafka on GKE (Strimzi), VPC, service accounts
 8. **Deploy Workloads to GKE** (PLANNED)
    ```bash
-   gcloud container clusters get-credentials neo-bank-production --region us-central1
+   gcloud container clusters get-credentials open-bank-production --region us-central1
    kubectl apply -k infrastructure/kubernetes/overlays/production
-   kubectl rollout status deployment/api-gateway -n neo-bank
-   kubectl rollout status deployment/auth-service -n neo-bank
-   kubectl rollout status deployment/account-service -n neo-bank
-   kubectl rollout status deployment/transfer-service -n neo-bank
-   kubectl rollout status deployment/transaction-service -n neo-bank
-   kubectl rollout status deployment/frontend -n neo-bank
+   kubectl rollout status deployment/api-gateway -n open-bank
+   kubectl rollout status deployment/auth-service -n open-bank
+   kubectl rollout status deployment/account-service -n open-bank
+   kubectl rollout status deployment/transfer-service -n open-bank
+   kubectl rollout status deployment/transaction-service -n open-bank
+   kubectl rollout status deployment/frontend -n open-bank
    ```
 
 ## 3.2 Pipeline Triggers and Branch Strategy
 
 ### Branch Protection Rules
+
 - `main` branch: Requires PR reviews, status checks, linear history
 - `develop` branch: Requires PR reviews and status checks
 - Feature branches: Require PR reviews before merging to develop
 
 ### Workflow Triggers
-- **CI Workflow**: 
+
+- **CI Workflow**:
   - `push` to `main` and `develop` branches
   - `pull_request` targeting `main` and `develop` branches
 - **Deployment Workflows**:
@@ -153,6 +157,7 @@ Similar structure with GCP-specific steps. Authenticates with **Workload Identit
   - Manual workflow_dispatch option available for hotfixes
 
 ### Concurrent Workflow Limits
+
 - Maximum 3 concurrent workflow runs per repository
 - Queued runs execute in FIFO order
 - Workflow concurrency groups prevent duplicate runs on same branch
@@ -160,17 +165,20 @@ Similar structure with GCP-specific steps. Authenticates with **Workload Identit
 ## 3.3 Artifacts and Caching
 
 ### Dependency Caching
+
 - **Go modules**: Cached via `actions/setup-go` (default behavior)
 - **Node modules**: pnpm store caching via `pnpm/action-setup@v2`
 - **Playwright browsers**: Cached between workflow runs (reduces install time)
 
 ### Artifact Retention
+
 - **Test reports**: Retained for 90 days
 - **Build artifacts**: Retained for 30 days
 - **Deployment logs**: Retained for 365 days (compliance requirement)
 - **Security reports**: Retained for 365 days (audit requirement)
 
 ### Artifact Types
+
 - `playwright-report`: Videos, traces, screenshots from E2E tests
 - `coverage-report`: HTML coverage reports from backend tests
 - `lint-report`: SARIF files from golangci-lint and ESLint
@@ -180,16 +188,19 @@ Similar structure with GCP-specific steps. Authenticates with **Workload Identit
 ## 3.4 Performance Optimization
 
 ### Matrix Testing Strategies
+
 - Backend tests run in parallel using Go's built-in test parallelization
 - Frontend tests utilize Vitest's built-in parallelization
 - Integration tests run sequentially due to shared resource dependencies
 
 ### Early Failure Detection
+
 - Linting runs first in each job (fast feedback)
 - Unit tests run before integration tests
 - Security scanning runs after build completion
 
 ### Resource Optimization
+
 - Use of `actions/checkout@v4` with `fetch-depth: 1` for most jobs
 - Selective caching based on file changes (using actions/cache when beneficial)
 - Job-level timeout settings (default 1 hour, extendable for specific needs)
@@ -197,27 +208,32 @@ Similar structure with GCP-specific steps. Authenticates with **Workload Identit
 ## 3.5 Monitoring and Notifications
 
 ### Workflow Status Badges
+
 - README.md displays CI status badge from GitHub Actions
 - Separate badges for backend, frontend, integration, and e2e tests
 - Deployment workflows show last successful deployment time
 
 ### Failure Notifications
+
 - GitHub automatically notifies PR authors of workflow failures
 - Optional: Slack/MS Teams notifications via repository webhooks
 - Email notifications for workflow failures (repository setting)
 
 ### Debugging Failed Workflows
+
 - Re-run workflow with debug logging enabled
 - Use `actions/upload-artifact` to preserve intermediate states
 
 ## 3.6 Best Practices and Guidelines
 
 ### Commit Message Conventions
+
 - Conventional Commits format: `type(scope): description`
 - Types: feat, fix, docs, style, refactor, test, chore, perf, ci, build, revert
 - Scopes: backend, frontend, infra, docs, api, consumer, etc.
 
 ### Branch Naming
+
 - `feature/*` for new features
 - `bugfix/*` for bug fixes
 - `hotfix/*` for urgent production fixes
@@ -225,6 +241,7 @@ Similar structure with GCP-specific steps. Authenticates with **Workload Identit
 - `docs/*` for documentation-only changes
 
 ### Workflow Maintenance
+
 - Quarterly review of action versions for updates
 - Annual audit of secrets and permissions
 - Monthly cleanup of old workflow runs and artifacts
@@ -233,27 +250,31 @@ Similar structure with GCP-specific steps. Authenticates with **Workload Identit
 ## 3.7 Troubleshooting Common CI/CD Issues
 
 ### Dependency Resolution Failures
+
 - Check `go.sum` and `package-lock.json` for consistency
 - Clear caches: delete `~/.cache/go-build` and `~/Library/Caches/pnpm`
 - Verify network connectivity to proxy.golang.org and registry.npmjs.org
 
 ### Test Flakiness
+
 - Increase timeout values for integration tests
 - Use deterministic test data (fixed seeds for random generators)
 - Ensure proper cleanup between test runs
 
 ### Resource Exhaustion
+
 - Monitor GitHub Actions minutes usage (free tier limits)
 - Optimize test suites to reduce execution time
 - Consider self-hosted runners for resource-intensive workloads
 
 ### Secret Access Issues
+
 - Verify secret names match exactly in workflow files
 - Check repository vs organization secret visibility
 - Ensure proper permissions for deploying to target environments
 
 ### Terraform Apply Failures
+
 - Check AWS/GCP service quotas and limits
 - Verify IAM permissions for the service account/user
 - Review error messages for specific resource creation failures
-

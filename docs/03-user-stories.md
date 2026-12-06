@@ -1,8 +1,8 @@
-# NEO Bank — User Stories
+# Open Bank — User Stories
 
 ## 1. Purpose
 
-This document describes user stories for NEO Bank, expressing user goals in terms of role, motivation, and acceptance criteria.
+This document describes user stories for Open Bank, expressing user goals in terms of role, motivation, and acceptance criteria.
 
 It complements:
 

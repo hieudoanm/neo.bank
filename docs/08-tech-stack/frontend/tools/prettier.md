@@ -1,6 +1,6 @@
-# NEO Bank — Prettier Best Practices
+# Open Bank — Prettier Best Practices
 
-_Frontend · Tools · part of the [NEO Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [tools index](./README.md)._
+_Frontend · Tools · part of the [Open Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [tools index](./README.md)._
 
 ## 1. Setup
 
@@ -61,4 +61,5 @@ Any formatting difference fails the build; fix with `pnpm format` and re-commit.
 - Shared rules: [`../README.md`](../README.md#2-shared-rules).
 
 ---
-↑ Part of the [NEO Bank tech stack decision record](../../../08-tech-stack.md).
+
+↑ Part of the [Open Bank tech stack decision record](../../../08-tech-stack.md).

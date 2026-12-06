@@ -1,4 +1,4 @@
-# Frontend, integrity, testing & delivery rules — NEO Bank
+# Frontend, integrity, testing & delivery rules — Open Bank
 
 ## 5. Frontend conventions
 

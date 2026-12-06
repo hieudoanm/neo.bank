@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document defines the deployment strategy for NEO Bank, including local development, CI/CD, and cloud deployment on AWS and GCP.
+This document defines the deployment strategy for Open Bank, including local development, CI/CD, and cloud deployment on AWS and GCP.
 
 The deployment strategy must ensure:
 

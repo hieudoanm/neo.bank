@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Rasterise the NEO Bank brand SVGs to PNG.
+# Rasterise the Open Bank brand SVGs to PNG.
 #
 # Reads every *.svg in svg/ and writes the matching *.png in images/.
 # The SVG files are the source of truth; never edit the PNGs by hand.

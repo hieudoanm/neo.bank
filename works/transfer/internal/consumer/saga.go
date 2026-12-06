@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	transferrors "github.com/hieudoanm/neo.bank/works/transfer/internal/core/errors"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/models"
+	transferrors "github.com/hieudoanm/open.bank/works/transfer/internal/core/errors"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/models"
 	"github.com/segmentio/kafka-go"
 )
 

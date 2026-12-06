@@ -1,10 +1,10 @@
-# NEO Bank — Gin Best Practices
+# Open Bank — Gin Best Practices
 
-_Backend · part of the [NEO Bank tech stack](../../08-tech-stack.md) decision record · see the [backend index](./README.md)._
+_Backend · part of the [Open Bank tech stack](../../08-tech-stack.md) decision record · see the [backend index](./README.md)._
 
 ## 1. Purpose
 
-This document defines how Gin is used in NEO Bank: router setup, middleware, request binding, validation, error responses, and authentication. It is the **how**; the **why** (trade-offs vs Chi/Echo/Fiber/net/http) lives in [`§5.1`](../../08-tech-stack.md#51-go--gin).
+This document defines how Gin is used in Open Bank: router setup, middleware, request binding, validation, error responses, and authentication. It is the **how**; the **why** (trade-offs vs Chi/Echo/Fiber/net/http) lives in [`§5.1`](../../08-tech-stack.md#51-go--gin).
 
 Gin is the HTTP layer only. Business logic never lives in handlers; handlers bind input, call services, and write JSON responses.
 
@@ -49,6 +49,7 @@ func NewRouter(cfg *config.Config, deps *dependencies) *gin.Engine {
 ```
 
 **Rules:**
+
 - One `gin.Engine` per process; routes registered in `NewRouter`.
 - Health endpoints are outside the auth group.
 - Authenticated routes share `RequireAuth` middleware; no per-route auth duplication.
@@ -91,6 +92,7 @@ func (h *TransferHandler) GetTransfer(c *gin.Context) {
 ```
 
 **Rules:**
+
 - Use `c.ShouldBindJSON` — handle validation explicitly.
 - Path params via `c.Param`; query via `c.Query`; headers via `c.GetHeader`.
 - Never call `c.Abort()` in handlers — return after writing response.
@@ -106,6 +108,7 @@ type CreateTransferRequest struct {
 ```
 
 **Rules:**
+
 - Use Gin's `binding` tags for basic validation; complex rules in service layer.
 - Idempotency key read from `Idempotency-Key` header, never from body.
 
@@ -146,6 +149,7 @@ func writeGinError(c *gin.Context, err error, requestID string) {
 ```
 
 **Rules:**
+
 - All errors use the same nested envelope (`error.code`, `error.message`, `error.details`, `error.requestId`) — see [`error-handling.md`](./error-handling.md) and [`docs/06-api-specification.md`](../../06-api-specification.md#5-error-response-format).
 - JSON body field names are camelCase (`destinationAccountId`, `amountCents`); structured log fields are camelCase too (`requestId`, `correlationId`, `latencyMs`).
 - `404` for unauthorised access to another account's resource (never `403`).
@@ -174,6 +178,7 @@ func (m *AuthMiddleware) RequireAuth(c *gin.Context) {
 ```
 
 **Rules:**
+
 - `c.Set`/`c.Get` for per-request values (user_id, account_id).
 - `c.Abort()` stops the chain after writing error.
 - Account ownership verified for every account-scoped endpoint.
@@ -193,6 +198,7 @@ handler(c)
 ```
 
 **Rules:**
+
 - `gin.SetMode(gin.TestMode)` disables console output.
 - `gin.CreateTestContext` + `httptest.NewRecorder` for handler tests.
 - Table-driven tests for valid/invalid request bodies.
@@ -209,4 +215,5 @@ handler(c)
 - Grouped routes by auth requirement; no per-route auth duplication.
 
 ---
-↑ Part of the [NEO Bank tech stack](../../08-tech-stack.md) decision record · see the [backend index](./README.md).
+
+↑ Part of the [Open Bank tech stack](../../08-tech-stack.md) decision record · see the [backend index](./README.md).

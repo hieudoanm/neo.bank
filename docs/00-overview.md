@@ -1,10 +1,10 @@
-# NEO Bank — Project Overview
+# Open Bank — Project Overview
 
 ## 1. Project Summary
 
-**NEO Bank** is a full-stack banking application demonstrating core financial operations: account registration, authentication, balance inquiry, and fund transfers. The project showcases end-to-end software engineering across a React and TypeScript frontend, Go microservices with Cassandra and Kafka, containerised with Docker, orchestrated with Kubernetes (EKS on AWS, GKE on GCP), and deployed via Terraform on AWS and GCP.
+**Open Bank** is a full-stack banking application demonstrating core financial operations: account registration, authentication, balance inquiry, and fund transfers. The project showcases end-to-end software engineering across a React and TypeScript frontend, Go microservices with Cassandra and Kafka, containerised with Docker, orchestrated with Kubernetes (EKS on AWS, GKE on GCP), and deployed via Terraform on AWS and GCP.
 
-NEO Bank is an independent portfolio project inspired by the engineering challenges of financial software. It must not copy proprietary software, branding, source code, or confidential workflows from any existing financial institution.
+Open Bank is an independent portfolio project inspired by the engineering challenges of financial software. It must not copy proprietary software, branding, source code, or confidential workflows from any existing financial institution.
 
 ## 2. Problem Statement
 
@@ -21,7 +21,7 @@ A useful banking platform needs to make it possible to:
 - Control access to financial data with strict authorisation.
 - Maintain reliable, secure, and auditable infrastructure.
 
-NEO Bank brings these workflows together in one coherent application.
+Open Bank brings these workflows together in one coherent application.
 
 ## 3. Product Vision
 
@@ -47,7 +47,7 @@ Primary needs:
 
 ### 4.2 Developer or Operator
 
-A person responsible for maintaining and deploying NEO Bank.
+A person responsible for maintaining and deploying Open Bank.
 
 Primary needs:
 
@@ -125,7 +125,7 @@ The primary workflow is:
 3. The user logs in with their credentials.
 4. The user views their current balance.
 5. The user initiates a transfer to another account by providing the destination account ID and amount.
-6. NEO Bank validates the request (sufficient funds, valid destination, positive amount).
+6. Open Bank validates the request (sufficient funds, valid destination, positive amount).
 7. The transfer is published to Kafka for asynchronous processing.
 8. The user sees the transfer status update from pending to completed.
 9. Both source and destination balances are updated, each with its own atomic (LWT) statement; if the credit fails, the saga compensates by reversing the debit.
@@ -171,7 +171,7 @@ The application must:
 - Provide automated tests for unauthorised access attempts.
 - Implement idempotency for all mutating operations.
 
-NEO Bank is a portfolio demonstration and must not claim compliance with PCI DSS, SOX, GDPR, banking regulations, or other certifications without independently establishing the applicable requirements and evidence.
+Open Bank is a portfolio demonstration and must not claim compliance with PCI DSS, SOX, GDPR, banking regulations, or other certifications without independently establishing the applicable requirements and evidence.
 
 ## 11. MVP Definition of Done
 
@@ -219,4 +219,4 @@ The project should demonstrate the following outcomes:
 7. **Reproducibility:** record the inputs, parameters, and versions needed to understand a transaction.
 8. **Evidence over claims:** document only features that have actually been implemented and tested.
 9. **Incremental delivery:** keep every implementation milestone runnable and reviewable.
-10. **No financial advice:** present NEO Bank as a software demonstration, not a financial product.
+10. **No financial advice:** present Open Bank as a software demonstration, not a financial product.

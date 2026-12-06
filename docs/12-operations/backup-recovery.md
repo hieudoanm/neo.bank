@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines the backup and recovery strategy for NEO Bank's data stores: Cassandra and Kafka. Backups ensure data can be restored after corruption, accidental deletion, or regional failure.
+Defines the backup and recovery strategy for Open Bank's data stores: Cassandra and Kafka. Backups ensure data can be restored after corruption, accidental deletion, or regional failure.
 
 ## 1. Cassandra Backup
 
@@ -62,10 +62,10 @@ docker-compose exec cassandra nodetool refresh auth_keyspace
 
 The backup schedule is designed to meet a single coherent RPO/RTO pair, defined in full in [`disaster-recovery.md`](./disaster-recovery.md):
 
-| Objective | Target | How the schedule supports it |
-|-----------|--------|------------------------------|
-| Recovery Point Objective (RPO) | 1 hour | Continuous PITR on Amazon Keyspaces and hourly Cassandra snapshots on GKE bound data loss to ≤ 1 hour. |
-| Recovery Time Objective (RTO) | 4 hours | Pre-provisioned DR region and versioned migrations allow restore + redeploy + DNS cutover within 4 hours. |
+| Objective                      | Target  | How the schedule supports it                                                                              |
+| ------------------------------ | ------- | --------------------------------------------------------------------------------------------------------- |
+| Recovery Point Objective (RPO) | 1 hour  | Continuous PITR on Amazon Keyspaces and hourly Cassandra snapshots on GKE bound data loss to ≤ 1 hour.    |
+| Recovery Time Objective (RTO)  | 4 hours | Pre-provisioned DR region and versioned migrations allow restore + redeploy + DNS cutover within 4 hours. |
 
 ## 4. Recovery Procedure
 
@@ -78,12 +78,12 @@ The backup schedule is designed to meet a single coherent RPO/RTO pair, defined 
 
 ## 5. Backup Schedule
 
-| Data store | Frequency | Retention | Method |
-|------------|-----------|-----------|--------|
-| Cassandra (local) | Hourly snapshots | 24 hours | `nodetool snapshot` |
-| Cassandra (Amazon Keyspaces) | Continuous PITR + daily snapshots | 35 days | AWS managed |
-| Cassandra (GKE) | Hourly snapshots | 7 days hot, then Cloud Storage | `nodetool snapshot` job + GCS export |
-| Kafka topics (`transfers`, `transfers.dlq`) | Native retention | 7 days | Kafka retention |
+| Data store                                  | Frequency                         | Retention                      | Method                               |
+| ------------------------------------------- | --------------------------------- | ------------------------------ | ------------------------------------ |
+| Cassandra (local)                           | Hourly snapshots                  | 24 hours                       | `nodetool snapshot`                  |
+| Cassandra (Amazon Keyspaces)                | Continuous PITR + daily snapshots | 35 days                        | AWS managed                          |
+| Cassandra (GKE)                             | Hourly snapshots                  | 7 days hot, then Cloud Storage | `nodetool snapshot` job + GCS export |
+| Kafka topics (`transfers`, `transfers.dlq`) | Native retention                  | 7 days                         | Kafka retention                      |
 
 ## 6. Testing
 

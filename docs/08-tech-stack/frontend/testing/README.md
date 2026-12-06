@@ -1,4 +1,4 @@
-# NEO Bank — Frontend: Testing
+# Open Bank — Frontend: Testing
 
 The two frontend test layers: component/hook tests with Vitest, and end-to-end journeys with Playwright.
 
@@ -59,4 +59,4 @@ Back to the [frontend index](../README.md) · [shared frontend rules](../README.
 
 ---
 
-↑ Part of the [NEO Bank tech stack decision record](../../../08-tech-stack.md).
+↑ Part of the [Open Bank tech stack decision record](../../../08-tech-stack.md).

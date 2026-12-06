@@ -1,6 +1,6 @@
-# NEO Bank — Ruff Best Practices
+# Open Bank — Ruff Best Practices
 
-_Tools · part of the [NEO Bank tech stack](../../08-tech-stack.md) decision record · see the [tools index](./README.md)._
+_Tools · part of the [Open Bank tech stack](../../08-tech-stack.md) decision record · see the [tools index](./README.md)._
 
 ## 1. Setup
 
@@ -63,4 +63,5 @@ Exit non-zero on any lint or format violation.
 - Prototype tooling: [`../../07-ui-ux-design/prototypes/README.md`](../../07-ui-ux-design/prototypes/README.md).
 
 ---
-↑ Part of the [NEO Bank tech stack decision record](../../08-tech-stack.md).
+
+↑ Part of the [Open Bank tech stack decision record](../../08-tech-stack.md).

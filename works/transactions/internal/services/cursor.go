@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/core/errors"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/core/errors"
 )
 
 // encodeCursor packs the clustering key of the last row of a page

@@ -1,4 +1,4 @@
-# NEO Bank — Test Data Management
+# Open Bank — Test Data Management
 
 ## Purpose
 
@@ -6,7 +6,7 @@ Defines how test data is stored, isolated, and cleaned up across all test layers
 
 ## 1. Test Keyspaces
 
-Tests preserve the strict **one-keyspace-per-service** boundary: each service's tests create and use only that service's own test keyspace. There is no shared `neo_bank_test` keyspace, because a single shared keyspace would let tests read another service's tables — exactly what production forbids.
+Tests preserve the strict **one-keyspace-per-service** boundary: each service's tests create and use only that service's own test keyspace. There is no shared `open_bank_test` keyspace, because a single shared keyspace would let tests read another service's tables — exactly what production forbids.
 
 ```sql
 CREATE KEYSPACE auth_keyspace_test
@@ -26,12 +26,12 @@ WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1}
 AND durable_writes = true;
 ```
 
-| Property | Value | Reason |
-|----------|-------|--------|
-| Keyspace names | `<service>_keyspace_test` | One per service; distinct from production keyspaces |
-| Replication strategy | `SimpleStrategy` | Single-node test environment |
-| Replication factor | 1 | Test environment has one node |
-| Durable writes | `true` | Test data survives restarts within the session |
+| Property             | Value                     | Reason                                              |
+| -------------------- | ------------------------- | --------------------------------------------------- |
+| Keyspace names       | `<service>_keyspace_test` | One per service; distinct from production keyspaces |
+| Replication strategy | `SimpleStrategy`          | Single-node test environment                        |
+| Replication factor   | 1                         | Test environment has one node                       |
+| Durable writes       | `true`                    | Test data survives restarts within the session      |
 
 Cross-service integration tests drive the services through their public APIs (or the gateway); they never open a second service's keyspace.
 
@@ -58,20 +58,20 @@ retention.ms: 86400000  # 24 hours
 
 ### Consumer Group
 
-- Consumer group ID: `neo-bank-test-consumer`
+- Consumer group ID: `open-bank-test-consumer`
 - Offset reset: `earliest` (read from beginning for each test)
 - Auto-commit: disabled (manual offset control for deterministic tests)
 
 ## 3. Test Fixtures vs Production
 
-| Aspect | Test | Production |
-|--------|------|------------|
-| Data | Synthetic, deterministic | Real user data |
-| Keyspace | `<service>_keyspace_test` (one per service) | `auth_keyspace`, `account_keyspace`, etc. |
-| Kafka topic | `transfers-test` | `transfers` |
-| Retention | 24 hours | 7 days (configurable) |
-| Replication | 1 | 3 |
-| Cleanup | After every test | Never (immutable financial records) |
+| Aspect      | Test                                        | Production                                |
+| ----------- | ------------------------------------------- | ----------------------------------------- |
+| Data        | Synthetic, deterministic                    | Real user data                            |
+| Keyspace    | `<service>_keyspace_test` (one per service) | `auth_keyspace`, `account_keyspace`, etc. |
+| Kafka topic | `transfers-test`                            | `transfers`                               |
+| Retention   | 24 hours                                    | 7 days (configurable)                     |
+| Replication | 1                                           | 3                                         |
+| Cleanup     | After every test                            | Never (immutable financial records)       |
 
 ## 4. Cleanup Strategy
 
@@ -115,14 +115,14 @@ After the full test suite completes:
 
 ## 5. Data Isolation Rules
 
-| Rule | Enforcement |
-|------|-------------|
+| Rule                                                                             | Enforcement                                                    |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | Each service's test keyspace is separate from production and from other services | Different keyspace name per service; no cross-keyspace queries |
-| Test Kafka topic is separate from production | Different topic name; separate consumer group |
-| No test data leaks to production | Test environment has no network path to production |
-| Cleanup is automatic | `defer` or `AfterEach` in every test |
-| Deterministic fixtures | Same seed, same result — no random data |
-| No real PII | Emails use `example.com`, names are synthetic |
+| Test Kafka topic is separate from production                                     | Different topic name; separate consumer group                  |
+| No test data leaks to production                                                 | Test environment has no network path to production             |
+| Cleanup is automatic                                                             | `defer` or `AfterEach` in every test                           |
+| Deterministic fixtures                                                           | Same seed, same result — no random data                        |
+| No real PII                                                                      | Emails use `example.com`, names are synthetic                  |
 
 ## Cross-references
 

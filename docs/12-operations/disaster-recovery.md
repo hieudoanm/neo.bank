@@ -2,14 +2,14 @@
 
 ## Purpose
 
-Defines the disaster recovery (DR) strategy for NEO Bank: RPO/RTO targets, recovery procedure, and testing cadence. DR ensures the system can be restored after a regional outage or catastrophic failure.
+Defines the disaster recovery (DR) strategy for Open Bank: RPO/RTO targets, recovery procedure, and testing cadence. DR ensures the system can be restored after a regional outage or catastrophic failure.
 
 ## 1. RPO/RTO
 
-| Objective | Target | Basis |
-|-----------|--------|-------|
-| Recovery Point Objective (RPO) | 1 hour | Backup frequency; maximum acceptable data loss |
-| Recovery Time Objective (RTO) | 4 hours | Time from disaster declaration to service restoration |
+| Objective                      | Target  | Basis                                                 |
+| ------------------------------ | ------- | ----------------------------------------------------- |
+| Recovery Point Objective (RPO) | 1 hour  | Backup frequency; maximum acceptable data loss        |
+| Recovery Time Objective (RTO)  | 4 hours | Time from disaster declaration to service restoration |
 
 ## 2. DR Procedure
 

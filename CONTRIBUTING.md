@@ -1,6 +1,6 @@
-# Contributing to neo.bank
+# Contributing to open.bank
 
-Thanks for contributing to neo.bank, an event-driven banking microservices
+Thanks for contributing to open.bank, an event-driven banking microservices
 demonstration: Go services plus a Next.js frontend, with normative specs in
 `docs/`.
 
@@ -16,8 +16,8 @@ See [AGENTS.md](AGENTS.md) for contributor conventions.
 ## Setup
 
 ```bash
-git clone https://github.com/hieudoanm/neo.bank.git
-cd neo.bank
+git clone https://github.com/hieudoanm/open.bank.git
+cd open.bank
 docker compose up
 ```
 

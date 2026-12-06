@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Milestones
+# Open Bank — Implementation Plan — Milestones
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 
@@ -120,7 +120,7 @@ _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 
 ## Milestone 4: Cloud Deployment (Optional, Week 8+)
 
-**Goal:** Deploy NEO Bank to cloud infrastructure (AWS EKS or GCP GKE).
+**Goal:** Deploy Open Bank to cloud infrastructure (AWS EKS or GCP GKE).
 
 ### Deliverables
 

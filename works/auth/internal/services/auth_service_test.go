@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	applierrors "github.com/hieudoanm/neo.bank/works/auth/internal/core/errors"
-	"github.com/hieudoanm/neo.bank/works/auth/internal/core/security"
-	"github.com/hieudoanm/neo.bank/works/auth/internal/models"
+	applierrors "github.com/hieudoanm/open.bank/works/auth/internal/core/errors"
+	"github.com/hieudoanm/open.bank/works/auth/internal/core/security"
+	"github.com/hieudoanm/open.bank/works/auth/internal/models"
 )
 
 type fakeUserStore struct {

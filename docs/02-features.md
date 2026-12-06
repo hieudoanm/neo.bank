@@ -1,8 +1,8 @@
-# NEO Bank — Features
+# Open Bank — Features
 
 ## 1. Purpose
 
-This document describes how NEO Bank features should behave from the user's perspective and how their behaviour should be implemented.
+This document describes how Open Bank features should behave from the user's perspective and how their behaviour should be implemented.
 
 It complements:
 
@@ -19,7 +19,7 @@ Features should be delivered in vertical slices: a user should be able to comple
 
 The canonical entities referenced throughout are `accounts`, `users`, `refresh_tokens`, `transfers`, `transactions`, `idempotency_keys`, and `audit_events`.
 
-NEO Bank is a software demonstration. It does not provide financial advice, process real money, or claim compliance with banking regulations.
+Open Bank is a software demonstration. It does not provide financial advice, process real money, or claim compliance with banking regulations.
 
 Each feature section below states its **user-visible behaviour**, **inputs**, **outputs**, **states**, **edge cases**, and **acceptance conditions**. Priority references map to the P0–P1 definitions and to functional requirements FR-001..FR-052.
 

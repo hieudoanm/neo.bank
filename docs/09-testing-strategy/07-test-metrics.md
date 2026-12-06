@@ -1,8 +1,8 @@
-# NEO Bank — Test Metrics
+# Open Bank — Test Metrics
 
 ## Purpose
 
-Defines coverage targets, flakiness policy, duration thresholds, and metrics collection for all tests in NEO Bank.
+Defines coverage targets, flakiness policy, duration thresholds, and metrics collection for all tests in Open Bank.
 
 ## 1. Coverage Targets
 

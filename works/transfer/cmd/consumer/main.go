@@ -7,11 +7,11 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/consumer"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/core/config"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/db"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/producer"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/repositories"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/consumer"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/core/config"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/db"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/producer"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/repositories"
 )
 
 func main() {

@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: NEO Bank — Transfer Service
+  title: Open Bank — Transfer Service
   version: 1.0.0
   description: |
     Transfer Service. Saga orchestrator. Creates transfer aggregates,
@@ -10,7 +10,7 @@ info:
 servers:
   - url: http://localhost:8080/api/v1
     description: Development server
-  - url: https://api.neo.bank/api/v1
+  - url: https://api.open.bank/api/v1
     description: Production server
 paths:
   /transfers:
@@ -176,7 +176,16 @@ components:
         failureReason:
           type: string
           nullable: true
-      required: [transferId, sourceAccountId, destinationAccountId, amountCents, status, createdAt, updatedAt]
+      required:
+        [
+          transferId,
+          sourceAccountId,
+          destinationAccountId,
+          amountCents,
+          status,
+          createdAt,
+          updatedAt
+        ]
     Error:
       type: object
       properties:

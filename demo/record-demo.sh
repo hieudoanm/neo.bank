@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Record the NEO Bank end-to-end demo into demo/demo.mp4.
+# Record the Open Bank end-to-end demo into demo/demo.mp4.
 #
 # The script boots the full stack with docker compose, waits until the backend
 # really works, then hands the UI to Playwright. Playwright registers two
@@ -88,7 +88,7 @@ wait_for_backend() {
   return 1
 }
 
-log "Starting the NEO Bank stack (docker compose up -d --build)"
+log "Starting the Open Bank stack (docker compose up -d --build)"
 docker compose -f "$COMPOSE_FILE" up -d --build
 
 wait_for_backend

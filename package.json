@@ -1,8 +1,8 @@
 {
-  "name": "neo.bank",
+  "name": "open.bank",
   "version": "0.0.1",
   "private": true,
-  "description": "NEO Bank",
+  "description": "Open Bank",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",

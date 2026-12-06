@@ -1,6 +1,6 @@
-# NEO Bank — GitHub Actions Best Practices
+# Open Bank — GitHub Actions Best Practices
 
-_Infrastructure · part of the [NEO Bank tech stack](../../08-tech-stack.md) decision record · see the [infrastructure index](./README.md)._
+_Infrastructure · part of the [Open Bank tech stack](../../08-tech-stack.md) decision record · see the [infrastructure index](./README.md)._
 
 GitHub Actions runs the quality gates and the optional cloud deploy. The full workflow definitions live in [`11-deployment.md`](../../11-deployment.md).
 
@@ -75,7 +75,7 @@ Rules:
 
 Integration and consumer tests need real Cassandra and Kafka, provided as service containers.
 
-```yaml
+````yaml
 jobs:
   integration:
     runs-on: ubuntu-latest
@@ -152,7 +152,7 @@ Rules:
         with:
           name: playwright-report
           path: packages/app/playwright-report/
-```
+````
 
 Rules:
 
@@ -170,39 +170,39 @@ Rules:
 ## 6. Deploy Gates & Caching
 
 ```yaml
-  plan:
-    needs: [backend, frontend, integration]
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
-      - run: |
-          cd infrastructure/aws
-          terraform init
-          terraform fmt -check -recursive
-          terraform validate
-          terraform plan -out=tfplan
-      - uses: actions/upload-artifact@v4
-        with: { name: tfplan, path: infrastructure/aws/tfplan }
+plan:
+  needs: [backend, frontend, integration]
+  permissions:
+    contents: read
+    id-token: write
+  steps:
+    - uses: actions/checkout@v4
+    - uses: hashicorp/setup-terraform@v3
+    - run: |
+        cd infrastructure/aws
+        terraform init
+        terraform fmt -check -recursive
+        terraform validate
+        terraform plan -out=tfplan
+    - uses: actions/upload-artifact@v4
+      with: { name: tfplan, path: infrastructure/aws/tfplan }
 
-  deploy:
-    needs: [plan]
-    environment: production
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
-      - uses: actions/download-artifact@v4
-        with: { name: tfplan, path: infrastructure/aws }
-      # Applies the plan produced by `plan` — never -auto-approve.
-      - run: cd infrastructure/aws && terraform init && terraform apply tfplan
-      - run: aws eks update-kubeconfig --name neo-bank-production
-      - run: kubectl apply -k infrastructure/kubernetes/overlays/production
-      - run: kubectl rollout status deployment/api-gateway -n neo-bank
+deploy:
+  needs: [plan]
+  environment: production
+  permissions:
+    contents: read
+    id-token: write
+  steps:
+    - uses: actions/checkout@v4
+    - uses: hashicorp/setup-terraform@v3
+    - uses: actions/download-artifact@v4
+      with: { name: tfplan, path: infrastructure/aws }
+    # Applies the plan produced by `plan` — never -auto-approve.
+    - run: cd infrastructure/aws && terraform init && terraform apply tfplan
+    - run: aws eks update-kubeconfig --name open-bank-production
+    - run: kubectl apply -k infrastructure/kubernetes/overlays/production
+    - run: kubectl rollout status deployment/api-gateway -n open-bank
 ```
 
 Rules:

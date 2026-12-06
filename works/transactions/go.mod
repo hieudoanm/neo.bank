@@ -1,4 +1,4 @@
-module github.com/hieudoanm/neo.bank/works/transactions
+module github.com/hieudoanm/open.bank/works/transactions
 
 go 1.27.2
 

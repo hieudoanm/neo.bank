@@ -1,4 +1,4 @@
-module github.com/hieudoanm/neo.bank/works/auth
+module github.com/hieudoanm/open.bank/works/auth
 
 go 1.26.0
 

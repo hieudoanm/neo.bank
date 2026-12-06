@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Phase 8: Security and Idempotency Tests
+# Open Bank — Implementation Plan — Phase 8: Security and Idempotency Tests
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 
@@ -10,14 +10,14 @@ Implement comprehensive security and idempotency tests. Phase 8 verifies that fi
 
 ## Deliverables
 
-| Deliverable | Description |
-|-------------|-------------|
-| Security tests | Unauthorised access, rate limiting, input validation |
+| Deliverable               | Description                                                                                                                                                                                                                                                    |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Security tests            | Unauthorised access, rate limiting, input validation                                                                                                                                                                                                           |
 | API Gateway rate limiting | Per-IP limits on the public auth routes and per-user (JWT subject) limits on authenticated routes; `429 RATE_LIMITED` in the error envelope with a `Retry-After` header (limits in [`06-api-specification.md` §8](../06-api-specification.md#8-rate-limiting)) |
-| Idempotency tests | Duplicate requests, duplicate Kafka events |
-| Performance tests | API response times, consumer throughput |
-| Security scans | Trivy filesystem and image scanning in CI |
-| Tests | Security, idempotency, and performance test suites |
+| Idempotency tests         | Duplicate requests, duplicate Kafka events                                                                                                                                                                                                                     |
+| Performance tests         | API response times, consumer throughput                                                                                                                                                                                                                        |
+| Security scans            | Trivy filesystem and image scanning in CI                                                                                                                                                                                                                      |
+| Tests                     | Security, idempotency, and performance test suites                                                                                                                                                                                                             |
 
 ## Tasks
 

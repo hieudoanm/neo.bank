@@ -10,8 +10,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	applierrors "github.com/hieudoanm/neo.bank/works/transfer/internal/core/errors"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/models"
+	applierrors "github.com/hieudoanm/open.bank/works/transfer/internal/core/errors"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/models"
 )
 
 type fakeService struct {

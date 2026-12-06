@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Phase 0: Foundation
+# Open Bank — Implementation Plan — Phase 0: Foundation
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 
@@ -10,16 +10,16 @@ Set up the project structure, tooling, local infrastructure, and CI pipeline tha
 
 ## Deliverables
 
-| Deliverable | Description |
-|-------------|-------------|
-| Monorepo structure | pnpm workspace with the frontend app at `packages/app/` and Go service modules under `works/` (`api-gateway`, `auth`, `accounts`, `transfer`, `transactions`) |
-| Go service skeletons | `go.mod` per service, `cmd/api/main.go` (plus `cmd/consumer/main.go` and `cmd/migrate/main.go` where applicable), and `internal/` layout per `AGENTS.md` section 4 |
+| Deliverable                  | Description                                                                                                                                                                                     |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Monorepo structure           | pnpm workspace with the frontend app at `packages/app/` and Go service modules under `works/` (`api-gateway`, `auth`, `accounts`, `transfer`, `transactions`)                                   |
+| Go service skeletons         | `go.mod` per service, `cmd/api/main.go` (plus `cmd/consumer/main.go` and `cmd/migrate/main.go` where applicable), and `internal/` layout per `AGENTS.md` section 4                              |
 | API Gateway routing skeleton | `GET /healthz` and `GET /readyz` at the root (outside `/api/v1`), plus a reverse-proxy route table that forwards `/api/v1/*` to each service. No JWT enforcement yet — that is added in Phase 2 |
-| React frontend skeleton | Vite + TypeScript + Tailwind + DaisyUI scaffold |
-| Docker Compose topology | Cassandra, Kafka, Zookeeper, and healthchecks (service containers are added in later phases) |
-| CI pipeline | GitHub Actions with lint, typecheck, unit test skeleton |
-| README | Local development setup instructions |
-| Git hooks | Husky + lint-staged pre-commit checks |
+| React frontend skeleton      | Vite + TypeScript + Tailwind + DaisyUI scaffold                                                                                                                                                 |
+| Docker Compose topology      | Cassandra, Kafka, Zookeeper, and healthchecks (service containers are added in later phases)                                                                                                    |
+| CI pipeline                  | GitHub Actions with lint, typecheck, unit test skeleton                                                                                                                                         |
+| README                       | Local development setup instructions                                                                                                                                                            |
+| Git hooks                    | Husky + lint-staged pre-commit checks                                                                                                                                                           |
 
 ## Tasks
 

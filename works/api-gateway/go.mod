@@ -1,4 +1,4 @@
-module github.com/hieudoanm/neo.bank/works/api-gateway
+module github.com/hieudoanm/open.bank/works/api-gateway
 
 go 1.26.0
 

@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "NEO Bank \u2014 API Gateway",
+    "title": "Open Bank \u2014 API Gateway",
     "version": "1.0.0",
     "description": "API Gateway service. Single entry point for all client requests.\nHandles routing, authentication validation, rate limiting, CORS,\nand correlation/request IDs. No domain business logic.\n"
   },
@@ -11,7 +11,7 @@
       "description": "Development server"
     },
     {
-      "url": "https://api.neo.bank",
+      "url": "https://api.open.bank",
       "description": "Production server"
     }
   ],
@@ -100,72 +100,46 @@
         "properties": {
           "status": {
             "type": "string",
-            "enum": [
-              "healthy",
-              "unhealthy"
-            ]
+            "enum": ["healthy", "unhealthy"]
           },
           "timestamp": {
             "type": "string",
             "format": "date-time"
           }
         },
-        "required": [
-          "status",
-          "timestamp"
-        ]
+        "required": ["status", "timestamp"]
       },
       "ReadinessResponse": {
         "type": "object",
         "properties": {
           "status": {
             "type": "string",
-            "enum": [
-              "healthy",
-              "unhealthy"
-            ]
+            "enum": ["healthy", "unhealthy"]
           },
           "checks": {
             "type": "object",
             "properties": {
               "cassandra": {
                 "type": "string",
-                "enum": [
-                  "healthy",
-                  "unhealthy"
-                ]
+                "enum": ["healthy", "unhealthy"]
               },
               "kafka": {
                 "type": "string",
-                "enum": [
-                  "healthy",
-                  "unhealthy"
-                ]
+                "enum": ["healthy", "unhealthy"]
               },
               "diskSpace": {
                 "type": "string",
-                "enum": [
-                  "healthy",
-                  "unhealthy"
-                ]
+                "enum": ["healthy", "unhealthy"]
               }
             },
-            "required": [
-              "cassandra",
-              "kafka",
-              "diskSpace"
-            ]
+            "required": ["cassandra", "kafka", "diskSpace"]
           },
           "timestamp": {
             "type": "string",
             "format": "date-time"
           }
         },
-        "required": [
-          "status",
-          "checks",
-          "timestamp"
-        ]
+        "required": ["status", "checks", "timestamp"]
       }
     },
     "headers": {

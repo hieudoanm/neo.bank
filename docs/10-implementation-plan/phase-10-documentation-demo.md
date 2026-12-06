@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Phase 10: Documentation and Demo
+# Open Bank — Implementation Plan — Phase 10: Documentation and Demo
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 
@@ -10,14 +10,14 @@ Complete all documentation and record a demo of the complete workflow. Phase 10 
 
 ## Deliverables
 
-| Deliverable | Description |
-|-------------|-------------|
-| Complete documentation | All 12 normative docs reviewed and consistent |
-| Demo script/video | Register → login → balance → transfer → status → history |
-| README | Architecture diagram (Mermaid) and setup instructions |
-| AGENTS.md | Contributor guidelines and project conventions reviewed and updated (pre-existing normative root doc) |
-| Decision records | ADRs in `docs/decisions/` for significant architectural decisions |
-| Consistency verification | All docs match the implementation |
+| Deliverable              | Description                                                                                           |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Complete documentation   | All 12 normative docs reviewed and consistent                                                         |
+| Demo script/video        | Register → login → balance → transfer → status → history                                              |
+| README                   | Architecture diagram (Mermaid) and setup instructions                                                 |
+| AGENTS.md                | Contributor guidelines and project conventions reviewed and updated (pre-existing normative root doc) |
+| Decision records         | ADRs in `docs/decisions/` for significant architectural decisions                                     |
+| Consistency verification | All docs match the implementation                                                                     |
 
 ## Tasks
 

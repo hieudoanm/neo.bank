@@ -1,20 +1,20 @@
-# NEO Bank — Go Best Practices — Code Style
+# Open Bank — Go Best Practices — Code Style
 
 _Part of [go.md](./go.md)._
 
 ## Purpose
 
-Defines Go code style, linting, and formatting requirements for all NEO Bank backend services. Consistent code style enables code review, reduces cognitive load, and prevents common bugs.
+Defines Go code style, linting, and formatting requirements for all Open Bank backend services. Consistent code style enables code review, reduces cognitive load, and prevents common bugs.
 
 ## Toolchain
 
-| Tool | Purpose | Configuration |
-|------|---------|---------------|
+| Tool            | Purpose                    | Configuration                     |
+| --------------- | -------------------------- | --------------------------------- |
 | `golangci-lint` | Linting (aggregate linter) | Strict config in `.golangci.yaml` |
-| `go vet` | Static analysis | Built-in, runs in CI |
-| `staticcheck` | Additional static checks | Integrated via golangci-lint |
-| `gofmt` | Formatting | Standard Go formatter |
-| `goimports` | Import ordering | Integrated via golangci-lint |
+| `go vet`        | Static analysis            | Built-in, runs in CI              |
+| `staticcheck`   | Additional static checks   | Integrated via golangci-lint      |
+| `gofmt`         | Formatting                 | Standard Go formatter             |
+| `goimports`     | Import ordering            | Integrated via golangci-lint      |
 
 ## Formatting
 
@@ -25,23 +25,23 @@ Defines Go code style, linting, and formatting requirements for all NEO Bank bac
 
 ## Naming Conventions
 
-| Element | Convention | Example |
-|---------|-----------|---------|
-| Package | lowercase, no underscores | `authservice`, `transferrepo` |
-| Exported type | PascalCase | `AccountService`, `CreateTransferRequest` |
-| Unexported type | PascalCase | `accountRepository`, `jwtValidator` |
-| Exported function | PascalCase | `InitiateTransfer`, `ValidatePassword` |
-| Unexported function | PascalCase | `hashPassword`, `generateTokens` |
-| Exported constant | PascalCase | `MaxTransferAmount`, `DefaultPageSize` |
-| Unexported constant | PascalCase | `maxTransferAmount`, `defaultPageSize` |
-| Exported variable | PascalCase | `ErrInsufficientFunds`, `ErrAccountNotFound` |
-| Unexported variable | PascalCase | `defaultLogger`, `kafkaProducer` |
-| Interface | noun, PascalCase | `AccountRepository`, `EventPublisher` |
-| Struct field | PascalCase (exported) | `AccountID`, `BalanceCents` |
-| Struct field | PascalCase (unexported) | `accountID`, `balanceCents` |
-| Receiver name | short, consistent | `s` for service, `r` for repository, `h` for handler |
-| Error variable | `Err` prefix | `ErrUnauthorized`, `ErrValidation` |
-| Sentinel error | `Err` prefix | `ErrInsufficientFunds` |
+| Element             | Convention                | Example                                              |
+| ------------------- | ------------------------- | ---------------------------------------------------- |
+| Package             | lowercase, no underscores | `authservice`, `transferrepo`                        |
+| Exported type       | PascalCase                | `AccountService`, `CreateTransferRequest`            |
+| Unexported type     | PascalCase                | `accountRepository`, `jwtValidator`                  |
+| Exported function   | PascalCase                | `InitiateTransfer`, `ValidatePassword`               |
+| Unexported function | PascalCase                | `hashPassword`, `generateTokens`                     |
+| Exported constant   | PascalCase                | `MaxTransferAmount`, `DefaultPageSize`               |
+| Unexported constant | PascalCase                | `maxTransferAmount`, `defaultPageSize`               |
+| Exported variable   | PascalCase                | `ErrInsufficientFunds`, `ErrAccountNotFound`         |
+| Unexported variable | PascalCase                | `defaultLogger`, `kafkaProducer`                     |
+| Interface           | noun, PascalCase          | `AccountRepository`, `EventPublisher`                |
+| Struct field        | PascalCase (exported)     | `AccountID`, `BalanceCents`                          |
+| Struct field        | PascalCase (unexported)   | `accountID`, `balanceCents`                          |
+| Receiver name       | short, consistent         | `s` for service, `r` for repository, `h` for handler |
+| Error variable      | `Err` prefix              | `ErrUnauthorized`, `ErrValidation`                   |
+| Sentinel error      | `Err` prefix              | `ErrInsufficientFunds`                               |
 
 ## Interfaces
 
@@ -115,6 +115,7 @@ return fmt.Errorf("query account: %v", err)
 ## Testing Style
 
 - **Table-driven tests** for multiple cases:
+
 ```go
 func TestValidatePassword(t *testing.T) {
     tests := []struct {

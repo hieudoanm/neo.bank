@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Phase 6: Transfer Status
+# Open Bank — Implementation Plan — Phase 6: Transfer Status
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 
@@ -10,13 +10,13 @@ Implement the transfer status endpoint and frontend display. Phase 6 lets users 
 
 ## Deliverables
 
-| Deliverable | Description |
-|-------------|-------------|
+| Deliverable      | Description                                                                |
+| ---------------- | -------------------------------------------------------------------------- |
 | Backend endpoint | `GET /api/v1/transfers/{transferId}` returning transfer status and details |
-| Frontend screen | Transfer status screen with polling |
-| Status polling | Frontend polls every 2 seconds until terminal state |
-| Status badge | Visual indicator for pending/processing/completed/failed/reversed |
-| Tests | Unit and integration tests for status endpoint and screen |
+| Frontend screen  | Transfer status screen with polling                                        |
+| Status polling   | Frontend polls every 2 seconds until terminal state                        |
+| Status badge     | Visual indicator for pending/processing/completed/failed/reversed          |
+| Tests            | Unit and integration tests for status endpoint and screen                  |
 
 ## Tasks
 

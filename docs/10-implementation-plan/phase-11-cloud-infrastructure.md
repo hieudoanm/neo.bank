@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Phase 11: Cloud Infrastructure
+# Open Bank — Implementation Plan — Phase 11: Cloud Infrastructure
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 
@@ -10,13 +10,13 @@ Implement Terraform for AWS and GCP cloud deployment. Phase 11 provisions produc
 
 ## Deliverables
 
-| Deliverable | Description |
-|-------------|-------------|
-| Terraform (AWS) | EKS, MSK, Keyspaces, ALB, CloudWatch, S3 |
-| Terraform (GCP) | GKE, Kafka on GKE (Strimzi), Cassandra on GKE, Cloud Load Balancing, Cloud Monitoring, GCS |
-| Kubernetes manifests | `api`, `consumer`, `frontend` Deployments, Services, Ingress |
-| Deployment documentation | [`docs/11-deployment.md`](../11-deployment.md) complete |
-| Staging deployment | Validated deployment to staging environment |
+| Deliverable              | Description                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------ |
+| Terraform (AWS)          | EKS, MSK, Keyspaces, ALB, CloudWatch, S3                                                   |
+| Terraform (GCP)          | GKE, Kafka on GKE (Strimzi), Cassandra on GKE, Cloud Load Balancing, Cloud Monitoring, GCS |
+| Kubernetes manifests     | `api`, `consumer`, `frontend` Deployments, Services, Ingress                               |
+| Deployment documentation | [`docs/11-deployment.md`](../11-deployment.md) complete                                    |
+| Staging deployment       | Validated deployment to staging environment                                                |
 
 ## Tasks
 

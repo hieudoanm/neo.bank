@@ -1,4 +1,4 @@
-# NEO Bank — Backend Best Practices
+# Open Bank — Backend Best Practices
 
 This is the entry point for the backend best-practice documents. Each technology has its own file; this README is the index and the shared rules that apply across all of them.
 
@@ -6,13 +6,13 @@ The **why** behind these choices (trade-offs and rejected alternatives) lives in
 
 ## 1. Documents
 
-| Document                         | Covers                                                          |
-| -------------------------------- | --------------------------------------------------------------- |
-| [`go.md`](./go.md)                   | Structure, layers, errors, config, testing, observability    |
-| [`gin.md`](./gin.md)             | Gin router, middleware, request binding, error responses        |
-| [`jwt.md`](./jwt.md)             | JWT access/refresh tokens, Argon2id, key rotation               |
-| [`cassandra.md`](./cassandra.md) | Query-first modelling, LWTs, migrations, sessions               |
-| [`kafka.md`](./kafka.md)         | Topic design, event contract, idempotent consumers, DLQ         |
+| Document                         | Covers                                                    |
+| -------------------------------- | --------------------------------------------------------- |
+| [`go.md`](./go.md)               | Structure, layers, errors, config, testing, observability |
+| [`gin.md`](./gin.md)             | Gin router, middleware, request binding, error responses  |
+| [`jwt.md`](./jwt.md)             | JWT access/refresh tokens, Argon2id, key rotation         |
+| [`cassandra.md`](./cassandra.md) | Query-first modelling, LWTs, migrations, sessions         |
+| [`kafka.md`](./kafka.md)         | Topic design, event contract, idempotent consumers, DLQ   |
 | [`zookeeper.md`](./zookeeper.md) | Kafka coordination service: config, quorum, health checks |
 
 Python scripts are linted and formatted with Ruff; that tooling is documented with the other cross-cutting tools in [`../tools/README.md`](../tools/README.md).
@@ -34,13 +34,13 @@ These apply to every file in this folder:
 
 ## 3. Toolchain
 
-| Area      | Tool                                                       |
-| --------- | ---------------------------------------------------------- |
-| Language  | Go 1.22+                                                   |
-| Router    | Gin                                                        |
-| Database  | Apache Cassandra 4.x (gocql)                               |
-| Messaging | Apache Kafka 3.x (segmentio/kafka-go)                      |
-| Lint      | golangci-lint, go vet, staticcheck                         |
+| Area      | Tool                                                                 |
+| --------- | -------------------------------------------------------------------- |
+| Language  | Go 1.22+                                                             |
+| Router    | Gin                                                                  |
+| Database  | Apache Cassandra 4.x (gocql)                                         |
+| Messaging | Apache Kafka 3.x (segmentio/kafka-go)                                |
+| Lint      | golangci-lint, go vet, staticcheck                                   |
 | Tests     | Go testing, testify (real Cassandra/Kafka via CI service containers) |
 
 Run the backend checks through the root Makefile or CI pipeline. Never weaken a check to make CI pass.
@@ -57,4 +57,4 @@ Run the backend checks through the root Makefile or CI pipeline. Never weaken a 
 
 ---
 
-↑ Part of the [NEO Bank tech stack decision record](../../08-tech-stack.md).
+↑ Part of the [Open Bank tech stack decision record](../../08-tech-stack.md).

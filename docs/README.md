@@ -1,4 +1,4 @@
-# NEO Bank — Product Specification
+# Open Bank — Product Specification
 
 Product strategy · Functional requirements · Architecture · Data model · Delivery roadmap
 
@@ -26,7 +26,7 @@ Product strategy · Functional requirements · Architecture · Data model · Del
 
 ## 1. Product vision
 
-NEO Bank is a cloud-based banking platform demonstration for developers and financial software enthusiasts.
+Open Bank is a cloud-based banking platform demonstration for developers and financial software enthusiasts.
 
 It enables users to register accounts, authenticate securely, view balances, transfer funds between accounts, and track transaction history — without maintaining their own banking infrastructure.
 
@@ -46,7 +46,7 @@ The product demonstrates end-to-end software engineering across a React and Type
 
 > Go from account registration to a successful fund transfer with full audit trails in the cloud.
 
-NEO Bank is a software demonstration, not a financial product. It does not provide financial advice, process real money, or claim compliance with banking regulations.
+Open Bank is a software demonstration, not a financial product. It does not provide financial advice, process real money, or claim compliance with banking regulations.
 
 ## 2. Target users
 
@@ -237,14 +237,14 @@ See `AGENTS.md` for contributor guidelines.
 
 Architecture, data-model, and deployment diagrams are maintained as standalone SVG assets — vector-based, searchable, and editable in any SVG tool:
 
-| Directory                | Diagrams                                                                                     |
-| ------------------------ | -------------------------------------------------------------------------------------------- |
-| `04-architecture/svg/`   | High-level architecture, account registration flow, transfer saga flow, auth session lifecycle |
-| `05-data-model/svg/`     | Cross-service data-model overview (ER), transfer status flow                                   |
-| `11-deployment/svg/`     | Local Docker Compose topology                                                                 |
-| `08-tech-stack/backend/svg/` | Request lifecycle, Zookeeper coordination                                                |
-| `10-implementation-plan/svg/` | Phase and milestone dependency flows                                                    |
-| `07-ui-ux-design/brand/` | Logo SVG sources (rasterised to PNG by `brand.sh`)                                            |
+| Directory                     | Diagrams                                                                                       |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| `04-architecture/svg/`        | High-level architecture, account registration flow, transfer saga flow, auth session lifecycle |
+| `05-data-model/svg/`          | Cross-service data-model overview (ER), transfer status flow                                   |
+| `11-deployment/svg/`          | Local Docker Compose topology                                                                  |
+| `08-tech-stack/backend/svg/`  | Request lifecycle, Zookeeper coordination                                                      |
+| `10-implementation-plan/svg/` | Phase and milestone dependency flows                                                           |
+| `07-ui-ux-design/brand/`      | Logo SVG sources (rasterised to PNG by `brand.sh`)                                             |
 
 Edit the SVG files directly; there is no diagram-generation pipeline to run.
 

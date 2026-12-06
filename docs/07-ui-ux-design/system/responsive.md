@@ -1,10 +1,10 @@
-# NEO Bank — UI/UX Design — Responsive Design
+# Open Bank — UI/UX Design — Responsive Design
 
 _Part of [07-ui-ux-design.md](../../07-ui-ux-design.md)._
 
 ## Purpose
 
-Defines how the UI adapts across mobile, tablet, and desktop breakpoints defined in [`layout.md`](./layout.md). NEO Bank uses a mobile-first approach: base styles target the smallest breakpoint, and enhancements are layered on at larger breakpoints using `min-width` media queries.
+Defines how the UI adapts across mobile, tablet, and desktop breakpoints defined in [`layout.md`](./layout.md). Open Bank uses a mobile-first approach: base styles target the smallest breakpoint, and enhancements are layered on at larger breakpoints using `min-width` media queries.
 
 ## Mobile (< 640px)
 

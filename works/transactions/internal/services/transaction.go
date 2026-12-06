@@ -4,9 +4,9 @@ import (
 	"context"
 
 	"github.com/google/uuid"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/core/errors"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/models"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/repositories"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/core/errors"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/models"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/repositories"
 )
 
 const (

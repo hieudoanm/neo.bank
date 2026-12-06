@@ -1,20 +1,20 @@
-# NEO Bank — Test Maintenance
+# Open Bank — Test Maintenance
 
 ## Purpose
 
-Defines how tests are reviewed, maintained, and improved over time as the NEO Bank codebase evolves.
+Defines how tests are reviewed, maintained, and improved over time as the Open Bank codebase evolves.
 
 ## 1. Regular Review
 
 ### Monthly Review Cycle
 
-| Activity | Frequency | Owner |
-|----------|-----------|-------|
-| Coverage review | Monthly | Tech lead |
-| Flaky test audit | Weekly | On-call engineer |
-| Obsolete test removal | Monthly | Team |
-| Fixture updates | As data model changes | Feature developer |
-| Test debt triage | Sprint planning | Team |
+| Activity              | Frequency             | Owner             |
+| --------------------- | --------------------- | ----------------- |
+| Coverage review       | Monthly               | Tech lead         |
+| Flaky test audit      | Weekly                | On-call engineer  |
+| Obsolete test removal | Monthly               | Team              |
+| Fixture updates       | As data model changes | Feature developer |
+| Test debt triage      | Sprint planning       | Team              |
 
 ### What to Review
 
@@ -29,14 +29,14 @@ Defines how tests are reviewed, maintained, and improved over time as the NEO Ba
 
 Test debt is tracked alongside feature debt:
 
-| Debt Type | Example | Priority |
-|-----------|---------|----------|
-| Missing unit test | New service method without tests | High |
-| Flaky integration test | Cassandra timing-dependent test | High |
-| Obsolete test | Test for removed API endpoint | Medium |
-| Slow E2E test | Test taking > 2 minutes | Medium |
-| Missing negative test | Authorisation not tested negatively | High |
-| Outdated fixture | Fixture doesn't match new schema | Medium |
+| Debt Type              | Example                             | Priority |
+| ---------------------- | ----------------------------------- | -------- |
+| Missing unit test      | New service method without tests    | High     |
+| Flaky integration test | Cassandra timing-dependent test     | High     |
+| Obsolete test          | Test for removed API endpoint       | Medium   |
+| Slow E2E test          | Test taking > 2 minutes             | Medium   |
+| Missing negative test  | Authorisation not tested negatively | High     |
+| Outdated fixture       | Fixture doesn't match new schema    | Medium   |
 
 ### Tracking
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines the security operations for NEO Bank in production: secrets management, network security, TLS, and access control. These controls protect financial data and banking operations.
+Defines the security operations for Open Bank in production: secrets management, network security, TLS, and access control. These controls protect financial data and banking operations.
 
 ## 1. Secrets Management
 

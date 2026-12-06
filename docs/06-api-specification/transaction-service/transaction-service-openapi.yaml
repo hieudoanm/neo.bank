@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: NEO Bank — Transaction Service
+  title: Open Bank — Transaction Service
   version: 1.0.0
   description: |
     Transaction Service. Append-only read model for transaction history.
@@ -9,7 +9,7 @@ info:
 servers:
   - url: http://localhost:8080/api/v1
     description: Development server
-  - url: https://api.neo.bank/api/v1
+  - url: https://api.open.bank/api/v1
     description: Production server
 paths:
   /accounts/{accountId}/transactions:
@@ -34,7 +34,7 @@ paths:
             type: string
         - in: query
           name: limit
-          description: "Page size (default: 20, max: 100)"
+          description: 'Page size (default: 20, max: 100)'
           required: false
           schema:
             type: integer
@@ -88,7 +88,8 @@ components:
         createdAt:
           type: string
           format: date-time
-      required: [transactionId, type, amountCents, counterpartyAccountId, createdAt]
+      required:
+        [transactionId, type, amountCents, counterpartyAccountId, createdAt]
     TransactionListResponse:
       type: object
       properties:

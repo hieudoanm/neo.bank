@@ -13,7 +13,7 @@ export const Layout = () => {
   return (
     <>
       <header className="bg-surface border-b border-border px-4 py-3 flex items-center justify-between">
-        <span className="text-text-primary font-semibold tracking-tight text-lg">NEO Bank</span>
+        <span className="text-text-primary font-semibold tracking-tight text-lg">Open Bank</span>
         <nav className="flex items-center gap-3 text-sm font-medium">
           <Link to="/" className="text-text-secondary hover:text-text-primary">
             Dashboard

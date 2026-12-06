@@ -1,26 +1,30 @@
 <!doctype html>
-<html lang="en" data-theme="neo-light">
+<html lang="en" data-theme="open-light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Create account · NEO</title>
+    <title>Create account · Open Bank</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet" />
+      rel="stylesheet"
+    />
     <link
       href="https://cdn.jsdelivr.net/npm/daisyui@5"
       rel="stylesheet"
-      type="text/css" />
+      type="text/css"
+    />
     <link
       href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css"
       rel="stylesheet"
-      type="text/css" />
+      type="text/css"
+    />
     <link
       href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"
       rel="stylesheet"
-      type="text/css" />
+      type="text/css"
+    />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
       @theme {
@@ -90,9 +94,13 @@
       .icon-xl {
         font-size: 48px;
       }
-      [data-theme='neo-dark'] .logo-light { display: none; }
-      [data-theme='neo-light'] .logo-dark { display: none; }
-      [data-theme='neo-light'] {
+      [data-theme='open-dark'] .logo-light {
+        display: none;
+      }
+      [data-theme='open-light'] .logo-dark {
+        display: none;
+      }
+      [data-theme='open-light'] {
         color-scheme: light;
         --color-base-100: #ffffff;
         --color-base-200: #f3f4f6;
@@ -143,7 +151,7 @@
         --size-selector: 0.25rem;
         --size-field: 0.25rem;
       }
-      [data-theme='neo-dark'] {
+      [data-theme='open-dark'] {
         color-scheme: dark;
         --color-base-100: #111827;
         --color-base-200: #1f2937;
@@ -247,11 +255,11 @@
     <script>
       (function () {
         try {
-          var t = window.localStorage.getItem('neo-theme');
-          if (t !== 'neo-light' && t !== 'neo-dark') {
+          var t = window.localStorage.getItem('open-theme');
+          if (t !== 'open-light' && t !== 'open-dark') {
             t = window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'neo-dark'
-              : 'neo-light';
+              ? 'open-dark'
+              : 'open-light';
           }
           document.documentElement.setAttribute('data-theme', t);
         } catch (e) {}
@@ -260,16 +268,16 @@
   </head>
   <body class="bg-background text-text-primary min-h-screen">
     <div class="theme-switcher" role="group" aria-label="Colour theme">
-      <button type="button" data-theme-value="neo-light" aria-pressed="true">
+      <button type="button" data-theme-value="open-light" aria-pressed="true">
         Light
       </button>
-      <button type="button" data-theme-value="neo-dark" aria-pressed="false">
+      <button type="button" data-theme-value="open-dark" aria-pressed="false">
         Dark
       </button>
     </div>
     <script>
       (function () {
-        var key = 'neo-theme';
+        var key = 'open-theme';
         function apply(theme) {
           document.documentElement.setAttribute('data-theme', theme);
           Array.prototype.forEach.call(
@@ -283,7 +291,7 @@
           );
         }
         apply(
-          document.documentElement.getAttribute('data-theme') || 'neo-light'
+          document.documentElement.getAttribute('data-theme') || 'open-light'
         );
         Array.prototype.forEach.call(
           document.querySelectorAll('.theme-switcher button'),
@@ -303,7 +311,19 @@
     <main class="flex min-h-screen items-center justify-center px-4 py-12">
       <div class="w-full max-w-sm">
         <a href="01-landing.html" class="mb-6 flex items-center gap-2"
-          ><img src="../../brand/svg/logo-mark-light.svg" alt="" aria-hidden="true" class="logo-light h-6 w-6" /><img src="../../brand/svg/logo-mark-dark.svg" alt="" aria-hidden="true" class="logo-dark h-6 w-6" /><span class="text-text-primary text-lg font-semibold tracking-tight">NEO</span></a
+          ><img
+            src="../../brand/svg/logo-mark-light.svg"
+            alt=""
+            aria-hidden="true"
+            class="logo-light h-6 w-6"
+          /><img
+            src="../../brand/svg/logo-mark-dark.svg"
+            alt=""
+            aria-hidden="true"
+            class="logo-dark h-6 w-6"
+          /><span class="text-text-primary text-lg font-semibold tracking-tight"
+            >OPEN</span
+          ></a
         >
         <div class="bg-surface border-border rounded-xl border p-6 shadow-sm">
           <h1 class="text-text-primary text-xl font-semibold">
@@ -325,7 +345,8 @@
                 autocomplete="email"
                 required
                 placeholder="you@example.com"
-                class="input w-full" />
+                class="input w-full"
+              />
             </div>
             <div class="flex flex-col gap-1.5">
               <label
@@ -340,7 +361,8 @@
                 autocomplete="new-password"
                 required
                 placeholder="At least 12 characters"
-                class="input w-full" />
+                class="input w-full"
+              />
             </div>
             <div class="flex flex-col gap-1.5">
               <label for="confirm" class="text-text-primary text-sm font-medium"
@@ -353,7 +375,8 @@
                 autocomplete="new-password"
                 required
                 placeholder="Repeat your password"
-                class="input w-full" />
+                class="input w-full"
+              />
             </div>
 
             <div aria-live="polite">
@@ -368,7 +391,8 @@
               <div
                 class="mt-2 flex gap-1"
                 role="img"
-                aria-label="Password strength: strong">
+                aria-label="Password strength: strong"
+              >
                 <span class="bg-success h-1.5 flex-1 rounded-full"></span>
                 <span class="bg-success h-1.5 flex-1 rounded-full"></span>
                 <span class="bg-success h-1.5 flex-1 rounded-full"></span>

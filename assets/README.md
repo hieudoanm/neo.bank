@@ -1,6 +1,6 @@
 # assets/
 
-Branding sources for neo.bank.
+Branding sources for open.bank.
 
 ## Layout
 
@@ -15,7 +15,7 @@ assets/
 
 ## Brand mark
 
-The logo/favicon glyph is the neo.bank mark. When the mark changes, source the
+The logo/favicon glyph is the open.bank mark. When the mark changes, source the
 glyph from a **`react-icons/pi` (Phosphor) icon SVG** — the same icon set the
 landing page uses — not a hand-drawn path. Keep the brand's background colour
 and stroke styling; regenerate PNGs afterwards.

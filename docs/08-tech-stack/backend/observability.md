@@ -1,14 +1,14 @@
-# NEO Bank — Go Best Practices — Observability
+# Open Bank — Go Best Practices — Observability
 
 _Part of [go.md](./go.md)._
 
 ## Purpose
 
-Defines structured logging, metrics collection, tracing, and alerting patterns for all NEO Bank backend services. Observability is required for diagnosing cross-service flows in a distributed microservices architecture.
+Defines structured logging, metrics collection, tracing, and alerting patterns for all Open Bank backend services. Observability is required for diagnosing cross-service flows in a distributed microservices architecture.
 
 ## Structured Logging
 
-NEO Bank uses `log/slog` (Go 1.22+) with JSON output for structured logging.
+Open Bank uses `log/slog` (Go 1.22+) with JSON output for structured logging.
 
 ```go
 // internal/core/logging/logging.go
@@ -122,14 +122,14 @@ func init() {
 
 ### Required metrics
 
-| Metric | Type | Labels | Purpose |
-|--------|------|--------|---------|
-| `http_requests_total` | Counter | method, path, status | Request volume and error rates |
-| `http_request_duration_seconds` | Histogram | method, path | Latency distribution |
-| `transfers_completed_total` | Counter | — | Successful transfer count |
-| `transfers_failed_total` | Counter | — | Failed transfer count |
-| `kafka_consumer_lag` | Gauge | — | Consumer lag behind latest offset |
-| `cassandra_query_duration_seconds` | Histogram | query, consistency | DB query latency |
+| Metric                             | Type      | Labels               | Purpose                           |
+| ---------------------------------- | --------- | -------------------- | --------------------------------- |
+| `http_requests_total`              | Counter   | method, path, status | Request volume and error rates    |
+| `http_request_duration_seconds`    | Histogram | method, path         | Latency distribution              |
+| `transfers_completed_total`        | Counter   | —                    | Successful transfer count         |
+| `transfers_failed_total`           | Counter   | —                    | Failed transfer count             |
+| `kafka_consumer_lag`               | Gauge     | —                    | Consumer lag behind latest offset |
+| `cassandra_query_duration_seconds` | Histogram | query, consistency   | DB query latency                  |
 
 ## Distributed Tracing (OpenTelemetry)
 
@@ -140,13 +140,13 @@ func init() {
 
 ## Alerts
 
-| Alert | Condition | Severity |
-|-------|-----------|----------|
-| High error rate | error rate > 1% | Critical |
-| High p99 latency | p99 latency > 2s | Warning |
-| Kafka consumer lag | lag > 1000 messages | Critical |
-| Disk usage | > 80% | Warning |
-| Service unavailable | 5xx responses > 5% | Critical |
+| Alert               | Condition           | Severity |
+| ------------------- | ------------------- | -------- |
+| High error rate     | error rate > 1%     | Critical |
+| High p99 latency    | p99 latency > 2s    | Warning  |
+| Kafka consumer lag  | lag > 1000 messages | Critical |
+| Disk usage          | > 80%               | Warning  |
+| Service unavailable | 5xx responses > 5%  | Critical |
 
 ## Cross-references
 

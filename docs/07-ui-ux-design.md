@@ -1,8 +1,8 @@
-# NEO Bank — UI/UX Design
+# Open Bank — UI/UX Design
 
 ## 1. Purpose
 
-This document defines the UI/UX design for NEO Bank, including design tokens, layout, states, and accessibility guidelines.
+This document defines the UI/UX design for Open Bank, including design tokens, layout, states, and accessibility guidelines.
 
 The design must be:
 

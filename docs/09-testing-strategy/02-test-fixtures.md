@@ -1,4 +1,4 @@
-# NEO Bank — Test Fixtures
+# Open Bank — Test Fixtures
 
 ## Purpose
 
@@ -15,45 +15,45 @@ All test data is synthetic and deterministic:
 
 ### Account Fixtures
 
-| Field | Value | Description |
-|-------|-------|-------------|
-| accountId | `acc-test-1` (UUID v7) | Primary test account |
-| userId | `user-test-1` (UUID v7) | Primary test user |
-| balanceCents | `10000` | $100.00 starting balance |
-| currencyCode | `USD` | Currency |
-| createdAt | `2026-01-01T00:00:00Z` | Fixed creation timestamp |
+| Field        | Value                   | Description              |
+| ------------ | ----------------------- | ------------------------ |
+| accountId    | `acc-test-1` (UUID v7)  | Primary test account     |
+| userId       | `user-test-1` (UUID v7) | Primary test user        |
+| balanceCents | `10000`                 | $100.00 starting balance |
+| currencyCode | `USD`                   | Currency                 |
+| createdAt    | `2026-01-01T00:00:00Z`  | Fixed creation timestamp |
 
 ### User Fixtures
 
-| Field | Value | Description |
-|-------|-------|-------------|
-| userId | `user-test-1` (UUID v7) | Primary test user |
-| email | `user-test-1@example.com` | Synthetic email |
-| passwordHash | `argon2id_hash_...` | Pre-computed hash |
-| passwordPlain | `Str0ng!Test123` | Known plaintext (tests only) |
+| Field         | Value                     | Description                  |
+| ------------- | ------------------------- | ---------------------------- |
+| userId        | `user-test-1` (UUID v7)   | Primary test user            |
+| email         | `user-test-1@example.com` | Synthetic email              |
+| passwordHash  | `argon2id_hash_...`       | Pre-computed hash            |
+| passwordPlain | `Str0ng!Test123`          | Known plaintext (tests only) |
 
 ### Transfer Fixtures
 
-| Field | Value | Description |
-|-------|-------|-------------|
-| transferId | `transfer-test-1` (UUID v7) | Primary test transfer |
-| sourceAccountId | `acc-test-1` | Source |
-| destAccountId | `acc-test-2` | Destination |
-| amountCents | `5000` | $50.00 |
-| status | `completed` | Terminal state |
-| idempotencyKey | `idem-test-1` | For idempotency tests |
+| Field           | Value                       | Description           |
+| --------------- | --------------------------- | --------------------- |
+| transferId      | `transfer-test-1` (UUID v7) | Primary test transfer |
+| sourceAccountId | `acc-test-1`                | Source                |
+| destAccountId   | `acc-test-2`                | Destination           |
+| amountCents     | `5000`                      | $50.00                |
+| status          | `completed`                 | Terminal state        |
+| idempotencyKey  | `idem-test-1`               | For idempotency tests |
 
 ### Transaction Fixtures
 
-| Field | Value | Description |
-|-------|-------|-------------|
-| transactionId | `txn-test-1` (UUID v7) | Primary test transaction |
-| accountId | `acc-test-1` | Account |
-| transferId | `transfer-test-1` | Related transfer |
-| type | `debit` | Debit from source |
-| amountCents | `5000` | $50.00 |
-| counterpartyAccountId | `acc-test-2` | Other side |
-| createdAt | `2026-01-01T00:00:00Z` | Fixed timestamp |
+| Field                 | Value                  | Description              |
+| --------------------- | ---------------------- | ------------------------ |
+| transactionId         | `txn-test-1` (UUID v7) | Primary test transaction |
+| accountId             | `acc-test-1`           | Account                  |
+| transferId            | `transfer-test-1`      | Related transfer         |
+| type                  | `debit`                | Debit from source        |
+| amountCents           | `5000`                 | $50.00                   |
+| counterpartyAccountId | `acc-test-2`           | Other side               |
+| createdAt             | `2026-01-01T00:00:00Z` | Fixed timestamp          |
 
 ## 2. Rules
 

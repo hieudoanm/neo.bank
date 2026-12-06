@@ -3,7 +3,7 @@
 Generate screenshots from HTML design files using Playwright.
 
 This script opens each HTML file in a headless browser and takes a light
-(`neo-light`) and a dark (`neo-dark`) full-page screenshot. Screenshots are
+(`open-light`) and a dark (`open-dark`) full-page screenshot. Screenshots are
 written to `images/light/` and `images/dark/` using the HTML file's name.
 
 Usage:
@@ -25,7 +25,7 @@ html_dir = Path(__file__).parent / "html"
 images_dir = Path(__file__).parent / "images"
 
 # (theme name stored in localStorage, output subdirectory)
-THEMES = (("neo-light", "light"), ("neo-dark", "dark"))
+THEMES = (("open-light", "light"), ("open-dark", "dark"))
 
 
 async def main():
@@ -60,7 +60,7 @@ async def main():
                 try:
                     await page.goto(file_url, wait_until="networkidle")
                     await page.evaluate(
-                        "theme => window.localStorage.setItem('neo-theme', theme)",
+                        "theme => window.localStorage.setItem('open-theme', theme)",
                         theme,
                     )
                     await page.reload(wait_until="networkidle")

@@ -1,6 +1,6 @@
-# neo.bank
+# open.bank
 
-[![CI](https://github.com/hieudoanm/neo.bank/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/neo.bank/actions/workflows/ci.yaml?branch=master) [![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/open.bank/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.bank/actions/workflows/ci.yaml?branch=master) [![License: GPLv3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 
 Topics: `banking`, `microservices`, `go`, `event-driven`, `nextjs`
 
@@ -8,9 +8,9 @@ A full-stack banking application demonstrating core financial operations —
 account registration, authentication, balance inquiry, and fund transfers —
 built as an event-driven microservices system.
 
-![neo.bank — a full-stack banking application](assets/branding/png/og.png)
+![open.bank — a full-stack banking application](assets/branding/png/og.png)
 
-**Live demo:** <https://hieudoanm.github.io/neo.bank/>
+**Live demo:** <https://hieudoanm.github.io/open.bank/>
 
 ## Features
 

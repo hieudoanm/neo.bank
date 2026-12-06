@@ -1,8 +1,8 @@
-# NEO Bank — Implementation Plan
+# Open Bank — Implementation Plan
 
 ## 1. Purpose
 
-This document defines the phased implementation plan for NEO Bank, including milestones, dependencies, deliverables, and acceptance criteria. The plan is organised into 12 phases (0–11) delivered over approximately 8 weeks.
+This document defines the phased implementation plan for Open Bank, including milestones, dependencies, deliverables, and acceptance criteria. The plan is organised into 12 phases (0–11) delivered over approximately 8 weeks.
 
 The implementation plan must:
 
@@ -25,20 +25,20 @@ The implementation plan must:
 
 ## 3. Phases Overview
 
-| Phase    | Document                                                                                        | Focus                                      | Duration  |
-| -------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------ | --------- |
-| Phase 0  | [`phase-0-foundation.md`](./10-implementation-plan/phase-0-foundation.md)                       | Project structure, tooling, infrastructure | Week 1    |
-| Phase 1  | [`phase-1-data-model.md`](./10-implementation-plan/phase-1-data-model.md)                       | Cassandra schema, migrations, fixtures     | Weeks 1-2 |
-| Phase 2  | [`phase-2-authentication.md`](./10-implementation-plan/phase-2-authentication.md)               | Register, login, JWT, Argon2id             | Weeks 2-3 |
-| Phase 3  | [`phase-3-balance-inquiry.md`](./10-implementation-plan/phase-3-balance-inquiry.md)             | GET /accounts/{accountId}/balance, dashboard | Week 3    |
-| Phase 4  | [`phase-4-transfer-initiation.md`](./10-implementation-plan/phase-4-transfer-initiation.md)     | POST /transfers, Kafka producer            | Week 4    |
-| Phase 5  | [`phase-5-kafka-consumer.md`](./10-implementation-plan/phase-5-kafka-consumer.md)               | Saga execution, LWT, idempotency           | Weeks 4-5 |
-| Phase 6  | [`phase-6-transfer-status.md`](./10-implementation-plan/phase-6-transfer-status.md)             | GET /transfers/{transferId}, polling        | Week 5    |
+| Phase    | Document                                                                                        | Focus                                              | Duration  |
+| -------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------- | --------- |
+| Phase 0  | [`phase-0-foundation.md`](./10-implementation-plan/phase-0-foundation.md)                       | Project structure, tooling, infrastructure         | Week 1    |
+| Phase 1  | [`phase-1-data-model.md`](./10-implementation-plan/phase-1-data-model.md)                       | Cassandra schema, migrations, fixtures             | Weeks 1-2 |
+| Phase 2  | [`phase-2-authentication.md`](./10-implementation-plan/phase-2-authentication.md)               | Register, login, JWT, Argon2id                     | Weeks 2-3 |
+| Phase 3  | [`phase-3-balance-inquiry.md`](./10-implementation-plan/phase-3-balance-inquiry.md)             | GET /accounts/{accountId}/balance, dashboard       | Week 3    |
+| Phase 4  | [`phase-4-transfer-initiation.md`](./10-implementation-plan/phase-4-transfer-initiation.md)     | POST /transfers, Kafka producer                    | Week 4    |
+| Phase 5  | [`phase-5-kafka-consumer.md`](./10-implementation-plan/phase-5-kafka-consumer.md)               | Saga execution, LWT, idempotency                   | Weeks 4-5 |
+| Phase 6  | [`phase-6-transfer-status.md`](./10-implementation-plan/phase-6-transfer-status.md)             | GET /transfers/{transferId}, polling               | Week 5    |
 | Phase 7  | [`phase-7-transaction-history.md`](./10-implementation-plan/phase-7-transaction-history.md)     | GET /accounts/{accountId}/transactions, pagination | Weeks 5-6 |
-| Phase 8  | [`phase-8-security-idempotency.md`](./10-implementation-plan/phase-8-security-idempotency.md)   | Security, idempotency, performance tests   | Week 6    |
-| Phase 9  | [`phase-9-health-observability.md`](./10-implementation-plan/phase-9-health-observability.md)   | Health checks, logging, metrics            | Weeks 6-7 |
-| Phase 10 | [`phase-10-documentation-demo.md`](./10-implementation-plan/phase-10-documentation-demo.md)     | Documentation, demo                        | Week 7    |
-| Phase 11 | [`phase-11-cloud-infrastructure.md`](./10-implementation-plan/phase-11-cloud-infrastructure.md) | Terraform AWS/GCP, K8s manifests (optional) | Week 8+  |
+| Phase 8  | [`phase-8-security-idempotency.md`](./10-implementation-plan/phase-8-security-idempotency.md)   | Security, idempotency, performance tests           | Week 6    |
+| Phase 9  | [`phase-9-health-observability.md`](./10-implementation-plan/phase-9-health-observability.md)   | Health checks, logging, metrics                    | Weeks 6-7 |
+| Phase 10 | [`phase-10-documentation-demo.md`](./10-implementation-plan/phase-10-documentation-demo.md)     | Documentation, demo                                | Week 7    |
+| Phase 11 | [`phase-11-cloud-infrastructure.md`](./10-implementation-plan/phase-11-cloud-infrastructure.md) | Terraform AWS/GCP, K8s manifests (optional)        | Week 8+   |
 
 ## 4. Milestones
 

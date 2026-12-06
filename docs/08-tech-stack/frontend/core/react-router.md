@@ -1,6 +1,6 @@
-# NEO Bank — React Router Best Practices
+# Open Bank — React Router Best Practices
 
-_Frontend · Core · part of the [NEO Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [core index](./README.md)._
+_Frontend · Core · part of the [Open Bank tech stack](../../../08-tech-stack.md) decision record · see the [frontend index](../README.md) and the [core index](./README.md)._
 
 ## 1. Route Structure
 
@@ -25,10 +25,19 @@ export const App = () => {
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+          <Route
+            element={
+              <ProtectedRoute>
+                <Layout />
+              </ProtectedRoute>
+            }
+          >
             <Route path="/" element={<DashboardPage />} />
             <Route path="/transfer" element={<TransferPage />} />
-            <Route path="/transfers/:transferId" element={<TransferStatusPage />} />
+            <Route
+              path="/transfers/:transferId"
+              element={<TransferStatusPage />}
+            />
             <Route path="/transactions" element={<TransactionsPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
@@ -110,7 +119,9 @@ import { NavLink, useNavigate } from 'react-router-dom';
 const Nav = () => {
   return (
     <nav className="flex gap-6 text-sm font-medium">
-      <NavLink to="/" end>Dashboard</NavLink>
+      <NavLink to="/" end>
+        Dashboard
+      </NavLink>
       <NavLink to="/transfer">Transfer</NavLink>
       <NavLink to="/transactions">Transactions</NavLink>
     </nav>
@@ -141,7 +152,7 @@ const TransactionsPage = lazy(() => import('@/pages/TransactionsPage'));
       <TransactionsPage />
     </Suspense>
   }
-/>
+/>;
 ```
 
 Rules:

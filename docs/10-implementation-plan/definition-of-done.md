@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Definition of Done
+# Open Bank — Implementation Plan — Definition of Done
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 

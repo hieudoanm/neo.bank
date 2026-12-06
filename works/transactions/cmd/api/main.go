@@ -5,14 +5,14 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/api"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/api/handlers"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/api/middleware"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/core/auth"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/core/config"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/db"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/repositories"
-	"github.com/hieudoanm/neo.bank/works/transactions/internal/services"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/api"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/api/handlers"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/api/middleware"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/core/auth"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/core/config"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/db"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/repositories"
+	"github.com/hieudoanm/open.bank/works/transactions/internal/services"
 )
 
 func main() {

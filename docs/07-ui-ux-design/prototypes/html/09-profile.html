@@ -1,26 +1,30 @@
 <!doctype html>
-<html lang="en" data-theme="neo-light">
+<html lang="en" data-theme="open-light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Profile · NEO</title>
+    <title>Profile · Open Bank</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet" />
+      rel="stylesheet"
+    />
     <link
       href="https://cdn.jsdelivr.net/npm/daisyui@5"
       rel="stylesheet"
-      type="text/css" />
+      type="text/css"
+    />
     <link
       href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css"
       rel="stylesheet"
-      type="text/css" />
+      type="text/css"
+    />
     <link
       href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"
       rel="stylesheet"
-      type="text/css" />
+      type="text/css"
+    />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
       @theme {
@@ -90,9 +94,13 @@
       .icon-xl {
         font-size: 48px;
       }
-      [data-theme='neo-dark'] .logo-light { display: none; }
-      [data-theme='neo-light'] .logo-dark { display: none; }
-      [data-theme='neo-light'] {
+      [data-theme='open-dark'] .logo-light {
+        display: none;
+      }
+      [data-theme='open-light'] .logo-dark {
+        display: none;
+      }
+      [data-theme='open-light'] {
         color-scheme: light;
         --color-base-100: #ffffff;
         --color-base-200: #f3f4f6;
@@ -143,7 +151,7 @@
         --size-selector: 0.25rem;
         --size-field: 0.25rem;
       }
-      [data-theme='neo-dark'] {
+      [data-theme='open-dark'] {
         color-scheme: dark;
         --color-base-100: #111827;
         --color-base-200: #1f2937;
@@ -247,11 +255,11 @@
     <script>
       (function () {
         try {
-          var t = window.localStorage.getItem('neo-theme');
-          if (t !== 'neo-light' && t !== 'neo-dark') {
+          var t = window.localStorage.getItem('open-theme');
+          if (t !== 'open-light' && t !== 'open-dark') {
             t = window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'neo-dark'
-              : 'neo-light';
+              ? 'open-dark'
+              : 'open-light';
           }
           document.documentElement.setAttribute('data-theme', t);
         } catch (e) {}
@@ -260,16 +268,16 @@
   </head>
   <body class="bg-background text-text-primary min-h-screen">
     <div class="theme-switcher" role="group" aria-label="Colour theme">
-      <button type="button" data-theme-value="neo-light" aria-pressed="true">
+      <button type="button" data-theme-value="open-light" aria-pressed="true">
         Light
       </button>
-      <button type="button" data-theme-value="neo-dark" aria-pressed="false">
+      <button type="button" data-theme-value="open-dark" aria-pressed="false">
         Dark
       </button>
     </div>
     <script>
       (function () {
-        var key = 'neo-theme';
+        var key = 'open-theme';
         function apply(theme) {
           document.documentElement.setAttribute('data-theme', theme);
           Array.prototype.forEach.call(
@@ -283,7 +291,7 @@
           );
         }
         apply(
-          document.documentElement.getAttribute('data-theme') || 'neo-light'
+          document.documentElement.getAttribute('data-theme') || 'open-light'
         );
         Array.prototype.forEach.call(
           document.querySelectorAll('.theme-switcher button'),
@@ -301,10 +309,24 @@
     </script>
     <div class="flex min-h-screen">
       <aside
-        class="bg-surface border-border hidden w-64 shrink-0 flex-col border-r lg:flex">
+        class="bg-surface border-border hidden w-64 shrink-0 flex-col border-r lg:flex"
+      >
         <div class="flex h-16 items-center gap-2 px-5">
           <a href="04-dashboard.html" class="flex items-center gap-2"
-            ><img src="../../brand/svg/logo-mark-light.svg" alt="" aria-hidden="true" class="logo-light h-6 w-6" /><img src="../../brand/svg/logo-mark-dark.svg" alt="" aria-hidden="true" class="logo-dark h-6 w-6" /><span class="text-text-primary text-lg font-semibold tracking-tight">NEO</span></a
+            ><img
+              src="../../brand/svg/logo-mark-light.svg"
+              alt=""
+              aria-hidden="true"
+              class="logo-light h-6 w-6"
+            /><img
+              src="../../brand/svg/logo-mark-dark.svg"
+              alt=""
+              aria-hidden="true"
+              class="logo-dark h-6 w-6"
+            /><span
+              class="text-text-primary text-lg font-semibold tracking-tight"
+              >OPEN</span
+            ></a
           >
         </div>
         <nav class="flex-1 px-3 py-4" aria-label="Primary">
@@ -323,7 +345,8 @@
                 class="flex items-center gap-3 rounded-full px-3 py-2 text-sm font-medium transition-colors text-text-secondary hover:bg-surface-raised hover:text-text-primary"
                 ><i
                   class="ph ph-arrows-left-right icon-sm"
-                  aria-hidden="true"></i
+                  aria-hidden="true"
+                ></i
                 ><span>Transfer</span></a
               >
             </li>
@@ -369,15 +392,30 @@
       </aside>
       <div class="flex min-w-0 flex-1 flex-col">
         <header
-          class="bg-surface border-border flex h-16 items-center justify-between border-b px-4 lg:hidden">
+          class="bg-surface border-border flex h-16 items-center justify-between border-b px-4 lg:hidden"
+        >
           <a href="04-dashboard.html" class="flex items-center gap-2"
-            ><img src="../../brand/svg/logo-mark-light.svg" alt="" aria-hidden="true" class="logo-light h-6 w-6" /><img src="../../brand/svg/logo-mark-dark.svg" alt="" aria-hidden="true" class="logo-dark h-6 w-6" /><span class="text-text-primary text-lg font-semibold tracking-tight">NEO</span></a
+            ><img
+              src="../../brand/svg/logo-mark-light.svg"
+              alt=""
+              aria-hidden="true"
+              class="logo-light h-6 w-6"
+            /><img
+              src="../../brand/svg/logo-mark-dark.svg"
+              alt=""
+              aria-hidden="true"
+              class="logo-dark h-6 w-6"
+            /><span
+              class="text-text-primary text-lg font-semibold tracking-tight"
+              >OPEN</span
+            ></a
           >
           <div class="flex items-center gap-2">
             <button
               type="button"
               class="btn btn-ghost btn-sm"
-              aria-label="Open navigation">
+              aria-label="Open navigation"
+            >
               <i class="ph ph-list icon-sm" aria-hidden="true"></i></button
             ><span
               aria-hidden="true"
@@ -390,7 +428,8 @@
           <div class="mx-auto max-w-6xl px-4 py-8 lg:px-8">
             <div class="mb-6">
               <h1
-                class="text-text-primary text-2xl font-semibold tracking-tight">
+                class="text-text-primary text-2xl font-semibold tracking-tight"
+              >
                 Profile
               </h1>
               <p class="text-text-secondary mt-1 text-sm">
@@ -399,7 +438,8 @@
             </div>
 
             <section
-              class="bg-surface border-border rounded-xl border p-6 shadow-sm">
+              class="bg-surface border-border rounded-xl border p-6 shadow-sm"
+            >
               <div class="flex flex-col lg:flex-row gap-6">
                 <div class="flex-shrink-0">
                   <span
@@ -409,14 +449,16 @@
                 </div>
                 <div class="flex-1 min-w-0">
                   <h2
-                    class="text-text-primary text-xl font-semibold tracking-tight">
+                    class="text-text-primary text-xl font-semibold tracking-tight"
+                  >
                     Jordan Doe
                   </h2>
                   <p class="text-text-secondary mt-1 text-sm">
                     jordan.doe@example.com
                   </p>
                   <div
-                    class="mt-4 flex items-center gap-2 text-text-tertiary text-xs font-medium">
+                    class="mt-4 flex items-center gap-2 text-text-tertiary text-xs font-medium"
+                  >
                     <span>ACC-0001</span>
                     <span>&middot;</span>
                     <span>Member since Jan 2026</span>
@@ -431,13 +473,15 @@
             </section>
 
             <section
-              class="bg-surface border-border rounded-xl border p-6 shadow-sm mt-6">
+              class="bg-surface border-border rounded-xl border p-6 shadow-sm mt-6"
+            >
               <h2 class="text-text-primary text-sm font-semibold mb-4">
                 Account settings
               </h2>
               <div class="space-y-4">
                 <div
-                  class="flex items-center justify-between p-4 bg-surface-raised rounded-xl">
+                  class="flex items-center justify-between p-4 bg-surface-raised rounded-xl"
+                >
                   <div>
                     <p class="text-text-primary text-sm font-medium">
                       Dark mode
@@ -450,19 +494,22 @@
                     <button
                       type="button"
                       class="btn btn-ghost btn-sm"
-                      data-theme-value="neo-light">
+                      data-theme-value="open-light"
+                    >
                       Light
                     </button>
                     <button
                       type="button"
                       class="btn btn-ghost btn-sm"
-                      data-theme-value="neo-dark">
+                      data-theme-value="open-dark"
+                    >
                       Dark
                     </button>
                   </div>
                 </div>
                 <div
-                  class="flex items-center justify-between p-4 bg-surface-raised rounded-xl">
+                  class="flex items-center justify-between p-4 bg-surface-raised rounded-xl"
+                >
                   <div>
                     <p class="text-text-primary text-sm font-medium">
                       Email notifications
@@ -475,14 +522,16 @@
                     ><input
                       type="checkbox"
                       class="checkbox checkbox-primary"
-                      checked />
+                      checked
+                    />
                     <span class="ml-2 text-text-secondary text-sm"
                       >Enabled</span
                     ></label
                   >
                 </div>
                 <div
-                  class="flex items-center justify-between p-4 bg-surface-raised rounded-xl">
+                  class="flex items-center justify-between p-4 bg-surface-raised rounded-xl"
+                >
                   <div>
                     <p class="text-text-primary text-sm font-medium">
                       SMS alerts
@@ -502,7 +551,8 @@
             </section>
 
             <section
-              class="bg-surface border-border rounded-xl border p-6 shadow-sm mt-6">
+              class="bg-surface border-border rounded-xl border p-6 shadow-sm mt-6"
+            >
               <h2 class="text-text-primary text-sm font-semibold mb-4">
                 Change password
               </h2>
@@ -520,7 +570,8 @@
                     autocomplete="current-password"
                     required
                     placeholder="Current password"
-                    class="input w-full" />
+                    class="input w-full"
+                  />
                 </div>
                 <div class="flex flex-col gap-1.5">
                   <label
@@ -535,7 +586,8 @@
                     autocomplete="new-password"
                     required
                     placeholder="New password"
-                    class="input w-full" />
+                    class="input w-full"
+                  />
                 </div>
                 <div class="flex flex-col gap-1.5">
                   <label
@@ -550,7 +602,8 @@
                     autocomplete="new-password"
                     required
                     placeholder="Confirm new password"
-                    class="input w-full" />
+                    class="input w-full"
+                  />
                 </div>
                 <button type="submit" class="btn btn-primary btn-md">
                   Save changes
@@ -559,12 +612,14 @@
             </section>
 
             <section
-              class="bg-surface border-border rounded-xl border p-6 shadow-sm mt-6">
+              class="bg-surface border-border rounded-xl border p-6 shadow-sm mt-6"
+            >
               <h2 class="text-text-primary text-sm font-semibold mb-4">
                 Danger zone
               </h2>
               <div
-                class="flex items-center justify-between p-4 bg-error-bg rounded-xl">
+                class="flex items-center justify-between p-4 bg-error-bg rounded-xl"
+              >
                 <div>
                   <p class="text-text-primary text-sm font-medium">
                     Delete account

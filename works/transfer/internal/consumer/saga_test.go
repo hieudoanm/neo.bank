@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/models"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/models"
 	"github.com/segmentio/kafka-go"
 )
 

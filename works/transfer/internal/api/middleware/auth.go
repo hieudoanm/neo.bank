@@ -5,8 +5,8 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/core/auth"
-	"github.com/hieudoanm/neo.bank/works/transfer/internal/core/errors"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/core/auth"
+	"github.com/hieudoanm/open.bank/works/transfer/internal/core/errors"
 )
 
 type AuthMiddleware struct {

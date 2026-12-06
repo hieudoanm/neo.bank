@@ -21,7 +21,7 @@ const renderLayout = () =>
 describe('Layout', () => {
   it('renders the brand, navigation links, and the outlet', () => {
     renderLayout()
-    expect(screen.getByText('NEO Bank')).toBeInTheDocument()
+    expect(screen.getByText('Open Bank')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/')
     expect(screen.getByRole('link', { name: 'Transfer' })).toHaveAttribute('href', '/transfer')
     expect(screen.getByRole('link', { name: 'Transactions' })).toHaveAttribute(

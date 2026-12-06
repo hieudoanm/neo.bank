@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Phase 5: Saga Execution and Balance Commands
+# Open Bank — Implementation Plan — Phase 5: Saga Execution and Balance Commands
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 
@@ -10,17 +10,17 @@ Implement the transfer saga: the **Account Service** command consumer that appli
 
 ## Deliverables
 
-| Deliverable | Description |
-|-------------|-------------|
-| Account Service command consumer | Go consumer in `account-service` that consumes `account.debit.requested` and `account.credit.requested` from the `transfers` topic |
-| Lightweight transaction | Paxos conditional update per account: conditional debit (never negative) and credit, as **separate** statements |
-| Command idempotency (Account Service) | Record the command `idempotency_key` before applying; a redelivered command must not move funds twice |
-| Result events (Account Service) | Emit `account.debited` / `account.debit.failed` / `account.credited` / `account.credit.failed` |
-| Transfer Service saga consumer | Go consumer in `transfer-service` that consumes `transfer.initiated`, `account.debited`, `account.debit.failed`, `account.credit.failed`, advances the saga, and publishes the next command |
-| Compensation | Transfer Service issues `account.credit.requested` (source reversal) when the destination credit fails |
-| Transfer status transitions | Transfer Service moves `pending` → `processing` → `completed`/`failed` and emits `transfer.completed` / `transfer.failed` |
-| Transaction projection (owned elsewhere) | Written by the **Transaction Service** in Phase 7, which consumes `account.debited`/`account.credited` and `transfer.completed`/`transfer.failed`. Phase 5 only emits those events |
-| Tests | Unit and integration tests with real Kafka and Cassandra |
+| Deliverable                              | Description                                                                                                                                                                                 |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Account Service command consumer         | Go consumer in `account-service` that consumes `account.debit.requested` and `account.credit.requested` from the `transfers` topic                                                          |
+| Lightweight transaction                  | Paxos conditional update per account: conditional debit (never negative) and credit, as **separate** statements                                                                             |
+| Command idempotency (Account Service)    | Record the command `idempotency_key` before applying; a redelivered command must not move funds twice                                                                                       |
+| Result events (Account Service)          | Emit `account.debited` / `account.debit.failed` / `account.credited` / `account.credit.failed`                                                                                              |
+| Transfer Service saga consumer           | Go consumer in `transfer-service` that consumes `transfer.initiated`, `account.debited`, `account.debit.failed`, `account.credit.failed`, advances the saga, and publishes the next command |
+| Compensation                             | Transfer Service issues `account.credit.requested` (source reversal) when the destination credit fails                                                                                      |
+| Transfer status transitions              | Transfer Service moves `pending` → `processing` → `completed`/`failed` and emits `transfer.completed` / `transfer.failed`                                                                   |
+| Transaction projection (owned elsewhere) | Written by the **Transaction Service** in Phase 7, which consumes `account.debited`/`account.credited` and `transfer.completed`/`transfer.failed`. Phase 5 only emits those events          |
+| Tests                                    | Unit and integration tests with real Kafka and Cassandra                                                                                                                                    |
 
 ## Tasks
 

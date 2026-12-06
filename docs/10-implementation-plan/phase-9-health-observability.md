@@ -1,4 +1,4 @@
-# NEO Bank — Implementation Plan — Phase 9: Health and Observability
+# Open Bank — Implementation Plan — Phase 9: Health and Observability
 
 _Part of [10-implementation-plan.md](../10-implementation-plan.md)._
 
@@ -10,13 +10,13 @@ Implement health checks, structured logging, and metrics collection. Phase 9 mak
 
 ## Deliverables
 
-| Deliverable | Description |
-|-------------|-------------|
-| Health endpoints | `GET /healthz`, `GET /readyz` |
-| Structured logging | JSON logs with correlation IDs |
-| Metrics | Prometheus metrics (latency, error rate, throughput, Kafka lag) |
-| Alerting | Alerting rules for error rate, latency, Kafka lag |
-| Documentation | Observability guidelines updated |
+| Deliverable        | Description                                                     |
+| ------------------ | --------------------------------------------------------------- |
+| Health endpoints   | `GET /healthz`, `GET /readyz`                                   |
+| Structured logging | JSON logs with correlation IDs                                  |
+| Metrics            | Prometheus metrics (latency, error rate, throughput, Kafka lag) |
+| Alerting           | Alerting rules for error rate, latency, Kafka lag               |
+| Documentation      | Observability guidelines updated                                |
 
 ## Tasks
 

@@ -1,4 +1,4 @@
-# NEO Bank — Frontend Tools
+# Open Bank — Frontend Tools
 
 Linting and formatting tooling for the frontend: ESLint and Prettier.
 
@@ -36,4 +36,5 @@ Back to the [frontend index](../README.md) · [shared frontend rules](../README.
 - Tailwind classes: [`../styles/tailwindcss.md`](../styles/tailwindcss.md)
 
 ---
-↑ Part of the [NEO Bank tech stack decision record](../../../08-tech-stack.md).
+
+↑ Part of the [Open Bank tech stack decision record](../../../08-tech-stack.md).
