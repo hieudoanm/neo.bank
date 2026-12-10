@@ -1,4 +1,4 @@
-FROM node:26.14.0-alpine AS build
+FROM node:26.15.0-alpine AS build
 WORKDIR /app
 # Playwright is a dev-only dependency for the E2E demo; the browser binaries
 # are installed on the host, not inside the image.
